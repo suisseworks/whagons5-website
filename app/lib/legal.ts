@@ -69,6 +69,7 @@ export const privacyContent: Record<Language, LegalPageContent> = {
           'Llamadas: las llamadas de Whagons Calling se graban y se transcriben, incluida la voz y las palabras de la otra persona. Quien llama confirma el consentimiento y la otra persona escucha un aviso de que la llamada se graba. En Relay, los administradores de la organización definen las reglas de grabación y aviso. También se guardan números de teléfono y contactos telefónicos.',
           'Voz y dictado: el audio dictado se convierte en texto. Los borradores de tareas por voz guardan su audio y transcripción durante 7 días. Advanced Voice guarda la transcripción de cada turno.',
           'Conversaciones con el asistente de IA: su contenido completo, visible solo para quien las escribió.',
+          'Notificaciones push: el token del dispositivo y el título y el texto de cada notificación, que Google y Apple entregan de forma legible.',
           'Personal y RR. HH.: nombre legal, correo y teléfono personales, fecha de nacimiento, nacionalidad, domicilio, hasta 5 contactos de emergencia, estados como baja por enfermedad o por maternidad o paternidad, y motivos de ausencia escritos en texto libre.',
           'Reclutamiento: datos de contacto de candidatos, CV, respuestas, valoraciones y motivos de rechazo.',
           'Huéspedes de hotel: nombre, idioma, grupo de edad (que puede indicar que el huésped es un niño), si es VIP, y preferencias y notas en texto libre.',
@@ -215,6 +216,7 @@ export const privacyContent: Record<Language, LegalPageContent> = {
           'Calls: calls made with Whagons Calling are recorded and transcribed, including the other party’s voice and words. The caller confirms consent and the other party hears a notice that the call is recorded. In Relay, the organization’s admins set the recording and notice rules. Phone numbers and phone contacts are stored too.',
           'Voice and dictation: dictated audio is turned into text. Voice task drafts keep their audio and transcript for 7 days. Advanced Voice keeps a transcript of each turn.',
           'AI assistant conversations: their full content, visible only to the person who wrote them.',
+          'Push notifications: the device token, and each notification’s title and text, which Google and Apple deliver in readable form.',
           'People and HR: legal name, personal email and phone, date of birth, nationality, home address, up to 5 emergency contacts, statuses such as sick or parental leave, and free-text reasons for time off.',
           'Recruiting: candidates’ contact details, CVs, answers, ratings and rejection reasons.',
           'Hotel guests: name, language, age group (which can mark a guest as a child), VIP status, and free-text preferences and notes.',
@@ -341,7 +343,7 @@ export const subprocessorsContent: Record<Language, LegalPageContent> = {
           rows: [
             ['DigitalOcean', 'Servidores y bases de datos de la plataforma', 'Todos los datos de la plataforma', 'Estados Unidos (Nueva York)'],
             ['Hetzner', 'Entorno de recuperación mientras terminamos de mover la infraestructura', 'Copias de los datos de la plataforma para recuperación', 'Finlandia'],
-            ['Cloudflare', 'Red, TLS, DNS, almacenamiento de archivos (R2) y conteo de visitas en las páginas de inicio de sesión', 'Tráfico hacia Whagons, los archivos subidos y las visitas a esas páginas, sin cookies', 'Red global; R2 elige la región automáticamente'],
+            ['Cloudflare', 'Red, TLS, DNS, almacenamiento de archivos (R2), audio y video de las llamadas dentro de la app (Cloudflare Realtime y relés TURN) y conteo de visitas en las páginas de inicio de sesión', 'Tráfico hacia Whagons, los archivos subidos, el audio y el video de las llamadas dentro de la app y las visitas a esas páginas, sin cookies', 'Red global; R2 elige la región automáticamente'],
             ['Google Firebase (Identity Platform)', 'Inicio de sesión', 'Correo, nombre, credenciales o proveedor de inicio de sesión y eventos de sesión', 'Estados Unidos'],
             ['Google Firebase Cloud Messaging', 'Notificaciones push en Android y web', 'Título y texto de la notificación, legibles, y el token del dispositivo', 'Red global de Google'],
             ['Apple Push Notification service', 'Notificaciones push en iPhone', 'Título y texto de la notificación, legibles, y el token del dispositivo', 'Red global de Apple'],
@@ -350,7 +352,8 @@ export const subprocessorsContent: Record<Language, LegalPageContent> = {
             ['Telnyx', 'Telefonía para Calling y Relay', 'Números de teléfono, audio y grabaciones de llamadas. Telnyx borra su copia de la grabación cuando pasa al almacenamiento de Whagons', 'Estados Unidos'],
             ['Resend', 'Envío de correo: invitaciones, correos de flujos de trabajo, reportes programados y avisos de los formularios del sitio', 'Destinatario, contenido y adjuntos del correo', 'Estados Unidos'],
             ['Stripe', 'Facturación', 'Correo de facturación, número de usuarios y los datos de pago que se introducen en Stripe', 'Estados Unidos'],
-            ['scrape.do', 'Búsqueda y lectura de páginas web para la investigación de empresas y la investigación profunda', 'Consultas de búsqueda y direcciones de las páginas que hay que leer', 'Estados Unidos'],
+            ['scrape.do', 'Búsqueda y lectura de páginas web, incluidas páginas de búsqueda de Google Maps, para la investigación de empresas y la investigación profunda', 'Consultas de búsqueda y direcciones de las páginas que hay que leer', 'Estados Unidos'],
+            ['Wikimedia Commons', 'Búsqueda de imágenes para los documentos y presentaciones que crea el asistente', 'Las palabras de búsqueda', 'Estados Unidos'],
           ],
         },
         after: [
@@ -387,18 +390,21 @@ export const subprocessorsContent: Record<Language, LegalPageContent> = {
           'Al usar la app, el navegador descarga algunos archivos directamente de estos servicios, que reciben tu dirección IP y los datos de tu navegador:',
         ],
         bullets: [
-          'Teselas de mapas de Google, en los mapas de propiedades.',
+          'Google Maps, para los mapas y sus teselas en los mapas de propiedades.',
+          'Open-Meteo, para el clima de la pantalla de inicio. El navegador envía coordenadas aproximadas.',
           'Google Fonts, solo cuando la organización elige una fuente opcional.',
           'jsDelivr, para imágenes de emoji y datos de iconos.',
           'Unsplash y Pexels, para imágenes de fondo.',
           'DiceBear, para imágenes de avatar en los ajustes.',
-          'Los sitios web de algunas marcas, para los logotipos de ciertas plantillas de marca.',
+          'unpkg, como respaldo para cargar el motor de animaciones.',
+          'Online Web Fonts, para una fuente decorativa de un tema.',
+          'YouTube o Vimeo, cuando una lección de capacitación enlaza un video alojado allí.',
         ],
       },
       {
         title: '5. Lo que operamos nosotros',
         body: [
-          'LiveKit (llamadas dentro de la app) y nuestro procesador de video, que elimina la ubicación GPS de los videos, funcionan en nuestros propios servidores. El filtro de ruido Krisp funciona en tu navegador. Ninguno es un tercero.',
+          'LiveKit (parte del audio de las llamadas dentro de la app) y nuestro procesador de video, que elimina la ubicación GPS de los videos, funcionan en nuestros propios servidores. El filtro de ruido Krisp funciona en tu navegador. Ninguno es un tercero.',
         ],
       },
       {
@@ -429,7 +435,7 @@ export const subprocessorsContent: Record<Language, LegalPageContent> = {
           rows: [
             ['DigitalOcean', 'Platform servers and databases', 'All platform data', 'United States (New York)'],
             ['Hetzner', 'Recovery environment while we finish moving our infrastructure', 'Copies of platform data kept for recovery', 'Finland'],
-            ['Cloudflare', 'Network, TLS, DNS, file storage (R2) and visit counts on sign-in pages', 'Traffic to Whagons, uploaded files, and visits to those pages without cookies', 'Global network; R2 chooses the region automatically'],
+            ['Cloudflare', 'Network, TLS, DNS, file storage (R2), audio and video for in-app calls (Cloudflare Realtime and TURN relays), and visit counts on sign-in pages', 'Traffic to Whagons, uploaded files, in-app call audio and video, and visits to those pages without cookies', 'Global network; R2 chooses the region automatically'],
             ['Google Firebase (Identity Platform)', 'Sign-in', 'Email, name, password or sign-in provider details, and sign-in events', 'United States'],
             ['Google Firebase Cloud Messaging', 'Push notifications on Android and the web', 'Notification title and text in readable form, and the device token', 'Google’s global network'],
             ['Apple Push Notification service', 'Push notifications on iPhone', 'Notification title and text in readable form, and the device token', 'Apple’s global network'],
@@ -438,7 +444,8 @@ export const subprocessorsContent: Record<Language, LegalPageContent> = {
             ['Telnyx', 'Phone calls for Calling and Relay', 'Phone numbers, call audio and recordings. Telnyx’s copy of a recording is deleted once it reaches Whagons storage', 'United States'],
             ['Resend', 'Email delivery: invitations, workflow emails, scheduled reports and website form notifications', 'Recipient, email content and attachments', 'United States'],
             ['Stripe', 'Billing', 'Billing email, seat count, and the payment details entered in Stripe', 'United States'],
-            ['scrape.do', 'Web search and page reading for company research and deep research', 'Search queries and the addresses of pages to read', 'United States'],
+            ['scrape.do', 'Web search and page reading, including Google Maps search pages, for company research and deep research', 'Search queries and the addresses of pages to read', 'United States'],
+            ['Wikimedia Commons', 'Image search for documents and slides the assistant creates', 'The search words', 'United States'],
           ],
         },
         after: [
@@ -470,18 +477,21 @@ export const subprocessorsContent: Record<Language, LegalPageContent> = {
           'When you use the app, your browser downloads some files directly from these services, which receive your IP address and browser details:',
         ],
         bullets: [
-          'Google map tiles, on property maps.',
+          'Google Maps, for maps and map tiles on property maps.',
+          'Open-Meteo, for the weather on the Home screen. The browser sends approximate coordinates.',
           'Google Fonts, only when the organization picks an optional font.',
           'jsDelivr, for emoji images and icon data.',
           'Unsplash and Pexels, for background images.',
           'DiceBear, for avatar images in settings.',
-          'Some brands’ own websites, for the logos in certain brand presets.',
+          'unpkg, as a fallback source for the animation renderer.',
+          'Online Web Fonts, for one theme’s decorative font.',
+          'YouTube or Vimeo, when a training lesson links a video hosted there.',
         ],
       },
       {
         title: '5. What we run ourselves',
         body: [
-          'LiveKit (in-app calls) and our media worker, which strips GPS location from videos, run on our own servers. The Krisp noise filter runs in your browser. None of them is a third party.',
+          'LiveKit (part of the audio for in-app calls) and our media worker, which strips GPS location from videos, run on our own servers. The Krisp noise filter runs in your browser. None of them is a third party.',
         ],
       },
       {
