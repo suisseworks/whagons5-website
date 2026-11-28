@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const meta: Record<Language, Metadata> = {
     es: {
-      title: 'Subencargados',
+      title: 'Subencargados del tratamiento',
       description:
         'Los servicios externos que reciben datos de Whagons: qué hace cada uno, qué datos recibe y dónde está.',
       alternates: {

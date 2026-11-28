@@ -329,9 +329,9 @@ export const privacyContent: Record<Language, LegalPageContent> = {
 export const subprocessorsContent: Record<Language, LegalPageContent> = {
   es: {
     eyebrow: 'Legal',
-    title: 'Subencargados',
+    title: 'Subencargados del tratamiento',
     intro:
-      'Los servicios externos que reciben datos para que Whagons funcione: qué hace cada uno, qué datos recibe y dónde está.',
+      'Proveedores que tratan datos personales por cuenta de Whagons (subencargados del tratamiento): qué hace cada uno, qué datos recibe y dónde está.',
     updatedLabel: 'Última actualización',
     updatedDate: UPDATED.es,
     sections: [
