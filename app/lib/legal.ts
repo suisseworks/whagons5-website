@@ -1,9 +1,16 @@
-import { Language } from './i18n';
+import type { Language } from './i18n';
+
+export interface LegalTable {
+  columns: string[];
+  rows: string[][];
+}
 
 export interface LegalSection {
   title: string;
   body: string[];
+  table?: LegalTable;
   bullets?: string[];
+  after?: string[];
   links?: { label: string; href: string }[];
 }
 
@@ -20,116 +27,149 @@ export interface LegalPageContent {
   secondaryCta: string;
 }
 
+const UPDATED = { es: '28 de noviembre de 2026', en: 'November 28, 2026' } as const;
+
 export const privacyContent: Record<Language, LegalPageContent> = {
   es: {
     eyebrow: 'Legal',
     title: 'Política de Privacidad',
     intro:
-      'Esta Política de Privacidad explica cómo Whagons recopila, usa, protege y comparte información cuando visitas nuestro sitio web, solicitas un brief o demo, o utilizas la plataforma Whagons para gestionar operaciones, automatizaciones, documentación y flujos de trabajo empresariales.',
+      'Esta política explica qué información trata Whagons Systems LLC (Whagons) en whagons.com y en la plataforma Whagons, quién la controla, dónde se guarda y qué servicios externos la reciben.',
     updatedLabel: 'Última actualización',
-    updatedDate: '1 de noviembre de 2026',
+    updatedDate: UPDATED.es,
     sections: [
       {
-        title: '1. Alcance',
+        title: '1. Quién controla los datos',
         body: [
-          'Esta política aplica a https://whagons.com, a los formularios y comunicaciones comerciales asociados al sitio, y al uso de la plataforma Whagons, incluyendo sus módulos de gestión operativa, asistente con inteligencia artificial, flujos de trabajo, integraciones, formularios, firmas y funciones móviles o web.',
-          'Si tu organización tiene un contrato o acuerdo de servicios con Whagons, ese documento puede complementar esta política para el uso empresarial de la plataforma.',
+          'Las organizaciones que usan Whagons (nuestros clientes) controlan los datos que ellas y sus usuarios ponen en la plataforma: tareas, archivos, mensajes, fichas de personal, fichas de huéspedes, grabaciones de llamadas y todo lo demás que crean. Whagons trata esos datos en nombre del cliente y siguiendo sus instrucciones.',
+          'Whagons es responsable de sus propios datos: las cuentas y la facturación de los clientes, lo que se envía desde whagons.com y los diagnósticos descritos en la sección 4.',
+          'Si tu cuenta de Whagons te la dio tu empleador u otra organización, esa organización decide cómo se usan tus datos en la plataforma.',
         ],
       },
       {
-        title: '2. Información que recopilamos',
-        body: ['Podemos recopilar las siguientes categorías de información:'],
+        title: '2. Información de whagons.com',
+        body: ['En el sitio web recibimos:'],
         bullets: [
-          'Datos de contacto y negocio que nos envías al solicitar un demo o brief, como nombre, correo electrónico, empresa, industria, teléfono y tamaño del equipo operativo.',
-          'Información de cuenta y administración cuando una organización implementa Whagons, como usuarios autorizados, roles, ubicaciones, equipos y preferencias de configuración.',
-          'Datos operativos cargados o generados dentro de la plataforma, incluyendo tareas, flujos, aprobaciones, formularios, documentación, registros, métricas, comentarios y archivos relacionados con la operación del cliente.',
-          'Información técnica y de uso, como dirección IP, ubicación aproximada (ciudad y país), tipo de navegador, dispositivo, páginas visitadas, tiempos de acceso, idioma y registros necesarios para seguridad, soporte y rendimiento.',
-          'Preferencias almacenadas en tu navegador para mejorar la experiencia del sitio, por ejemplo configuraciones visuales guardadas localmente.',
-          'Datos provenientes de integraciones de terceros cuando el cliente decide conectar sistemas como ERP, CRM, herramientas de comunicación o autenticación empresarial.',
+          'Lo que envías en los formularios de demo, evaluación y diagnóstico, por ejemplo nombre, empresa u hotel, cargo, correo, teléfono si lo das, industria, tamaño del equipo, idioma y la campaña que te trajo si la hay, junto con la ciudad y el país desde donde te conectas. Te añadimos a nuestra lista de correo en Flodesk. Las solicitudes de demo y evaluación también nos envían un aviso interno por Resend.',
+          'Preferencias guardadas en tu navegador: el idioma (una cookie), el tipo de enchufe que elegiste en la página de inicio y tus reacciones en el blog (almacenamiento local).',
+          'Las direcciones IP y los datos de cada petición que nuestros proveedores de alojamiento y red necesitan para servir el sitio.',
         ],
       },
       {
-        title: '3. Cómo usamos la información',
-        body: ['Usamos la información para:'],
+        title: '3. Información de la plataforma',
+        body: [
+          'Lo que guarda la plataforma depende de los módulos que active cada cliente. Estas son las categorías:',
+        ],
         bullets: [
-          'Operar, mantener y mejorar el sitio web y la plataforma Whagons.',
-          'Responder a solicitudes comerciales, coordinar demos, enviar briefs y dar seguimiento a oportunidades comerciales.',
-          'Provisionar cuentas, autenticar usuarios, habilitar automatizaciones, integraciones, reportes y funciones del asistente con inteligencia artificial.',
-          'Monitorear seguridad, prevenir abuso, investigar incidentes y proteger la integridad de los sistemas.',
-          'Cumplir obligaciones legales, regulatorias, contractuales o de auditoría.',
-          'Comunicarnos contigo sobre actualizaciones relevantes del servicio, soporte, cambios materiales y, cuando corresponda, comunicaciones comerciales relacionadas con Whagons.',
+          'Cuenta y perfil: nombre, correo, teléfono, foto, rol, equipos y datos de inicio de sesión.',
+          'Trabajo: tareas, comentarios, archivos, fotos, documentos, formularios, aprobaciones, mensajes de chat y sus adjuntos.',
+          'Ubicación en vivo: mientras un usuario comparte su ubicación, su posición precisa (latitud, longitud, precisión y rumbo) es visible para los compañeros con permiso para verla. Solo se guarda el último punto. Por defecto, compartir se reactiva al recargar la app; un administrador puede desactivar esa reactivación. Las alertas de emergencia usan las ubicaciones recientes.',
+          'Ubicación al fichar: si la organización lo exige, la ubicación y los datos del dispositivo al marcar la entrada.',
+          'Presencia: si un usuario está activo, inactivo o desconectado, según la actividad de teclado y ratón (inactivo tras 5 minutos), visible para toda la organización. Un administrador puede desactivar la presencia.',
+          'Llamadas: las llamadas de Whagons Calling se graban y se transcriben, incluida la voz y las palabras de la otra persona. Quien llama confirma el consentimiento y la otra persona escucha un aviso de que la llamada se graba. En Relay, los administradores de la organización definen las reglas de grabación y aviso. También se guardan números de teléfono y contactos telefónicos.',
+          'Voz y dictado: el audio dictado se convierte en texto. Los borradores de tareas por voz guardan su audio y transcripción durante 7 días. Advanced Voice guarda la transcripción de cada turno.',
+          'Conversaciones con el asistente de IA: su contenido completo, visible solo para quien las escribió.',
+          'Notificaciones push: el token del dispositivo y el título y el texto de cada notificación, que Google y Apple entregan de forma legible.',
+          'Personal y RR. HH.: nombre legal, correo y teléfono personales, fecha de nacimiento, nacionalidad, domicilio, hasta 5 contactos de emergencia, estados como baja por enfermedad o por maternidad o paternidad, y motivos de ausencia escritos en texto libre.',
+          'Reclutamiento: datos de contacto de candidatos, CV, respuestas, valoraciones y motivos de rechazo.',
+          'Huéspedes de hotel: nombre, idioma, grupo de edad (que puede indicar que el huésped es un niño), si es VIP, y preferencias y notas en texto libre.',
+          'Contactos de CRM.',
+          'Formularios públicos: lo que escriben las personas que los envían, que pueden hacerlo sin cuenta.',
+          'Registros de actividad: quién vio una tarea, escuchó una nota de voz, tocó una etiqueta NFC o confirmó la lectura de un documento (con su dirección IP).',
+          'Facturación: el correo de facturación y el número de usuarios, gestionados con Stripe.',
+          'Datos de los sistemas que el cliente decide conectar, como Microsoft 365, GitHub u Oracle OPERA Cloud.',
         ],
       },
       {
-        title: '4. Base legal y permisos',
+        title: '4. Diagnósticos',
         body: [
-          'Dependiendo de tu relación con Whagons y de tu jurisdicción, tratamos información para ejecutar un contrato, responder a una solicitud previa a la contratación, cumplir obligaciones legales, proteger intereses legítimos del negocio o con base en tu consentimiento.',
-          'Cuando el tratamiento dependa de tu consentimiento, puedes retirarlo en cualquier momento para futuros tratamientos escribiéndonos a hello@whagons.com.',
+          'Informes de error. Cuando algo falla en la app, esta envía un informe automáticamente, incluidos los errores y avisos que escriben la app y sus librerías. El informe contiene el mensaje y la traza del error; la dirección de la página sin los valores de la consulta; los pasos previos al error, que pueden incluir el texto de un control que el usuario pulsó; datos del navegador y del dispositivo (navegador, sistema, idioma, zona horaria, tamaño de pantalla, memoria y conexión); un identificador de dispositivo y uno de sesión; y los identificadores de la organización, la cuenta y el miembro, con su rol. Antes de enviarlo se quitan del mensaje y de la traza los tokens, secretos y correos. Los informes se guardan en un almacén de errores central de Whagons y nuestros ingenieros los leen para corregir fallos. No hay un ajuste para desactivarlos.',
+          'Reportes de fallos. Un usuario puede enviar un reporte de fallo. Contiene su descripción y la transcripción si la dictó; hasta 8 capturas o grabaciones de pantalla sin audio; la dirección de la página sin valores sensibles y los identificadores del espacio y la tarea; datos del navegador, la pantalla, la red y la memoria; identificadores del dispositivo y de la sesión de soporte; y los últimos 20 pasos en la interfaz y eventos de diagnóstico, que pueden incluir el texto de lo que pulsó. Se guarda en la base de datos de la organización y lo ven los usuarios con el rol System Admin.',
         ],
       },
       {
-        title: '5. Cómo compartimos información',
-        body: ['No vendemos tu información personal. Podemos compartirla únicamente en estos contextos:'],
+        title: '5. Inteligencia artificial',
+        body: [
+          'Las funciones de IA envían lo necesario para cada petición, por ejemplo la conversación, las tareas o registros implicados, nombres de miembros (o el correo si no hay nombre), adjuntos, audio de llamadas o texto dictado, a proveedores de modelos a través de OpenRouter.',
+          'Exigimos retención cero de datos en cada petición a OpenRouter: los proveedores que la atienden no guardan los datos después de responder y no entrenan modelos con ellos.',
+          'La excepción es la voz en vivo (dictado en vivo, Advanced Voice y transcripción en vivo), que se conecta directamente con OpenAI. No tiene retención cero; se rige por la política de datos de la API de OpenAI. La voz en vivo solo está disponible para organizaciones de Estados Unidos.',
+          'Los proveedores de IA están en nuestra lista de subencargados.',
+        ],
+        links: [{ label: 'Subencargados', href: '/es/subprocessors' }],
+      },
+      {
+        title: '6. Acceso del personal de Whagons',
+        body: [
+          'Para dar soporte, ingenieros autorizados de Whagons pueden entrar en la organización de un cliente y actuar como uno de sus usuarios. Solo pueden hacerlo los ingenieros de una lista aprobada. Hoy no se pide a la organización que apruebe cada acceso y estos accesos no quedan en un registro que la organización pueda ver.',
+        ],
+      },
+      {
+        title: '7. Con quién compartimos información',
+        body: ['No vendemos información personal ni la compartimos para publicidad. La compartimos solo:'],
         bullets: [
-          'Con proveedores que nos ayudan a operar el negocio y la plataforma, por ejemplo servicios de hosting, correo, soporte, seguridad, autenticación o gestión de leads.',
-          'Con herramientas que el cliente decida integrar a Whagons para habilitar procesos de negocio, notificaciones, reportes o sincronización de datos.',
-          'Con afiliadas o entidades relacionadas cuando sea necesario para prestar el servicio, administrar contratos o dar soporte.',
-          'Cuando la ley, una autoridad competente o un proceso legal válido lo exijan.',
-          'Como parte de una reorganización, fusión, adquisición o venta de activos, sujeto a las salvaguardas aplicables.',
+          'Con los subencargados de nuestra lista, para prestar el servicio.',
+          'Con los sistemas que el cliente decide conectar.',
+          'Cuando lo exija la ley o un proceso legal válido.',
+          'En una reorganización, fusión, adquisición o venta de activos, con las salvaguardas aplicables.',
         ],
+        links: [{ label: 'Subencargados', href: '/es/subprocessors' }],
       },
       {
-        title: '6. Marketing y formularios del sitio',
-        body: [
-          'Cuando completas un formulario de demo o brief, la información enviada puede utilizarse para contactarte, clasificar tu interés comercial y enviarte seguimiento relacionado con Whagons.',
-          'Actualmente utilizamos proveedores de automatización y gestión de leads para procesar estos envíos. Si no deseas recibir futuras comunicaciones comerciales, puedes darte de baja o solicitar la exclusión escribiéndonos a hello@whagons.com.',
+        title: '8. Dónde se guardan los datos',
+        bullets: [
+          'Los servidores de la plataforma están en DigitalOcean, en Nueva York (Estados Unidos). Cada organización tiene su propia base de datos.',
+          'Los archivos se guardan en un almacenamiento privado de Cloudflare R2, que elige la región automáticamente.',
+          'Mientras terminamos de mover nuestra infraestructura, mantenemos un entorno de recuperación en Hetzner, en Finlandia, que puede contener copias de los datos de la plataforma.',
+          'Los subencargados pueden tratar datos en los lugares indicados en su lista.',
         ],
-      },
-      {
-        title: '7. Cookies, almacenamiento local y tecnologías similares',
-        body: [
-          'El sitio puede utilizar almacenamiento local del navegador y tecnologías similares para recordar preferencias, mantener funciones del sitio y apoyar mediciones técnicas básicas.',
-          'Tu navegador te permite bloquear o eliminar estas tecnologías, aunque hacerlo puede afectar algunas funciones del sitio.',
-        ],
-      },
-      {
-        title: '8. Seguridad y retención',
-        body: [
-          'Aplicamos medidas administrativas, técnicas y organizativas razonables para proteger la información contra acceso no autorizado, pérdida, alteración o divulgación indebida. Ningún sistema es completamente infalible, por lo que no podemos garantizar seguridad absoluta.',
-          'Conservamos la información durante el tiempo necesario para los fines descritos en esta política, para cumplir obligaciones legales, resolver disputas, hacer cumplir acuerdos y mantener registros comerciales y operativos legítimos.',
-          'Los plazos de retención por categoría y la forma en que eliminamos los datos, incluidos los datos financieros recibidos a través de Plaid, están en nuestra Política de Retención y Eliminación de Datos.',
-        ],
-        links: [{ label: 'Política de Retención y Eliminación de Datos', href: '/es/data-retention' }],
+        body: [],
       },
       {
         title: '9. Transferencias internacionales',
         body: [
-          'Whagons puede procesar o almacenar información en países distintos al tuyo, incluyendo a través de proveedores de infraestructura y software. Cuando esto ocurra, aplicaremos medidas razonables para proteger la información de acuerdo con la legislación aplicable y nuestros compromisos contractuales.',
+          'Las bases de datos de la plataforma están en Estados Unidos, los archivos están en Cloudflare R2 (que elige la región automáticamente) y una copia de recuperación puede estar en Finlandia. Si tu organización lo necesita, ofrecemos un acuerdo de tratamiento de datos (DPA) con las cláusulas contractuales tipo. Pídelo en hello@whagons.com.',
         ],
       },
       {
-        title: '10. Tus derechos',
+        title: '10. Seguridad y retención',
         body: [
-          'Según tu jurisdicción, podrías tener derecho a solicitar acceso, corrección, actualización, portabilidad, limitación, objeción o eliminación de tu información personal.',
-          'Si deseas ejercer alguno de estos derechos, escríbenos a hello@whagons.com. Podremos solicitar información adicional para verificar tu identidad y procesar la solicitud de forma segura.',
+          'Los controles de seguridad actuales están en nuestra Política de Seguridad. Cuánto tiempo guardamos cada tipo de dato, y cómo se elimina, está en nuestra Política de Retención de Datos.',
+        ],
+        links: [
+          { label: 'Política de Seguridad', href: '/es/security' },
+          { label: 'Política de Retención de Datos', href: '/es/data-retention' },
         ],
       },
       {
-        title: '11. Menores de edad',
+        title: '11. Tus derechos',
         body: [
-          'Whagons no está dirigido a menores de edad y no recopilamos intencionalmente información personal de niños a través del sitio o la plataforma. Si crees que un menor nos ha proporcionado información, contáctanos para revisarlo y eliminarla cuando corresponda.',
+          'Para datos de la plataforma, dirígete a la organización que te dio acceso: ella controla esos datos y nosotros la ayudamos a responder. Si nos escribes sobre datos de la plataforma, pasaremos tu solicitud a esa organización.',
+          'Para los datos que controla Whagons (sitio web, cuentas, facturación y diagnósticos), escríbenos a hello@whagons.com. Según dónde vivas, puedes tener derecho a acceder a tus datos, corregirlos, eliminarlos u oponerte a su tratamiento. Verificaremos tu identidad antes de actuar. Si te diste de alta en nuestra lista de correo, puedes darte de baja en cualquier momento.',
         ],
       },
       {
-        title: '12. Cambios a esta política',
+        title: '12. Menores de edad',
         body: [
-          'Podemos actualizar esta Política de Privacidad periódicamente para reflejar cambios en el servicio, prácticas de tratamiento o requisitos legales. Publicaremos la versión vigente en esta página con su fecha de actualización.',
+          'Whagons no está dirigido a menores y no recopilamos a sabiendas datos de menores para nuestros propios fines. Los clientes, por ejemplo hoteles, pueden guardar fichas de huéspedes que incluyen a menores. Esos datos son del cliente, que responde por ellos.',
         ],
       },
       {
-        title: '13. Contacto',
+        title: '13. Cookies y almacenamiento del navegador',
         body: [
-          'Si tienes preguntas sobre esta Política de Privacidad o sobre cómo Whagons trata información, puedes escribirnos a hello@whagons.com.',
+          'whagons.com y la plataforma usan cookies y almacenamiento del navegador solo para funcionar: mantener la sesión, recordar el idioma y los ajustes, tener los datos disponibles sin conexión, guardar el identificador de dispositivo de los informes de error y retener esos informes mientras no hay conexión.',
+          'No usamos rastreadores de publicidad ni herramientas de analítica que te sigan entre sitios. La página de inicio de sesión de cada organización carga Cloudflare Web Analytics, que cuenta visitas sin cookies ni almacenamiento en el navegador.',
+        ],
+      },
+      {
+        title: '14. Cambios a esta política',
+        body: [
+          'Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha.',
+        ],
+      },
+      {
+        title: '15. Contacto',
+        body: [
+          'Whagons Systems LLC es una sociedad de responsabilidad limitada de California. Para preguntas sobre esta política, escríbenos a hello@whagons.com.',
         ],
       },
     ],
@@ -143,111 +183,138 @@ export const privacyContent: Record<Language, LegalPageContent> = {
     eyebrow: 'Legal',
     title: 'Privacy Policy',
     intro:
-      'This Privacy Policy explains how Whagons Systems LLC (Whagons, we, or us) collects, uses, protects, and shares information when you visit the U.S. website, request a Hotel Handoff Leak Scan, or use the Whagons platform.',
+      'This policy explains what information Whagons Systems LLC (Whagons, we) handles on whagons.com and in the Whagons platform, who controls it, where it is stored and which outside services receive it.',
     updatedLabel: 'Last updated',
-    updatedDate: 'November 1, 2026',
+    updatedDate: UPDATED.en,
     sections: [
       {
-        title: '1. Scope',
+        title: '1. Who controls the data',
         body: [
-          'This policy applies to the English-language U.S. market at https://whagons.com/en, its Hotel Handoff Leak Scan and related commercial communications, and use of the Whagons platform, including workflow, form, documentation, analytics, integration, AI-assisted, and web features.',
-          'If your organization has a separate order form, master services agreement, or services contract with Whagons, that document may supplement this policy for enterprise use of the platform.',
+          'Organizations that use Whagons (our customers) control the data they and their users put into the platform: tasks, files, messages, people records, guest records, call recordings and everything else they create. Whagons processes that data on the customer’s behalf and on its instructions.',
+          'Whagons is responsible for its own data: customer accounts and billing, what is sent through whagons.com, and the diagnostics described in section 4.',
+          'If your employer or another organization gave you a Whagons account, that organization decides how your data in the platform is used.',
         ],
       },
       {
-        title: '2. Information we collect',
-        body: ['We may collect the following categories of information:'],
+        title: '2. Information from whagons.com',
+        body: ['On the website we receive:'],
         bullets: [
-          'Contact and business information you submit when requesting a Hotel Handoff Leak Scan, such as name, work email address, hotel or management company, role, phone number, property count, workflow category, and preferred contact method.',
-          'Account and administration information when an organization implements Whagons, such as authorized users, roles, locations, teams, and configuration preferences.',
-          'Operational data uploaded to or generated within the platform, including tasks, workflows, approvals, forms, documentation, logs, metrics, comments, and files related to the customer’s operations.',
-          'Technical and usage information such as IP address, approximate location (city and country), browser type, device information, visited pages, access times, language, and logs needed for security, support, and performance.',
-          'Preferences stored in your browser to improve the website experience, for example locally saved visual settings.',
-          'Data made available through third-party integrations when a customer chooses to connect systems such as ERP, CRM, communication tools, or enterprise authentication providers.',
+          'What you send in the demo, evaluation and scan request forms, such as name, company or hotel, role, email, phone if you give one, industry, team size, language and the campaign that brought you if any, along with the city and country you connect from. We add you to our email list in Flodesk. Demo and evaluation requests also send us an internal notification through Resend.',
+          'Preferences kept in your browser: your language (a cookie), the plug type you chose on the home page and your reactions on blog posts (local storage).',
+          'IP addresses and request details that our hosting and network providers need to serve the site.',
         ],
       },
       {
-        title: '3. How we use information',
-        body: ['We use information to:'],
+        title: '3. Information in the platform',
+        body: ['What the platform holds depends on the modules each customer turns on. These are the categories:'],
         bullets: [
-          'Operate, maintain, and improve the website and the Whagons platform.',
-          'Respond to commercial inquiries, coordinate Hotel Handoff Leak Scans, prepare requested scorecards, and follow up on hotel pilot opportunities.',
-          'Provision accounts, authenticate users, enable automations, integrations, reporting, and AI assistant functionality.',
-          'Monitor security, prevent misuse, investigate incidents, and protect the integrity of our systems.',
-          'Comply with legal, regulatory, contractual, and audit-related obligations.',
-          'Communicate with you about relevant service updates, support matters, material changes, and, where appropriate, Whagons-related marketing communications.',
+          'Account and profile: name, email, phone, photo, role, teams and sign-in details.',
+          'Work: tasks, comments, files, photos, documents, forms, approvals, chat messages and their attachments.',
+          'Live location: while a user shares their location, their precise position (latitude, longitude, accuracy and heading) is visible to colleagues with permission to see it. Only the latest point is kept. By default, sharing turns back on when the app reloads; an admin can switch that off. Emergency alerts use recent locations.',
+          'Clock-in location: if the organization requires it, the location and device details recorded when someone clocks in.',
+          'Presence: whether a user is active, idle or offline, based on keyboard and mouse activity (idle after 5 minutes), visible to the whole organization. An admin can turn presence off.',
+          'Calls: calls made with Whagons Calling are recorded and transcribed, including the other party’s voice and words. The caller confirms consent and the other party hears a notice that the call is recorded. In Relay, the organization’s admins set the recording and notice rules. Phone numbers and phone contacts are stored too.',
+          'Voice and dictation: dictated audio is turned into text. Voice task drafts keep their audio and transcript for 7 days. Advanced Voice keeps a transcript of each turn.',
+          'AI assistant conversations: their full content, visible only to the person who wrote them.',
+          'Push notifications: the device token, and each notification’s title and text, which Google and Apple deliver in readable form.',
+          'People and HR: legal name, personal email and phone, date of birth, nationality, home address, up to 5 emergency contacts, statuses such as sick or parental leave, and free-text reasons for time off.',
+          'Recruiting: candidates’ contact details, CVs, answers, ratings and rejection reasons.',
+          'Hotel guests: name, language, age group (which can mark a guest as a child), VIP status, and free-text preferences and notes.',
+          'CRM contacts.',
+          'Public forms: whatever submitters enter. They can submit without an account.',
+          'Activity logs: who viewed a task, listened to a voice memo, tapped an NFC tag or acknowledged a document (with their IP address).',
+          'Billing: the billing email and seat count, handled with Stripe.',
+          'Data from systems the customer chooses to connect, such as Microsoft 365, GitHub or Oracle OPERA Cloud.',
         ],
       },
       {
-        title: '4. Legal bases and permissions',
+        title: '4. Diagnostics',
         body: [
-          'Depending on your relationship with Whagons and your jurisdiction, we process information to perform a contract, respond to pre-contract requests, comply with legal obligations, pursue legitimate business interests, or based on your consent.',
-          'Where processing depends on consent, you may withdraw it at any time for future processing by contacting us at hello@whagons.com.',
+          'Error reports. When something fails in the app, it sends a report automatically, including errors and warnings written by the app and its libraries. A report contains the error message and stack trace; the page address without query values; the steps before the error, which can include the text of a control the user clicked; browser and device details (browser, operating system, language, time zone, screen size, memory and connection); a device ID and a session ID; and the organization, account and member IDs and role. Tokens, secrets and email addresses are removed from the message and stack trace before it is sent. Reports are kept in a central Whagons error store, and our engineers read them to fix problems. There is no setting to turn them off.',
+          'Bug reports. A user can send a bug report. It contains their description and, if they dictated it, the transcript; up to 8 screenshots or silent screen recordings; the page address with sensitive values removed and the workspace and task IDs; browser, screen, network and memory details; device and support session IDs; and the last 20 interface steps and diagnostic events, which can include the text of what they clicked. It is stored in the organization’s database and seen by users with the System Admin role.',
         ],
       },
       {
-        title: '5. How we share information',
-        body: ['We do not sell personal information. We may share it only in these contexts:'],
+        title: '5. Artificial intelligence',
+        body: [
+          'AI features send what each request needs, such as the conversation, the tasks or records involved, member names (or email if there is no name), attachments, call audio or dictated text, to model providers through OpenRouter.',
+          'We require zero data retention on every OpenRouter request: the providers that handle it do not keep the data after responding and do not train models on it.',
+          'The exception is live voice (live dictation, Advanced Voice and live transcription), which connects to OpenAI directly. It is not covered by zero data retention; OpenAI’s API data policy applies. Live voice is available only to organizations in the United States.',
+          'The AI providers are listed on our subprocessors page.',
+        ],
+        links: [{ label: 'Subprocessors', href: '/en/subprocessors' }],
+      },
+      {
+        title: '6. Whagons staff access',
+        body: [
+          'To provide support, authorized Whagons engineers can open a customer’s organization and act as one of its users. Only engineers on an approved list can do this. Today the organization is not asked to approve each visit, and visits are not recorded in a log the organization can see.',
+        ],
+      },
+      {
+        title: '7. Who we share information with',
+        body: ['We do not sell personal information or share it for advertising. We share it only:'],
         bullets: [
-          'With service providers that help us operate the business and platform, such as hosting, email, support, security, authentication, or lead-management providers.',
-          'With tools a customer chooses to integrate with Whagons in order to enable business processes, notifications, reporting, or data synchronization.',
-          'With affiliates or related entities where needed to deliver the service, administer contracts, or provide support.',
-          'When required by law, competent authority, or valid legal process.',
-          'As part of a reorganization, merger, acquisition, financing, or sale of assets, subject to applicable safeguards.',
+          'With the subprocessors on our list, to provide the service.',
+          'With systems the customer chooses to connect.',
+          'When the law or valid legal process requires it.',
+          'In a reorganization, merger, acquisition or sale of assets, with the applicable safeguards.',
         ],
+        links: [{ label: 'Subprocessors', href: '/en/subprocessors' }],
       },
       {
-        title: '6. Website forms and marketing communications',
-        body: [
-          'When you request a Hotel Handoff Leak Scan, the submitted information may be used to review the request, contact you using the selected method, prepare the working session, and send follow-up related to the scan or a potential hotel pilot.',
-          'We currently use automation and lead-management providers to process these submissions. If you no longer want to receive marketing communications, you can unsubscribe or request removal by contacting hello@whagons.com.',
+        title: '8. Where data is stored',
+        body: [],
+        bullets: [
+          'Platform servers run at DigitalOcean in New York, United States. Each organization has its own database.',
+          'Files are kept in private Cloudflare R2 storage, which chooses the region automatically.',
+          'While we finish moving our infrastructure, we keep a recovery environment at Hetzner in Finland, which can hold copies of platform data.',
+          'Subprocessors may process data in the locations shown on their list.',
         ],
-      },
-      {
-        title: '7. Cookies, local storage, and similar technologies',
-        body: [
-          'The website may use browser local storage and similar technologies to remember preferences, support site functionality, and enable basic technical measurement.',
-          'Your browser allows you to block or clear these technologies, although some website functionality may be affected if you do so.',
-        ],
-      },
-      {
-        title: '8. Security and retention',
-        body: [
-          'We apply reasonable administrative, technical, and organizational measures to protect information against unauthorized access, loss, alteration, or improper disclosure. No system is completely fail-safe, so we cannot guarantee absolute security.',
-          'We retain information for as long as needed for the purposes described in this policy, to comply with legal obligations, resolve disputes, enforce agreements, and maintain legitimate business and operational records.',
-          'Retention periods for each category, and how we delete data, including financial data received through Plaid, are set out in our Data Retention and Disposal Policy.',
-        ],
-        links: [{ label: 'Data Retention and Disposal Policy', href: '/en/data-retention' }],
       },
       {
         title: '9. International transfers',
         body: [
-          'Whagons may process or store information in countries other than your own, including through infrastructure and software providers. When this happens, we apply reasonable measures to protect information in line with applicable law and our contractual commitments.',
+          'Platform databases are in the United States, files are in Cloudflare R2 (which chooses the region automatically), and a recovery copy can be in Finland. If your organization needs one, we offer a data processing agreement (DPA) that includes the standard contractual clauses. Ask at hello@whagons.com.',
         ],
       },
       {
-        title: '10. Your rights',
+        title: '10. Security and retention',
         body: [
-          'Depending on your jurisdiction, you may have rights to request access, correction, updating, portability, restriction, objection, or deletion of personal information.',
-          'To exercise any applicable rights, contact us at hello@whagons.com. We may request additional information to verify identity and process the request securely.',
+          'Our current security controls are on our Security Policy page. How long we keep each kind of data, and how it is deleted, is on our Data Retention Policy page.',
+        ],
+        links: [
+          { label: 'Security Policy', href: '/en/security' },
+          { label: 'Data Retention Policy', href: '/en/data-retention' },
         ],
       },
       {
-        title: '11. Children',
+        title: '11. Your rights',
         body: [
-          'Whagons is not directed to children and we do not knowingly collect personal information from children through the website or platform. If you believe a child has provided information to us, contact us so we can review and delete it where appropriate.',
+          'For platform data, contact the organization that gave you access: it controls that data, and we help it respond. If you write to us about platform data, we will pass your request to that organization.',
+          'For data Whagons controls (website, accounts, billing and diagnostics), write to hello@whagons.com. Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. We will verify your identity before acting. If you joined our email list, you can unsubscribe at any time.',
         ],
       },
       {
-        title: '12. Changes to this policy',
+        title: '12. Children',
         body: [
-          'We may update this Privacy Policy from time to time to reflect changes in the service, processing practices, or legal requirements. We will post the current version on this page together with its effective date.',
+          'Whagons is not directed at children, and we do not knowingly collect children’s data for our own purposes. Customers such as hotels may store guest records that include minors. That data belongs to the customer, which is responsible for it.',
         ],
       },
       {
-        title: '13. Contact',
+        title: '13. Cookies and browser storage',
         body: [
-          'Whagons Systems LLC is a California limited liability company. If you have questions about this Privacy Policy or how Whagons handles information, contact us at hello@whagons.com.',
+          'whagons.com and the platform use cookies and browser storage only to work: keeping you signed in, remembering your language and settings, keeping data available offline, storing the device ID used in error reports, and holding those reports while you are offline.',
+          'We use no advertising trackers and no analytics tools that follow you across sites. Each organization’s sign-in page loads Cloudflare Web Analytics, which counts visits without cookies or browser storage.',
+        ],
+      },
+      {
+        title: '14. Changes to this policy',
+        body: ['If we change this policy, we will post the new version on this page with its date.'],
+      },
+      {
+        title: '15. Contact',
+        body: [
+          'Whagons Systems LLC is a California limited liability company. For questions about this policy, write to hello@whagons.com.',
         ],
       },
     ],
@@ -259,19 +326,202 @@ export const privacyContent: Record<Language, LegalPageContent> = {
   },
 };
 
+export const subprocessorsContent: Record<Language, LegalPageContent> = {
+  es: {
+    eyebrow: 'Legal',
+    title: 'Subencargados',
+    intro:
+      'Los servicios externos que reciben datos para que Whagons funcione: qué hace cada uno, qué datos recibe y dónde está.',
+    updatedLabel: 'Última actualización',
+    updatedDate: UPDATED.es,
+    sections: [
+      {
+        title: '1. Subencargados de la plataforma',
+        body: [],
+        table: {
+          columns: ['Proveedor', 'Para qué', 'Datos que recibe', 'Ubicación'],
+          rows: [
+            ['DigitalOcean', 'Servidores y bases de datos de la plataforma', 'Todos los datos de la plataforma', 'Estados Unidos (Nueva York)'],
+            ['Hetzner', 'Entorno de recuperación mientras terminamos de mover la infraestructura', 'Copias de los datos de la plataforma para recuperación', 'Finlandia'],
+            ['Cloudflare', 'Red, TLS, DNS, almacenamiento de archivos (R2), audio y video de las llamadas dentro de la app (Cloudflare Realtime y relés TURN) y conteo de visitas en las páginas de inicio de sesión', 'Tráfico hacia Whagons, los archivos subidos, el audio y el video de las llamadas dentro de la app y las visitas a esas páginas, sin cookies', 'Red global; R2 elige la región automáticamente'],
+            ['Google Firebase (Identity Platform)', 'Inicio de sesión', 'Correo, nombre, credenciales o proveedor de inicio de sesión y eventos de sesión', 'Estados Unidos'],
+            ['Google Firebase Cloud Messaging', 'Notificaciones push en Android y web', 'Título y texto de la notificación, legibles, y el token del dispositivo', 'Red global de Google'],
+            ['Apple Push Notification service', 'Notificaciones push en iPhone', 'Título y texto de la notificación, legibles, y el token del dispositivo', 'Red global de Apple'],
+            ['OpenRouter', 'Envía las peticiones de IA a los proveedores de modelos, con retención cero de datos', 'Conversaciones, tareas, registros de espacios y de CRM, nombres de miembros (o el correo si no hay nombre), adjuntos, audio de llamadas y texto dictado', 'Estados Unidos; el proveedor que atiende cada petición puede estar en otro país'],
+            ['OpenAI (directo)', 'Voz en vivo: dictado en vivo, Advanced Voice y transcripción en vivo. Solo organizaciones de Estados Unidos', 'Audio en vivo y su transcripción', 'Estados Unidos'],
+            ['Telnyx', 'Telefonía para Calling y Relay', 'Números de teléfono, audio y grabaciones de llamadas. Telnyx borra su copia de la grabación cuando pasa al almacenamiento de Whagons', 'Estados Unidos'],
+            ['Resend', 'Envío de correo: invitaciones, correos de flujos de trabajo, reportes programados y avisos de los formularios del sitio', 'Destinatario, contenido y adjuntos del correo', 'Estados Unidos'],
+            ['Stripe', 'Facturación', 'Correo de facturación, número de usuarios y los datos de pago que se introducen en Stripe', 'Estados Unidos'],
+            ['scrape.do', 'Búsqueda y lectura de páginas web, incluidas páginas de búsqueda de Google Maps, para la investigación de empresas y la investigación profunda', 'Consultas de búsqueda y direcciones de las páginas que hay que leer', 'Estados Unidos'],
+            ['Wikimedia Commons', 'Búsqueda de imágenes para los documentos y presentaciones que crea el asistente', 'Las palabras de búsqueda', 'Estados Unidos'],
+          ],
+        },
+        after: [
+          'OpenRouter envía cada petición a un proveedor que aloja el modelo elegido y acepta retención cero. Los modelos en uso son de OpenAI, Anthropic, Google, DeepSeek, Moonshot AI y Z.ai, además de Deepgram y Whisper para transcribir y modelos alojados en Fireworks.',
+        ],
+      },
+      {
+        title: '2. Servicios del sitio web',
+        body: [],
+        table: {
+          columns: ['Proveedor', 'Para qué', 'Datos que recibe', 'Ubicación'],
+          rows: [
+            ['Flodesk', 'Nuestra lista de correo para solicitudes de demo y evaluación', 'Los campos del formulario', 'Estados Unidos'],
+            ['Resend', 'Aviso interno de cada solicitud', 'Los campos del formulario', 'Estados Unidos'],
+            ['ipwho.is', 'Obtener la ciudad y el país de una solicitud cuando la red no los indica', 'Dirección IP', 'Sin confirmar'],
+          ],
+        },
+      },
+      {
+        title: '3. Integraciones que elige el cliente',
+        body: [
+          'No son subencargados nuestros. El cliente decide conectarlas y los datos les llegan bajo el acuerdo del cliente con ese proveedor:',
+        ],
+        bullets: [
+          'Microsoft 365 y Microsoft Entra ID.',
+          'GitHub.',
+          'Oracle OPERA Cloud.',
+          'Webhooks hacia las direcciones que elige el cliente.',
+        ],
+      },
+      {
+        title: '4. Recursos que carga el navegador',
+        body: [
+          'Al usar la app, el navegador descarga algunos archivos directamente de estos servicios, que reciben tu dirección IP y los datos de tu navegador:',
+        ],
+        bullets: [
+          'Google Maps, para los mapas y sus teselas en los mapas de propiedades.',
+          'Open-Meteo, para el clima de la pantalla de inicio. El navegador envía coordenadas aproximadas.',
+          'Google Fonts, solo cuando la organización elige una fuente opcional.',
+          'jsDelivr, para imágenes de emoji y datos de iconos.',
+          'Unsplash y Pexels, para imágenes de fondo.',
+          'DiceBear, para imágenes de avatar en los ajustes.',
+          'unpkg, como respaldo para cargar el motor de animaciones.',
+          'Online Web Fonts, para una fuente decorativa de un tema.',
+          'YouTube o Vimeo, cuando una lección de capacitación enlaza un video alojado allí.',
+        ],
+      },
+      {
+        title: '5. Lo que operamos nosotros',
+        body: [
+          'LiveKit (parte del audio de las llamadas dentro de la app) y nuestro procesador de video, que elimina la ubicación GPS de los videos, funcionan en nuestros propios servidores. El filtro de ruido Krisp funciona en tu navegador. Ninguno es un tercero.',
+        ],
+      },
+      {
+        title: '6. Cambios',
+        body: [
+          'Actualizamos esta página antes de que un nuevo subencargado empiece a recibir datos. Para preguntas, escríbenos a hello@whagons.com.',
+        ],
+        links: [{ label: 'Política de Privacidad', href: '/es/privacy' }],
+      },
+    ],
+    ctaTitle: '¿Necesitas un DPA?',
+    ctaDescription: 'Te enviamos nuestro acuerdo de tratamiento de datos con las cláusulas contractuales tipo.',
+    primaryCta: 'Solicitar demo',
+    secondaryCta: 'Escribir a Whagons',
+  },
+  en: {
+    eyebrow: 'Legal',
+    title: 'Subprocessors',
+    intro: 'The outside services that receive data so Whagons can work: what each one does, what data it receives and where it is.',
+    updatedLabel: 'Last updated',
+    updatedDate: UPDATED.en,
+    sections: [
+      {
+        title: '1. Platform subprocessors',
+        body: [],
+        table: {
+          columns: ['Vendor', 'Purpose', 'Data it receives', 'Location'],
+          rows: [
+            ['DigitalOcean', 'Platform servers and databases', 'All platform data', 'United States (New York)'],
+            ['Hetzner', 'Recovery environment while we finish moving our infrastructure', 'Copies of platform data kept for recovery', 'Finland'],
+            ['Cloudflare', 'Network, TLS, DNS, file storage (R2), audio and video for in-app calls (Cloudflare Realtime and TURN relays), and visit counts on sign-in pages', 'Traffic to Whagons, uploaded files, in-app call audio and video, and visits to those pages without cookies', 'Global network; R2 chooses the region automatically'],
+            ['Google Firebase (Identity Platform)', 'Sign-in', 'Email, name, password or sign-in provider details, and sign-in events', 'United States'],
+            ['Google Firebase Cloud Messaging', 'Push notifications on Android and the web', 'Notification title and text in readable form, and the device token', 'Google’s global network'],
+            ['Apple Push Notification service', 'Push notifications on iPhone', 'Notification title and text in readable form, and the device token', 'Apple’s global network'],
+            ['OpenRouter', 'Sends AI requests to model providers, with zero data retention', 'Conversations, tasks, workspace and CRM records, member names (or email if there is no name), attachments, call audio and dictated text', 'United States; the provider that handles a request may be in another country'],
+            ['OpenAI (direct)', 'Live voice: live dictation, Advanced Voice and live transcription. US organizations only', 'Live audio and its transcript', 'United States'],
+            ['Telnyx', 'Phone calls for Calling and Relay', 'Phone numbers, call audio and recordings. Telnyx’s copy of a recording is deleted once it reaches Whagons storage', 'United States'],
+            ['Resend', 'Email delivery: invitations, workflow emails, scheduled reports and website form notifications', 'Recipient, email content and attachments', 'United States'],
+            ['Stripe', 'Billing', 'Billing email, seat count, and the payment details entered in Stripe', 'United States'],
+            ['scrape.do', 'Web search and page reading, including Google Maps search pages, for company research and deep research', 'Search queries and the addresses of pages to read', 'United States'],
+            ['Wikimedia Commons', 'Image search for documents and slides the assistant creates', 'The search words', 'United States'],
+          ],
+        },
+        after: [
+          'OpenRouter sends each request to a provider that hosts the chosen model and accepts zero data retention. The models in use come from OpenAI, Anthropic, Google, DeepSeek, Moonshot AI and Z.ai, plus Deepgram and Whisper for transcription and models hosted on Fireworks.',
+        ],
+      },
+      {
+        title: '2. Website services',
+        body: [],
+        table: {
+          columns: ['Vendor', 'Purpose', 'Data it receives', 'Location'],
+          rows: [
+            ['Flodesk', 'Our email list for demo and evaluation requests', 'The form fields', 'United States'],
+            ['Resend', 'Internal notification of each request', 'The form fields', 'United States'],
+            ['ipwho.is', 'Finds the city and country of a request when the network does not provide them', 'IP address', 'Not confirmed'],
+          ],
+        },
+      },
+      {
+        title: '3. Integrations the customer chooses',
+        body: [
+          'These are not our subprocessors. The customer chooses to connect them, and data reaches them under the customer’s own agreement with that provider:',
+        ],
+        bullets: ['Microsoft 365 and Microsoft Entra ID.', 'GitHub.', 'Oracle OPERA Cloud.', 'Webhooks to addresses the customer chooses.'],
+      },
+      {
+        title: '4. Resources your browser loads',
+        body: [
+          'When you use the app, your browser downloads some files directly from these services, which receive your IP address and browser details:',
+        ],
+        bullets: [
+          'Google Maps, for maps and map tiles on property maps.',
+          'Open-Meteo, for the weather on the Home screen. The browser sends approximate coordinates.',
+          'Google Fonts, only when the organization picks an optional font.',
+          'jsDelivr, for emoji images and icon data.',
+          'Unsplash and Pexels, for background images.',
+          'DiceBear, for avatar images in settings.',
+          'unpkg, as a fallback source for the animation renderer.',
+          'Online Web Fonts, for one theme’s decorative font.',
+          'YouTube or Vimeo, when a training lesson links a video hosted there.',
+        ],
+      },
+      {
+        title: '5. What we run ourselves',
+        body: [
+          'LiveKit (part of the audio for in-app calls) and our media worker, which strips GPS location from videos, run on our own servers. The Krisp noise filter runs in your browser. None of them is a third party.',
+        ],
+      },
+      {
+        title: '6. Changes',
+        body: [
+          'We update this page before a new subprocessor starts receiving data. For questions, write to hello@whagons.com.',
+        ],
+        links: [{ label: 'Privacy Policy', href: '/en/privacy' }],
+      },
+    ],
+    ctaTitle: 'Need a DPA?',
+    ctaDescription: 'We will send you our data processing agreement with the standard contractual clauses.',
+    primaryCta: 'Request a demo',
+    secondaryCta: 'Email Whagons',
+  },
+};
+
 export const termsContent: Record<Language, LegalPageContent> = {
   es: {
     eyebrow: 'Legal',
     title: 'Términos y Condiciones',
     intro:
-      'Estos Términos y Condiciones regulan el acceso y uso del sitio web de Whagons y de la plataforma Whagons. Al acceder al sitio, solicitar información comercial o utilizar los servicios, aceptas estos términos en nombre propio o de la organización que representas.',
+      'Estos Términos y Condiciones regulan el acceso y uso del sitio web de Whagons y de la plataforma Whagons que ofrece Whagons Systems LLC. Al acceder al sitio, solicitar información comercial o utilizar los servicios, aceptas estos términos en nombre propio o de la organización que representas.',
     updatedLabel: 'Última actualización',
-    updatedDate: '1 de abril de 2026',
+    updatedDate: UPDATED.es,
     sections: [
       {
         title: '1. Quiénes somos',
         body: [
-          'Whagons ofrece software de gestión operativa para organizaciones que necesitan control, automatización y visibilidad sobre sus operaciones. La plataforma puede incluir módulos de tareas, planes de trabajo, documentación, analítica, formularios, aprobaciones, integraciones y funciones asistidas por inteligencia artificial.',
+          'Whagons Systems LLC es una sociedad de responsabilidad limitada de California. Ofrece software de gestión operativa para organizaciones que necesitan control, automatización y visibilidad sobre sus operaciones. La plataforma puede incluir módulos de tareas, planes de trabajo, documentación, analítica, formularios, aprobaciones, integraciones y funciones asistidas por inteligencia artificial.',
         ],
       },
       {
@@ -299,91 +549,102 @@ export const termsContent: Record<Language, LegalPageContent> = {
         ],
       },
       {
-        title: '5. Datos del cliente y propiedad intelectual',
-        body: [
-          'Salvo que se indique lo contrario por escrito, tú o tu organización conservan los derechos sobre los datos, documentos, formularios, registros y demás contenido cargado a Whagons.',
-          'Whagons conserva todos los derechos sobre la plataforma, su diseño, marca, software, documentación, modelos, metodologías, mejoras y trabajos derivados. Estos términos no transfieren propiedad intelectual de Whagons al cliente.',
+        title: '5. Consentimientos y avisos',
+        body: ['El cliente es responsable de cumplir las leyes que se aplican a su uso de Whagons. En particular:'],
+        bullets: [
+          'Obtener el consentimiento que exija la ley para grabar llamadas. Algunos estados de EE. UU. y muchos países exigen el consentimiento de todas las partes, y en Relay el cliente define sus propias reglas de grabación y aviso.',
+          'Informar a sus empleados sobre la ubicación en vivo, la ubicación al fichar, la presencia y cualquier otro seguimiento que active.',
+          'Dar los avisos de privacidad necesarios a los huéspedes, a los candidatos y a quienes envían sus formularios públicos.',
         ],
       },
       {
-        title: '6. Licencia de uso',
+        title: '6. Datos del cliente y propiedad intelectual',
+        body: [
+          'Salvo que se indique lo contrario por escrito, tú o tu organización conservan los derechos sobre los datos, documentos, formularios, registros y demás contenido cargado a Whagons.',
+          'Whagons puede tratar los datos del cliente, incluidos los diagnósticos sobre su uso del servicio, solo para prestar, proteger y dar soporte al servicio.',
+          'Whagons conserva todos los derechos sobre la plataforma, su diseño, marca, software, documentación, modelos, metodologías, mejoras y trabajos derivados. Los datos del cliente no forman parte de esos trabajos derivados. Estos términos no transfieren propiedad intelectual de Whagons al cliente.',
+        ],
+        links: [{ label: 'Política de Privacidad', href: '/es/privacy' }],
+      },
+      {
+        title: '7. Licencia de uso',
         body: [
           'Sujeto al cumplimiento de estos términos y de cualquier orden comercial aplicable, Whagons te concede una licencia limitada, no exclusiva, no transferible y revocable para acceder y usar el servicio durante la vigencia contratada.',
         ],
       },
       {
-        title: '7. Funciones de inteligencia artificial, automatización e integraciones',
+        title: '8. Funciones de inteligencia artificial, automatización e integraciones',
         body: [
           'Whagons puede ofrecer recomendaciones, resúmenes, automatizaciones, asistentes conversacionales e integraciones con terceros. Estas funciones buscan apoyar la operación, pero no sustituyen criterio humano, revisión administrativa ni validación interna del cliente.',
           'Eres responsable de revisar decisiones, aprobaciones, comunicaciones automatizadas y resultados operativos antes de ejecutarlos en contextos sensibles, regulatorios, de seguridad, laborales o contractuales.',
+          'Los proveedores de IA que tratan las peticiones, y cómo tratan los datos, están en nuestra página de subencargados.',
         ],
+        links: [{ label: 'Subencargados', href: '/es/subprocessors' }],
       },
       {
-        title: '8. Tarifas y condiciones comerciales',
+        title: '9. Tarifas y condiciones comerciales',
         body: [
           'Los precios, alcances, límites de uso, periodos de servicio, impuestos, condiciones de facturación y cualquier compromiso específico se regirán por la propuesta, cotización, orden de servicio o contrato comercial aplicable entre Whagons y el cliente.',
           'Si no existe un acuerdo comercial separado, Whagons podrá suspender o limitar el acceso a servicios de pago hasta que las condiciones económicas hayan sido aceptadas por ambas partes.',
         ],
       },
       {
-        title: '9. Disponibilidad, cambios y beta features',
+        title: '10. Disponibilidad, cambios y funciones beta',
         body: [
           'Whagons puede actualizar, mejorar, modificar o descontinuar características del sitio o de la plataforma de forma periódica. Aunque buscamos continuidad razonable, no garantizamos que el servicio sea ininterrumpido, libre de errores o adecuado para todos los casos de uso.',
           'Las funciones beta, piloto o experimentales pueden ofrecerse “tal cual”, con soporte limitado y cambios frecuentes.',
         ],
       },
       {
-        title: '10. Servicios de terceros',
+        title: '11. Servicios de terceros',
         body: [
           'El servicio puede interoperar con herramientas de terceros, incluyendo proveedores de autenticación, mensajería, formularios, infraestructura o automatización. El uso de esos servicios puede estar sujeto a sus propios términos y políticas.',
           'Whagons no es responsable por fallas, cambios o indisponibilidad originados exclusivamente en servicios de terceros fuera de su control razonable.',
         ],
       },
       {
-        title: '11. Confidencialidad y seguridad',
+        title: '12. Confidencialidad y seguridad',
         body: [
           'Cada parte deberá proteger la información confidencial de la otra con un nivel de cuidado razonable y utilizarla solo para los fines permitidos por la relación comercial o por estos términos.',
           'Nada de lo anterior obliga a una parte a proteger información que sea pública sin incumplimiento, que ya conociera legítimamente, que reciba legalmente de un tercero o que deba divulgar por requerimiento legal.',
         ],
       },
       {
-        title: '12. Terminación',
+        title: '13. Terminación',
         body: [
           'Podemos suspender o terminar el acceso al sitio o a la plataforma si existe incumplimiento material, uso indebido, riesgo de seguridad, falta de pago o requerimiento legal. Tú también puedes dejar de usar el servicio en cualquier momento, sujeto a cualquier compromiso comercial vigente.',
           'Tras la terminación, las disposiciones que por su naturaleza deban sobrevivir continuarán vigentes, incluyendo propiedad intelectual, limitaciones de responsabilidad, confidencialidad y obligaciones de pago pendientes.',
         ],
       },
       {
-        title: '13. Exclusión de garantías',
+        title: '14. Exclusión de garantías',
         body: [
           'En la medida permitida por la ley, el sitio y la plataforma se proporcionan “tal cual” y “según disponibilidad”. Whagons no otorga garantías explícitas o implícitas sobre comerciabilidad, adecuación para un propósito particular, no infracción, exactitud de resultados o disponibilidad continua.',
         ],
       },
       {
-        title: '14. Limitación de responsabilidad',
+        title: '15. Limitación de responsabilidad',
         body: [
           'En la medida permitida por la ley aplicable, Whagons no será responsable por daños indirectos, incidentales, especiales, punitivos o consecuenciales, ni por pérdida de ingresos, utilidades, datos, reputación o interrupción del negocio derivada del uso o imposibilidad de uso del servicio.',
           'La responsabilidad total agregada de Whagons relacionada con el servicio se limitará al monto efectivamente pagado por el cliente a Whagons durante los doce meses previos al evento que dio origen al reclamo, o, si no hubo pagos, a cien dólares estadounidenses (USD 100).',
         ],
       },
       {
-        title: '15. Ley aplicable y resolución de disputas',
+        title: '16. Ley aplicable y resolución de disputas',
         body: [
           'Salvo que un acuerdo comercial escrito disponga otra cosa, estos términos se regirán por las leyes de Costa Rica, sin considerar sus principios sobre conflicto de leyes.',
           'Las partes procurarán resolver cualquier disputa de buena fe. Si no fuera posible, la controversia se someterá a los tribunales competentes de Costa Rica, salvo pacto escrito en contrario.',
         ],
       },
       {
-        title: '16. Cambios a estos términos',
+        title: '17. Cambios a estos términos',
         body: [
           'Podemos actualizar estos términos de vez en cuando. La versión vigente se publicará en esta página con su fecha de actualización. El uso continuado del sitio o de la plataforma después de un cambio material constituye aceptación de los términos actualizados.',
         ],
       },
       {
-        title: '17. Contacto',
-        body: [
-          'Si tienes preguntas sobre estos Términos y Condiciones, escríbenos a hello@whagons.com.',
-        ],
+        title: '18. Contacto',
+        body: ['Si tienes preguntas sobre estos Términos y Condiciones, escríbenos a hello@whagons.com.'],
       },
     ],
     ctaTitle: '¿Quieres revisar Whagons para tu empresa?',
@@ -398,7 +659,7 @@ export const termsContent: Record<Language, LegalPageContent> = {
     intro:
       'These Terms & Conditions govern access to and use of the U.S. Whagons Hospitality website and the Whagons platform offered by Whagons Systems LLC. By accessing the website, requesting commercial information, or using the services, you accept these terms on your own behalf or on behalf of the organization you represent.',
     updatedLabel: 'Last updated',
-    updatedDate: 'July 13, 2026',
+    updatedDate: UPDATED.en,
     sections: [
       {
         title: '1. Who we are',
@@ -431,91 +692,102 @@ export const termsContent: Record<Language, LegalPageContent> = {
         ],
       },
       {
-        title: '5. Customer data and intellectual property',
-        body: [
-          'Unless otherwise agreed in writing, you or your organization retain rights in the data, documents, forms, records, and other content uploaded to Whagons.',
-          'Whagons retains all rights in the platform, its design, brand, software, documentation, models, methodologies, improvements, and derivative works. These terms do not transfer Whagons intellectual property to the customer.',
+        title: '5. Consent and notices',
+        body: ['The customer is responsible for meeting the laws that apply to how it uses Whagons. In particular, the customer must:'],
+        bullets: [
+          'Get any consent the law requires to record calls. Some U.S. states and many countries require every party’s consent, and in Relay the customer sets its own recording and notice rules.',
+          'Tell its employees about live location, clock-in location, presence and any other monitoring it turns on.',
+          'Give the privacy notices required to guests, job candidates and people who submit its public forms.',
         ],
       },
       {
-        title: '6. License to use the service',
+        title: '6. Customer data and intellectual property',
+        body: [
+          'Unless otherwise agreed in writing, you or your organization retain rights in the data, documents, forms, records, and other content uploaded to Whagons.',
+          'Whagons may process customer data, including diagnostics about the customer’s use of the service, only to provide, secure and support the service.',
+          'Whagons retains all rights in the platform, its design, brand, software, documentation, models, methodologies, improvements, and derivative works. Customer data is not part of those derivative works. These terms do not transfer Whagons intellectual property to the customer.',
+        ],
+        links: [{ label: 'Privacy Policy', href: '/en/privacy' }],
+      },
+      {
+        title: '7. License to use the service',
         body: [
           'Subject to compliance with these terms and any applicable commercial order, Whagons grants you a limited, non-exclusive, non-transferable, revocable license to access and use the service during the applicable subscription or engagement term.',
         ],
       },
       {
-        title: '7. AI, automation, and integration features',
+        title: '8. AI, automation, and integration features',
         body: [
           'Whagons may offer recommendations, summaries, automations, conversational assistants, and third-party integrations. These features are intended to support operations, but they do not replace human judgment, management review, or the customer’s internal validation processes.',
           'You are responsible for reviewing decisions, approvals, automated communications, and operational outputs before acting on them in sensitive, regulated, safety-critical, employment-related, or contractual contexts.',
+          'The AI providers that process requests, and how they handle data, are listed on our subprocessors page.',
         ],
+        links: [{ label: 'Subprocessors', href: '/en/subprocessors' }],
       },
       {
-        title: '8. Fees and commercial terms',
+        title: '9. Fees and commercial terms',
         body: [
           'Pricing, scope, usage limits, service periods, taxes, billing terms, and any specific commitments will be governed by the applicable proposal, quote, order form, statement of work, or commercial agreement between Whagons and the customer.',
           'If no separate commercial agreement exists, Whagons may suspend or limit access to paid services until commercial terms have been accepted by both parties.',
         ],
       },
       {
-        title: '9. Availability, changes, and beta features',
+        title: '10. Availability, changes, and beta features',
         body: [
           'Whagons may update, improve, modify, or discontinue website or platform features from time to time. While we aim for reasonable continuity, we do not guarantee that the service will be uninterrupted, error-free, or suitable for every use case.',
           'Beta, pilot, preview, or experimental features may be offered on an “as is” basis, with limited support and frequent changes.',
         ],
       },
       {
-        title: '10. Third-party services',
+        title: '11. Third-party services',
         body: [
           'The service may interoperate with third-party tools, including authentication, messaging, forms, infrastructure, or automation providers. Use of those services may be governed by their own terms and policies.',
           'Whagons is not responsible for failures, changes, or downtime caused solely by third-party services outside its reasonable control.',
         ],
       },
       {
-        title: '11. Confidentiality and security',
+        title: '12. Confidentiality and security',
         body: [
           'Each party will protect the other party’s confidential information using a reasonable standard of care and will use it only for purposes permitted by the commercial relationship or these terms.',
           'The foregoing does not apply to information that is public through no breach, already lawfully known, lawfully received from a third party, or required to be disclosed by law.',
         ],
       },
       {
-        title: '12. Termination',
+        title: '13. Termination',
         body: [
           'We may suspend or terminate access to the website or platform in the event of material breach, misuse, security risk, non-payment, or legal requirement. You may also stop using the service at any time, subject to any active commercial commitments.',
           'After termination, provisions that should survive by their nature will remain in effect, including intellectual property, confidentiality, limitations of liability, and unpaid payment obligations.',
         ],
       },
       {
-        title: '13. Disclaimer of warranties',
+        title: '14. Disclaimer of warranties',
         body: [
           'To the maximum extent permitted by law, the website and platform are provided “as is” and “as available.” Whagons disclaims express and implied warranties, including merchantability, fitness for a particular purpose, non-infringement, accuracy of results, and uninterrupted availability.',
         ],
       },
       {
-        title: '14. Limitation of liability',
+        title: '15. Limitation of liability',
         body: [
           'To the maximum extent permitted by applicable law, Whagons will not be liable for indirect, incidental, special, punitive, or consequential damages, or for lost revenue, profits, data, goodwill, or business interruption arising from use of or inability to use the service.',
           'Whagons aggregate liability relating to the service will be limited to the amounts actually paid by the customer to Whagons during the twelve months preceding the event giving rise to the claim or, if no fees were paid, one hundred U.S. dollars (USD 100).',
         ],
       },
       {
-        title: '15. Governing law and disputes',
+        title: '16. Governing law and disputes',
         body: [
           'Unless a written commercial agreement states otherwise, these terms are governed by the laws of the State of California, without regard to conflict-of-law rules.',
           'The parties will first attempt to resolve disputes in good faith. If that is not possible, the dispute will be submitted to the state or federal courts located in California unless otherwise agreed in writing.',
         ],
       },
       {
-        title: '16. Changes to these terms',
+        title: '17. Changes to these terms',
         body: [
           'We may update these terms from time to time. The current version will be posted on this page together with its effective date. Continued use of the website or platform after a material change constitutes acceptance of the updated terms.',
         ],
       },
       {
-        title: '17. Contact',
-        body: [
-          'If you have questions about these Terms & Conditions, contact us at hello@whagons.com.',
-        ],
+        title: '18. Contact',
+        body: ['If you have questions about these Terms & Conditions, contact us at hello@whagons.com.'],
       },
     ],
     ctaTitle: 'Want to review one hotel handoff?',
@@ -531,92 +803,86 @@ export const securityContent: Record<Language, LegalPageContent> = {
     eyebrow: 'Legal',
     title: 'Política de Seguridad',
     intro:
-      'Esta Política de Seguridad resume las prácticas que Whagons aplica para proteger su sitio web, su infraestructura y la plataforma de gestión operativa utilizada por sus clientes. Describe controles generales y principios operativos, y puede complementarse con acuerdos específicos con cada cliente.',
+      'Los controles de seguridad que Whagons Systems LLC aplica hoy en la plataforma Whagons. Solo describimos lo que está en funcionamiento.',
     updatedLabel: 'Última actualización',
-    updatedDate: '1 de abril de 2026',
+    updatedDate: UPDATED.es,
     sections: [
       {
-        title: '1. Enfoque de seguridad',
+        title: '1. Una base de datos por organización',
         body: [
-          'Whagons diseña su plataforma con un enfoque de seguridad por capas orientado a proteger la confidencialidad, integridad y disponibilidad de la información operativa procesada en el servicio.',
-          'Nuestros controles se revisan de forma continua y evolucionan junto con los requisitos del producto, la infraestructura y el perfil de riesgo de las organizaciones que utilizan Whagons.',
+          'Los datos de cada organización se guardan en su propia base de datos. Un usuario entra en una organización a la vez, y el servidor dirige sus peticiones solo a la base de datos de esa organización.',
         ],
       },
       {
-        title: '2. Control de acceso',
+        title: '2. Cifrado en tránsito',
+        body: ['Las conexiones con whagons.com y con la plataforma usan TLS.'],
+      },
+      {
+        title: '3. Credenciales y claves de API',
         body: [
-          'Aplicamos controles de autenticación y autorización para limitar el acceso a sistemas, ambientes y datos únicamente a personas y procesos autorizados.',
+          'Las credenciales de las integraciones que conecta un cliente se cifran con AES-GCM antes de guardarse. Las claves de API se guardan solo como hash, así que la clave original no se puede volver a leer.',
         ],
+      },
+      {
+        title: '4. Permisos en el servidor',
+        body: [
+          'El servidor decide qué puede leer y cambiar cada usuario según su rol y sus permisos. Los datos que un usuario no tiene permiso para ver no se envían a su dispositivo.',
+        ],
+      },
+      {
+        title: '5. Archivos privados',
+        body: [
+          'Los archivos subidos se guardan en un almacenamiento privado (Cloudflare R2). La app los abre mediante enlaces firmados que caducan.',
+        ],
+      },
+      {
+        title: '6. Inicio de sesión',
+        body: [
+          'El inicio de sesión funciona con Google Firebase. Una organización puede entrar con Microsoft Entra ID, que Whagons configura para ella.',
+        ],
+      },
+      {
+        title: '7. Acceso del personal de soporte',
+        body: [
+          'Ingenieros autorizados de Whagons pueden entrar en la organización de un cliente y actuar como uno de sus usuarios para dar soporte. Solo pueden hacerlo los ingenieros de una lista aprobada. Hoy no se pide a la organización que apruebe cada acceso y estos accesos no quedan en un registro que la organización pueda ver.',
+        ],
+      },
+      {
+        title: '8. Detección de fallos',
+        body: [
+          'La app envía informes de error automáticos que nos avisan cuando algo falla. Qué contienen está en la Política de Privacidad.',
+        ],
+        links: [{ label: 'Política de Privacidad', href: '/es/privacy' }],
+      },
+      {
+        title: '9. Proveedores',
+        body: ['Los servicios externos que reciben datos, y dónde están, se publican en nuestra lista de subencargados.'],
+        links: [{ label: 'Subencargados', href: '/es/subprocessors' }],
+      },
+      {
+        title: '10. Responsabilidades del cliente',
+        body: ['La seguridad de una implementación también depende del cliente. Recomendamos:'],
         bullets: [
-          'Asignación de permisos según función, necesidad operativa y nivel de responsabilidad.',
-          'Separación entre ambientes y cuentas administrativas cuando corresponde.',
-          'Revisión y retiro de accesos cuando cambian funciones, se detectan riesgos o finaliza una relación laboral o contractual.',
-          'Soporte para esquemas empresariales de autenticación e integración cuando forman parte de la implementación del cliente.',
-        ],
-      },
-      {
-        title: '3. Protección de datos',
-        body: [
-          'Whagons busca proteger la información en tránsito y en reposo mediante controles técnicos razonables, prácticas de endurecimiento de infraestructura y gestión responsable de configuraciones y credenciales.',
-          'Los clientes siguen siendo responsables de definir qué información cargan a la plataforma y de configurar sus flujos y permisos internos de manera adecuada.',
-        ],
-      },
-      {
-        title: '4. Seguridad de la aplicación',
-        body: [
-          'Incorporamos prácticas de desarrollo orientadas a reducir vulnerabilidades comunes, validar entradas, limitar accesos indebidos y proteger integraciones, automatizaciones y funciones de la aplicación.',
-          'Las actualizaciones del producto pueden incluir correcciones de seguridad, mejoras de endurecimiento y ajustes preventivos cuando identificamos riesgos o dependencias que lo requieren.',
-        ],
-      },
-      {
-        title: '5. Monitoreo y respuesta a incidentes',
-        body: [
-          'Mantenemos registros y mecanismos de monitoreo para investigar eventos relevantes de seguridad, abuso, estabilidad y operación del servicio.',
-          'Cuando identificamos un incidente que pueda afectar la seguridad o disponibilidad del servicio, activamos procesos internos de análisis, contención, mitigación y recuperación según la naturaleza del evento.',
-        ],
-      },
-      {
-        title: '6. Continuidad y resiliencia',
-        body: [
-          'Whagons procura operar sobre infraestructura y prácticas que favorezcan disponibilidad, respaldo y recuperación razonable ante fallas técnicas, errores operativos o incidentes de seguridad.',
-          'Los objetivos concretos de continuidad, respaldo o recuperación pueden variar según el entorno contratado, la arquitectura implementada y los compromisos comerciales aplicables.',
-        ],
-      },
-      {
-        title: '7. Proveedores y terceros',
-        body: [
-          'Podemos apoyarnos en proveedores de infraestructura, autenticación, correo, monitoreo, automatización y otros servicios necesarios para operar la plataforma y el sitio web.',
-          'Evaluamos razonablemente a proveedores relevantes, pero el uso de integraciones o servicios de terceros también puede depender de decisiones, configuraciones y contratos del cliente.',
-        ],
-      },
-      {
-        title: '8. Responsabilidades del cliente',
-        body: ['La seguridad de una implementación también depende de buenas prácticas por parte del cliente. Recomendamos:'],
-        bullets: [
-          'Asignar permisos mínimos necesarios a usuarios, supervisores y administradores.',
+          'Asignar a cada usuario solo los permisos que necesita.',
           'Revisar periódicamente cuentas activas, roles, aprobaciones y flujos automatizados.',
-          'Capacitar a usuarios internos sobre manejo de credenciales, phishing, archivos y procesos sensibles.',
-          'Validar integraciones, automatizaciones y reglas operativas antes de aplicarlas en ambientes críticos.',
-          'Reportar de inmediato cualquier actividad sospechosa o incidente de seguridad a Whagons.',
+          'Capacitar a los usuarios sobre manejo de credenciales, phishing, archivos y procesos sensibles.',
+          'Probar integraciones, automatizaciones y reglas antes de usarlas en procesos críticos.',
+          'Avisar a Whagons de inmediato ante cualquier actividad sospechosa o incidente.',
         ],
       },
       {
-        title: '9. Solicitudes y reporte de vulnerabilidades',
+        title: '11. Reporte de vulnerabilidades',
         body: [
-          'Si eres cliente y necesitas información adicional sobre prácticas de seguridad aplicables a tu cuenta o implementación, puedes solicitarla a través de tu canal comercial o de soporte.',
-          'Si deseas reportar una posible vulnerabilidad o incidente, escríbenos a hello@whagons.com con la mayor cantidad de contexto posible para que podamos investigarlo de manera responsable.',
+          'Para reportar una posible vulnerabilidad o incidente, escríbenos a hello@whagons.com con todo el contexto que puedas.',
         ],
       },
       {
-        title: '10. Cambios a esta política',
-        body: [
-          'Whagons puede actualizar esta Política de Seguridad para reflejar cambios en el producto, la infraestructura, las prácticas operativas o los requisitos aplicables. La versión vigente se publicará en esta página con su fecha de actualización.',
-        ],
+        title: '12. Cambios a esta política',
+        body: ['Cuando cambien nuestros controles, actualizaremos esta página con su fecha.'],
       },
     ],
     ctaTitle: '¿Necesitas conversar sobre seguridad?',
-    ctaDescription:
-      'Podemos compartir más contexto sobre controles, implementación y expectativas operativas según tu caso de uso.',
+    ctaDescription: 'Podemos darte más detalle sobre estos controles y cómo se aplican a tu organización.',
     primaryCta: 'Solicitar demo',
     secondaryCta: 'Contactar a Whagons',
   },
@@ -624,330 +890,222 @@ export const securityContent: Record<Language, LegalPageContent> = {
     eyebrow: 'Legal',
     title: 'Security Policy',
     intro:
-      'This Security Policy summarizes the practices Whagons Systems LLC applies to protect the U.S. website, infrastructure, and Whagons operations platform used by customers. It describes general controls and operating principles and may be supplemented by customer-specific agreements.',
+      'The security controls Whagons Systems LLC runs in the Whagons platform today. We describe only what is in place.',
     updatedLabel: 'Last updated',
-    updatedDate: 'July 13, 2026',
+    updatedDate: UPDATED.en,
     sections: [
       {
-        title: '1. Security approach',
+        title: '1. A separate database per organization',
         body: [
-          'Whagons designs its platform with a layered security approach intended to protect the confidentiality, integrity, and availability of operational information processed through the service.',
-          'Our controls are reviewed continuously and evolve alongside product requirements, infrastructure changes, and the risk profile of organizations using Whagons.',
+          'Each organization’s data is kept in its own database. A user signs in to one organization at a time, and the server sends their requests only to that organization’s database.',
         ],
       },
       {
-        title: '2. Access control',
+        title: '2. Encryption in transit',
+        body: ['Connections to whagons.com and to the platform use TLS.'],
+      },
+      {
+        title: '3. Credentials and API keys',
         body: [
-          'We apply authentication and authorization controls to limit access to systems, environments, and data to authorized people and processes only.',
+          'Credentials for the integrations a customer connects are encrypted with AES-GCM before they are stored. API keys are stored only as hashes, so the original key cannot be read back.',
         ],
+      },
+      {
+        title: '4. Permissions on the server',
+        body: [
+          'The server decides what each user can read and change, based on their role and permissions. Data a user is not allowed to see is not sent to their device.',
+        ],
+      },
+      {
+        title: '5. Private files',
+        body: [
+          'Uploaded files are kept in private storage (Cloudflare R2). The app opens them through signed links that expire.',
+        ],
+      },
+      {
+        title: '6. Sign-in',
+        body: [
+          'Sign-in runs on Google Firebase. An organization can sign in with Microsoft Entra ID, which Whagons sets up for it.',
+        ],
+      },
+      {
+        title: '7. Support staff access',
+        body: [
+          'Authorized Whagons engineers can open a customer’s organization and act as one of its users to provide support. Only engineers on an approved list can do this. Today the organization is not asked to approve each visit, and visits are not recorded in a log the organization can see.',
+        ],
+      },
+      {
+        title: '8. Finding failures',
+        body: [
+          'The app sends automatic error reports that tell us when something fails. What they contain is set out in the Privacy Policy.',
+        ],
+        links: [{ label: 'Privacy Policy', href: '/en/privacy' }],
+      },
+      {
+        title: '9. Vendors',
+        body: ['The outside services that receive data, and where they are, are published on our subprocessors page.'],
+        links: [{ label: 'Subprocessors', href: '/en/subprocessors' }],
+      },
+      {
+        title: '10. Customer responsibilities',
+        body: ['Security also depends on the customer. We recommend that customers:'],
         bullets: [
-          'Permission assignment based on role, operational need, and level of responsibility.',
-          'Separation between environments and administrative accounts where appropriate.',
-          'Review and removal of access when roles change, risk is identified, or an employment or contractor relationship ends.',
-          'Support for enterprise authentication and integration models when included in the customer implementation.',
+          'Give each user only the permissions they need.',
+          'Review active accounts, roles, approvals, and automated workflows regularly.',
+          'Train users on credential handling, phishing, files, and sensitive processes.',
+          'Test integrations, automations, and rules before using them in critical processes.',
+          'Report suspicious activity or incidents to Whagons without delay.',
         ],
       },
       {
-        title: '3. Data protection',
+        title: '11. Vulnerability reporting',
         body: [
-          'Whagons seeks to protect information in transit and at rest through reasonable technical controls, infrastructure hardening practices, and responsible management of configurations and credentials.',
-          'Customers remain responsible for deciding what information they upload to the platform and for configuring internal permissions and workflows appropriately.',
+          'To report a possible vulnerability or incident, write to hello@whagons.com with as much context as you can.',
         ],
       },
       {
-        title: '4. Application security',
-        body: [
-          'We incorporate development practices intended to reduce common vulnerabilities, validate inputs, restrict improper access, and protect integrations, automations, and application features.',
-          'Product updates may include security fixes, hardening improvements, and preventive adjustments when we identify risks or dependencies that require them.',
-        ],
-      },
-      {
-        title: '5. Monitoring and incident response',
-        body: [
-          'We maintain logs and monitoring mechanisms to investigate relevant security, abuse, stability, and service-operation events.',
-          'When we identify an incident that may affect the security or availability of the service, we activate internal analysis, containment, mitigation, and recovery processes based on the nature of the event.',
-        ],
-      },
-      {
-        title: '6. Continuity and resilience',
-        body: [
-          'Whagons aims to operate on infrastructure and practices that support reasonable availability, backup, and recovery in the event of technical failures, operational mistakes, or security incidents.',
-          'Specific continuity, backup, or recovery targets may vary based on the contracted environment, implemented architecture, and applicable commercial commitments.',
-        ],
-      },
-      {
-        title: '7. Vendors and third parties',
-        body: [
-          'We may rely on infrastructure, authentication, email, monitoring, automation, and other providers needed to operate the platform and website.',
-          'We perform reasonable evaluation of relevant providers, but the use of integrations or third-party services may also depend on customer decisions, configurations, and contracts.',
-        ],
-      },
-      {
-        title: '8. Customer responsibilities',
-        body: ['Security also depends on sound customer-side practices. We recommend that customers:'],
-        bullets: [
-          'Assign least-privilege permissions to users, supervisors, and administrators.',
-          'Review active accounts, roles, approvals, and automated workflows on a regular basis.',
-          'Train internal users on credential handling, phishing, files, and sensitive processes.',
-          'Validate integrations, automations, and operational rules before applying them in critical environments.',
-          'Report suspicious activity or security incidents to Whagons without delay.',
-        ],
-      },
-      {
-        title: '9. Requests and vulnerability reporting',
-        body: [
-          'If you are a customer and need more information about security practices relevant to your account or implementation, you may request it through your commercial or support channel.',
-          'If you want to report a possible vulnerability or incident, contact us at hello@whagons.com with as much context as possible so we can investigate responsibly.',
-        ],
-      },
-      {
-        title: '10. Changes to this policy',
-        body: [
-          'Whagons may update this Security Policy to reflect changes in the product, infrastructure, operational practices, or applicable requirements. The current version will be posted on this page together with its effective date.',
-        ],
+        title: '12. Changes to this policy',
+        body: ['When our controls change, we will update this page and its date.'],
       },
     ],
     ctaTitle: 'Need to talk through security?',
-    ctaDescription:
-      'We can share more context on controls, implementation, and operational expectations for your use case.',
+    ctaDescription: 'We can give you more detail on these controls and how they apply to your organization.',
     primaryCta: 'Request a demo',
     secondaryCta: 'Contact Whagons',
   },
 };
 
 export const dataRetentionContent: Record<Language, LegalPageContent> = {
-  "es": {
-    "eyebrow": "Legal",
-    "title": "Política de Retención y Eliminación de Datos",
-    "intro": "Esta política documenta los controles de retención actuales y el calendario propuesto de Whagons Systems LLC. Los controles propuestos no son garantías implementadas ni verificadas. Las brechas descritas siguen abiertas al 28 de septiembre de 2026.",
-    "updatedLabel": "Fecha de vigencia",
-    "updatedDate": "28 de septiembre de 2026",
-    "sections": [
+  es: {
+    eyebrow: 'Legal',
+    title: 'Política de Retención de Datos',
+    intro:
+      'Cuánto tiempo guarda Whagons cada tipo de dato de la plataforma y qué lo elimina: un proceso automático, una solicitud o un control que todavía está por construir.',
+    updatedLabel: 'Última actualización',
+    updatedDate: UPDATED.es,
+    sections: [
       {
-        "title": "1. Alcance",
-        "body": [
-          "Esta política aplica a Whagons Systems LLC y a toda persona que trabaje en sus sistemas. Cubre estas categorías de información:"
+        title: '1. Alcance',
+        body: [
+          'Este calendario cubre los datos de la plataforma Whagons y los datos que Whagons guarda para sí misma. Los clientes controlan los datos de su plataforma y pueden pedirnos que los eliminemos.',
         ],
-        "bullets": [
-          "Datos de la plataforma cargados o generados por clientes en Whagons, como tareas, formularios, archivos, comentarios y registros operativos.",
-          "Datos de cuenta, usuarios y facturación de los clientes.",
-          "Datos del sitio web y de prospectos, como solicitudes de demo, briefs y contactos de marketing.",
-          "Registros técnicos y de seguridad de nuestros servidores.",
-          "Datos de cuentas financieras recibidos a través de Plaid."
-        ]
       },
       {
-        "title": "2. Uso actual de Plaid",
-        "body": [
-          "La integración financiera de Life está destinada a un panel interno de finanzas personales del propietario, de solo lectura. El código solicita el producto Transactions de Plaid y consulta saldos. No inicia pagos ni transferencias. Esta política no certifica la aprobación de acceso a producción ni la conexión de cuentas bancarias reales.",
-          "Una integración de Plaid para clientes requeriría una revisión independiente y una política actualizada antes de su lanzamiento."
-        ]
-      },
-      {
-        "title": "3. Retención actual y brechas conocidas",
-        "body": [],
-        "bullets": [
-          "Life guarda actualmente transacciones y saldos financieros en su tabla de eventos de solo anexado. Desconectar una cuenta de Plaid no elimina los registros ya recopilados. No se ha verificado una purga financiera automática ni un plazo máximo de retención.",
-          "Life también conserva indefinidamente los eventos de comportamiento para recalcular sus interpretaciones. La eliminación financiera propuesta debe tener un alcance separado del historial de comportamiento. Esta política no afirma que dichos eventos se borren actualmente.",
-          "El código de desconexión intenta llamar a /item/remove de Plaid y quita el token cifrado de la lista activa. Actualmente omite los errores de Plaid, por lo que la eliminación local no demuestra que la revocación en Plaid haya tenido éxito.",
-          "No se han verificado la caducidad de respaldos, la reaplicación de eliminaciones al restaurar, la eliminación al terminar contratos, ni la limpieza en proveedores o exportaciones locales según los plazos propuestos."
-        ]
-      },
-      {
-        "title": "4. Calendario de retención propuesto",
-        "body": [
-          "Estos plazos son objetivos de implementación, no máximos aplicados actualmente. El responsable debe verificar los procesos de eliminación y la configuración de respaldos antes de presentarlos como garantías operativas."
+        title: '2. Calendario de retención',
+        body: [
+          '“Automático” significa que un proceso programado elimina los datos. “A solicitud” significa que los eliminamos cuando el cliente lo pide (o tú, para los datos que controla Whagons). “Previsto” significa que el control todavía no existe; indicamos el objetivo.',
         ],
-        "bullets": [
-          "Datos de plataforma, cuentas y usuarios: objetivo de eliminación de producción dentro de 90 días al terminar la suscripción, sujeto a exportaciones acordadas y retenciones legales.",
-          "Facturas, contabilidad e impuestos: retención propuesta de 7 años, sujeta a los requisitos aplicables. Es un calendario empresarial propuesto, no una afirmación de que todo registro fiscal estadounidense exija siete años.",
-          "Datos del sitio y de prospectos: objetivo de eliminación dentro de 24 meses desde la última interacción, o antes a solicitud, conservando un registro mínimo de exclusión para respetar las bajas.",
-          "Registros técnicos y de seguridad: máximo propuesto de 12 meses.",
-          "Tokens de Plaid: objetivo de revocación verificada y eliminación al desconectar, con manejo de errores y reintentos.",
-          "Transacciones y saldos de Plaid: objetivo de eliminación de producción dentro de 30 días tras desconectar o verificar una solicitud de eliminación.",
-          "Respaldos: objetivo de caducidad de los datos eliminados de producción dentro de otros 90 días. Falta verificar el inventario y la aplicación de este límite."
-        ]
+        table: {
+          columns: ['Categoría', 'Plazo de retención', 'Cómo se aplica'],
+          rows: [
+            ['Reportes de fallos y sus adjuntos', 'Se eliminan a los 12 meses', 'Automático'],
+            ['Borradores de tareas por voz y su audio', '7 días', 'Automático'],
+            ['Ubicación en vivo', 'Solo se guarda el último punto. Se elimina al dejar de compartir o tras 12 horas sin actualizarse', 'Automático'],
+            ['Grabaciones y transcripciones de llamadas', 'Hasta que el cliente las elimina', 'A solicitud'],
+            ['Copia de las grabaciones en Telnyx', 'Se elimina cuando la grabación pasa al almacenamiento de Whagons', 'Automático'],
+            ['Registros de ejecuciones de agentes de IA', '90 días', 'Automático'],
+            ['Informes de error', 'Todavía sin caducidad automática; objetivo de 12 meses', 'Previsto'],
+            ['Datos del cliente al terminar la suscripción', 'Eliminación a solicitud, con un objetivo de 90 días. La purga automática completa está prevista', 'A solicitud'],
+            ['Respaldos', 'Existen para recuperarnos de fallos. Detalles a solicitud', 'A solicitud'],
+            ['Demás datos de la plataforma (tareas, archivos, personal, huéspedes, conversaciones con el asistente y similares)', 'Hasta que el cliente los elimina o pide su eliminación', 'A solicitud'],
+            ['Solicitudes del sitio web en nuestra lista de correo', 'Hasta que te das de baja o pides que te eliminemos', 'A solicitud'],
+          ],
+        },
       },
       {
-        "title": "5. Cómo protegemos y eliminamos los datos de Plaid",
-        "body": [
-          "El código revisado de Life implementa los siguientes controles. Estas afirmaciones describen el comportamiento de la aplicación; no certifican la configuración de todos los entornos desplegados."
+        title: '3. Eliminar desde la app',
+        body: [
+          'Eliminar una tarea en la app la archiva, y quitar a un miembro lo desactiva. Si un registro debe borrarse por completo, el cliente puede pedírnoslo.',
         ],
-        "bullets": [
-          "Las credenciales bancarias se ingresan en Plaid Link. Nunca llegan a nuestros servidores.",
-          "Los tokens de acceso de Plaid se cifran con AES-256-GCM en la aplicación antes de guardarse en la base de datos. La clave de cifrado vive en la configuración del servidor, no en la base de datos.",
-          "Las transacciones y saldos se guardan en PostgreSQL. Las rutas financieras aceptan una sesión autenticada del propietario o el token Bearer compartido de Life. Ese token no está limitado al envío de eventos.",
-          "El acceso es de solo lectura. No iniciamos pagos ni transferencias.",
-          "El resumen financiero estándar del coach contiene agregados, como totales por categoría, por comercio y saldos, en lugar de transacciones individuales o tokens. Esto no constituye una barrera de acceso para un agente con permisos más amplios sobre el servidor o la base de datos."
-        ]
       },
       {
-        "title": "6. Controles de eliminación propuestos",
-        "body": [
-          "Estos controles siguen pendientes de implementación o verificación."
+        title: '4. Solicitudes de eliminación',
+        body: [
+          'Envía las solicitudes a hello@whagons.com. Para datos de la plataforma, la solicitud debe venir del cliente o pasar por él, porque es quien controla esos datos. Verificaremos quién hace la solicitud.',
         ],
-        "bullets": [
-          "Confirmar la revocación en Plaid, conservar un estado que permita reintentar si falla y verificar la eliminación del token cifrado activo.",
-          "Implementar y probar la eliminación de registros financieros y copias derivadas sin borrar eventos de comportamiento ajenos a la solicitud.",
-          "Inventariar respaldos, aplicar su caducidad y repetir las eliminaciones completadas antes de restaurar el servicio desde una copia antigua.",
-          "La revocación del token impide nuevas llamadas solo si tiene éxito. No borra datos ya recopilados. La clave de cifrado compartida actual no se destruye al desconectar, por lo que no es un borrado criptográfico de las copias guardadas.",
-          "Verificar la eliminación de archivos relacionados, copias de proveedores y exportaciones locales, y registrar evidencia de finalización."
-        ]
       },
       {
-        "title": "7. Solicitudes de eliminación",
-        "body": [
-          "Envía las solicitudes de eliminación a hello@whagons.com. Verificaremos la identidad y evaluaremos los sistemas afectados. Completar la eliminación dentro de 30 días es el objetivo propuesto, no una capacidad integral verificada actualmente. La confirmación debe distinguir los datos borrados de producción de las copias retenidas o sujetas a retención legal.",
-          "Quien haya conectado una cuenta mediante Plaid también puede revocar ese acceso en el portal de Plaid (my.plaid.com).",
-          "Si la solicitud se refiere a datos que un cliente cargó en la plataforma, la coordinamos con ese cliente, que es quien controla esos datos."
-        ]
-      },
-      {
-        "title": "8. Retenciones legales",
-        "body": [
-          "Cuando una obligación legal aplicable exija conservar datos, el responsable debe documentar los registros, el motivo y el plazo antes de autorizar su eliminación. No se ha verificado la aplicación automatizada de retenciones legales."
-        ]
-      },
-      {
-        "title": "9. Responsable y revisión",
-        "body": [
-          "El Managing Member de Whagons Systems LLC es responsable de esta política y de que se cumpla.",
-          "El responsable debe revisar esta política al menos una vez al año y antes de cualquier cambio importante en el uso de datos. La próxima revisión vence en septiembre de 2027. Los controles propuestos solo podrán describirse como actuales tras su implementación y verificación."
-        ]
-      },
-      {
-        "title": "10. Contacto",
-        "body": [
-          "Para preguntas sobre esta política, escríbenos a hello@whagons.com."
+        title: '5. Respaldos',
+        body: [
+          'Hacemos respaldos para recuperar el servicio ante fallos. Si necesitas detalles sobre ellos, escríbenos.',
         ],
-        "links": [
-          {
-            "label": "Descargar la política en PDF, en inglés",
-            "href": "/policies/data-retention-and-disposal-policy.pdf"
-          }
-        ]
-      }
+      },
+      {
+        title: '6. Cambios y contacto',
+        body: [
+          'Cuando un control previsto entre en funcionamiento, o cambie un plazo, actualizaremos esta página con su fecha. Para preguntas, escríbenos a hello@whagons.com.',
+        ],
+        links: [{ label: 'Política de Privacidad', href: '/es/privacy' }],
+      },
     ],
-    "ctaTitle": "¿Tienes preguntas sobre tus datos?",
-    "ctaDescription": "Escríbenos y te respondemos sobre retención, eliminación o cualquier solicitud de datos.",
-    "primaryCta": "Solicitar demo",
-    "secondaryCta": "Escribir a Whagons"
+    ctaTitle: '¿Tienes preguntas sobre tus datos?',
+    ctaDescription: 'Escríbenos y te respondemos sobre retención, eliminación o cualquier solicitud de datos.',
+    primaryCta: 'Solicitar demo',
+    secondaryCta: 'Escribir a Whagons',
   },
-  "en": {
-    "eyebrow": "Legal",
-    "title": "Data Retention and Disposal Policy",
-    "intro": "This policy records the current retention controls and the proposed retention schedule for Whagons Systems LLC. Proposed controls are not implemented or verified guarantees. The implementation gaps below remain open as of September 28, 2026.",
-    "updatedLabel": "Effective date",
-    "updatedDate": "September 28, 2026",
-    "sections": [
+  en: {
+    eyebrow: 'Legal',
+    title: 'Data Retention Policy',
+    intro:
+      'How long Whagons keeps each kind of platform data, and what removes it: a scheduled job, a request, or a control that is still to be built.',
+    updatedLabel: 'Last updated',
+    updatedDate: UPDATED.en,
+    sections: [
       {
-        "title": "1. Scope",
-        "body": [
-          "This policy applies to Whagons Systems LLC and to anyone who works on its systems. It covers these categories of information:"
+        title: '1. Scope',
+        body: [
+          'This schedule covers data in the Whagons platform and the data Whagons keeps for itself. Customers control their platform data and can ask us to delete it.',
         ],
-        "bullets": [
-          "Platform data that customers upload to or create in Whagons, such as tasks, forms, files, comments, and operational records.",
-          "Customer account, user, and billing data.",
-          "Website and lead data, such as demo requests, briefs, and marketing contacts.",
-          "Technical and security logs from our servers.",
-          "Financial account data received through Plaid."
-        ]
       },
       {
-        "title": "2. Current use of Plaid",
-        "body": [
-          "The Life finance integration is intended for an internal, read-only personal finance dashboard for the company owner. Its code requests the Plaid Transactions product and retrieves account balances. It does not initiate payments or transfers. This policy does not certify production access approval or that any live bank accounts are connected.",
-          "A customer-facing Plaid integration would require a separate review and an updated policy before launch."
-        ]
-      },
-      {
-        "title": "3. Current retention and known gaps",
-        "body": [],
-        "bullets": [
-          "Life currently stores financial transactions and balances in its append-only events table. Disconnecting a Plaid item does not erase those previously collected records. No automatic finance purge or maximum retention period has been verified.",
-          "Life also retains raw behavioral events indefinitely so that interpretations can be recomputed. Proposed finance deletion must be scoped separately from behavioral history; this policy does not claim that behavioral events are currently erased.",
-          "The disconnect code attempts Plaid /item/remove and removes the encrypted token from the active item list. It currently suppresses errors from Plaid, so local removal is not proof that upstream revocation succeeded.",
-          "Production backup expiry, restore-time deletion replay, customer offboarding deletion, vendor cleanup, and local export cleanup have not been verified against the proposed periods below."
-        ]
-      },
-      {
-        "title": "4. Proposed retention schedule",
-        "body": [
-          "These are implementation targets, not current enforced maximums. The policy owner must verify the relevant deletion workflows and backup settings before describing these periods as operational guarantees."
+        title: '2. Retention schedule',
+        body: [
+          '“Automatic” means a scheduled job deletes the data. “On request” means we delete it when the customer asks (or you ask, for data Whagons controls). “Planned” means the control does not exist yet; we give the target.',
         ],
-        "bullets": [
-          "Customer platform, account and user data: target deletion from production within 90 days after the subscription ends, subject to export arrangements and legal holds.",
-          "Invoices, accounting and tax records: proposed 7-year retention, subject to applicable requirements. This is a proposed business schedule, not a statement that every U.S. tax record requires seven years.",
-          "Website and lead data: target deletion within 24 months after the last interaction, or earlier on request, with a minimal suppression record to honor unsubscribes.",
-          "Technical and security logs: proposed maximum of 12 months.",
-          "Plaid access tokens: target verified revocation and removal on disconnect, including failure handling and retries.",
-          "Plaid transactions and balances: target production deletion within 30 days after disconnect or a verified deletion request.",
-          "Backups: target expiry of deleted production data within a further 90 days. Backup inventory and enforcement remain to be verified."
-        ]
+        table: {
+          columns: ['Category', 'Retention period', 'How it is enforced'],
+          rows: [
+            ['Bug reports and their attachments', 'Deleted after 12 months', 'Automatic'],
+            ['Voice task drafts and their audio', '7 days', 'Automatic'],
+            ['Live location', 'Only the latest point is kept. Deleted when sharing stops or after 12 hours without an update', 'Automatic'],
+            ['Call recordings and transcripts', 'Kept until the customer deletes them', 'On request'],
+            ['Copy of call recordings at Telnyx', 'Deleted once the recording reaches Whagons storage', 'Automatic'],
+            ['AI agent run records', '90 days', 'Automatic'],
+            ['Error reports', 'No automatic expiry yet; target 12 months', 'Planned'],
+            ['Customer data after the subscription ends', 'Deleted on request, with a 90-day target. A full automated purge is planned', 'On request'],
+            ['Backups', 'Kept to recover from failures. Details on request', 'On request'],
+            ['Other platform data (tasks, files, people, guests, assistant conversations and similar)', 'Until the customer deletes it or asks us to delete it', 'On request'],
+            ['Website requests on our email list', 'Until you unsubscribe or ask us to remove you', 'On request'],
+          ],
+        },
       },
       {
-        "title": "5. How we protect data received through Plaid",
-        "body": [
-          "The reviewed Life code implements the following controls. These statements describe application behavior; they do not certify the configuration of every deployed environment."
+        title: '3. Deleting in the app',
+        body: [
+          'Deleting a task in the app archives it, and removing a member deactivates them. If a record must be erased completely, the customer can ask us.',
         ],
-        "bullets": [
-          "Bank credentials are entered in Plaid Link. They never reach our servers.",
-          "Plaid access tokens are encrypted with AES-256-GCM in the application before they are written to the database. The encryption key lives in the server configuration, not in the database.",
-          "Transactions and balances are stored in PostgreSQL. Finance routes accept an authenticated owner session or the shared Life bearer token. The bearer token is not limited to ingest access.",
-          "Access is read-only. We do not initiate payments or transfers.",
-          "The standard finance summary supplied to the coach contains aggregates such as category totals, merchant totals and balances, rather than individual transactions or access tokens. This is not an access-control boundary for an agent with broader server or database access."
-        ]
       },
       {
-        "title": "6. Proposed disposal controls",
-        "body": [
-          "These controls remain implementation or verification work."
+        title: '4. Deletion requests',
+        body: [
+          'Send requests to hello@whagons.com. For platform data, the request must come from or through the customer, because the customer controls that data. We will verify who is asking.',
         ],
-        "bullets": [
-          "Confirm successful Plaid revocation, retain a retryable failure state when revocation fails, and verify deletion of the active encrypted token.",
-          "Implement and test scoped deletion of financial records and derived copies without deleting unrelated behavioral events.",
-          "Inventory backups, enforce expiry, and re-apply completed deletions before restoring service from an older backup.",
-          "Token revocation prevents future API use only after it succeeds. It does not erase collected data. The current shared encryption key is not destroyed on disconnect, so this is not cryptographic erasure of stored copies.",
-          "Verify deletion of related files, vendor copies and local exports, and record completion evidence."
-        ]
       },
       {
-        "title": "7. Deletion requests",
-        "body": [
-          "Send deletion requests to hello@whagons.com. We will verify the requester and assess the affected systems. Completion within 30 days is the proposed service target, not a verified end-to-end capability today. A confirmation must distinguish deleted production data from any retained copies or legal holds.",
-          "Anyone who connected an account through Plaid can also revoke that access in the Plaid Portal (my.plaid.com).",
-          "If a request concerns data that a customer uploaded to the platform, we coordinate it with that customer, who controls that data."
-        ]
+        title: '5. Backups',
+        body: ['We keep backups to recover the service from failures. If you need details about them, write to us.'],
       },
       {
-        "title": "8. Legal holds",
-        "body": [
-          "Where an applicable legal obligation requires retention, the policy owner must document the affected records, reason and duration before authorizing deletion. Automated legal-hold enforcement has not been verified."
-        ]
-      },
-      {
-        "title": "9. Owner and review",
-        "body": [
-          "The Managing Member of Whagons Systems LLC owns this policy and is responsible for carrying it out.",
-          "The owner must review this policy at least annually and before any material change in data use. The next review is due by September 2027. Proposed controls may be relabeled as current only after implementation and verification."
-        ]
-      },
-      {
-        "title": "10. Contact",
-        "body": [
-          "Questions about this policy can be sent to hello@whagons.com."
+        title: '6. Changes and contact',
+        body: [
+          'When a planned control goes live, or a period changes, we will update this page and its date. For questions, write to hello@whagons.com.',
         ],
-        "links": [
-          {
-            "label": "Download the policy PDF",
-            "href": "/policies/data-retention-and-disposal-policy.pdf"
-          }
-        ]
-      }
+        links: [{ label: 'Privacy Policy', href: '/en/privacy' }],
+      },
     ],
-    "ctaTitle": "Questions about your data?",
-    "ctaDescription": "Write to us about retention, deletion, or any data request.",
-    "primaryCta": "Request a demo",
-    "secondaryCta": "Email Whagons"
-  }
+    ctaTitle: 'Questions about your data?',
+    ctaDescription: 'Write to us about retention, deletion, or any data request.',
+    primaryCta: 'Request a demo',
+    secondaryCta: 'Email Whagons',
+  },
 };

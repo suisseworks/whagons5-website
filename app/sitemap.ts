@@ -17,6 +17,7 @@ const pairs = [
   ['/es/terms', '/en/terms'],
   ['/es/security', '/en/security'],
   ['/es/data-retention', '/en/data-retention'],
+  ['/es/subprocessors', '/en/subprocessors'],
 ];
 
 function blogEntries(): MetadataRoute.Sitemap {

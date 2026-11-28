@@ -18,18 +18,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const meta: Record<Language, Metadata> = {
     es: {
-      title: 'Política de Retención y Eliminación de Datos',
+      title: 'Política de Retención de Datos',
       description:
-        'Controles actuales de retención, plazos propuestos y brechas de eliminación de Whagons Systems LLC, incluidos los datos financieros de Plaid.',
+        'Cuánto tiempo guarda Whagons cada tipo de dato de la plataforma y si lo elimina un proceso automático, una solicitud o un control previsto.',
       alternates: {
         canonical: 'https://whagons.com/es/data-retention',
         languages: { en: 'https://whagons.com/en/data-retention', es: 'https://whagons.com/es/data-retention' },
       },
     },
     en: {
-      title: 'Data Retention and Disposal Policy',
+      title: 'Data Retention Policy',
       description:
-        'Current retention controls, proposed schedules and known deletion gaps at Whagons Systems LLC, including financial data received through Plaid.',
+        'How long Whagons keeps each kind of platform data, and whether a scheduled job, a request or a planned control removes it.',
       alternates: {
         canonical: 'https://whagons.com/en/data-retention',
         languages: { en: 'https://whagons.com/en/data-retention', es: 'https://whagons.com/es/data-retention' },
