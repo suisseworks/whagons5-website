@@ -49,6 +49,32 @@ export default function LegalPage({ lang, content }: LegalPageProps) {
               {section.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {section.table ? (
+                <div className="pg-table-wrap">
+                  <table className={section.table.columns.length > 3 ? 'pg-table pg-table-wide' : 'pg-table'}>
+                    <thead>
+                      <tr>
+                        {section.table.columns.map((column) => (
+                          <th scope="col" key={column}>{column}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row) => (
+                        <tr key={row[0]}>
+                          {row.map((cell, cellIndex) =>
+                            cellIndex === 0 ? (
+                              <th scope="row" key={cellIndex}>{cell}</th>
+                            ) : (
+                              <td key={cellIndex}>{cell}</td>
+                            )
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
               {section.bullets ? (
                 <ul>
                   {section.bullets.map((bullet) => (
@@ -56,6 +82,9 @@ export default function LegalPage({ lang, content }: LegalPageProps) {
                   ))}
                 </ul>
               ) : null}
+              {section.after?.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
               {section.links?.map((link) => (
                 <p key={link.href}>
                   <Link href={link.href}>{link.label} &rarr;</Link>
