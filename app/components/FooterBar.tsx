@@ -2,8 +2,8 @@ import { Language, hasNews, legalRouteFor, routeFor } from '../lib/locales';
 
 const footerContent = {
   en: {
-    market: 'Hotel operations',
-    tag: 'Make every hotel handoff visible: an owner, a due time and proof it was done.',
+    market: 'Operations platform',
+    tag: 'Make every handoff visible: an owner, a due time and proof it was done.',
     award: 'Innovative Product of the Year · Exphore 2017',
     product: 'Product',
     resources: 'Resources',
@@ -22,12 +22,13 @@ const footerContent = {
     terms: 'Terms',
     security: 'Security',
     dataRetention: 'Data retention',
+    subprocessors: 'Subprocessors',
     legal: 'Legal',
     siteLinks: 'Site links',
   },
   es: {
-    market: 'Operaciones hoteleras',
-    tag: 'Haz visible cada entrega operativa del hotel: responsable, plazo y evidencia de cierre.',
+    market: 'Plataforma operativa',
+    tag: 'Haz visible cada entrega entre equipos: responsable, plazo y evidencia de cierre.',
     award: 'Producto Innovador del Año · Exphore 2017',
     product: 'Producto',
     resources: 'Recursos',
@@ -46,6 +47,7 @@ const footerContent = {
     terms: 'Términos',
     security: 'Seguridad',
     dataRetention: 'Retención de datos',
+    subprocessors: 'Subencargados',
     legal: 'Legal',
     siteLinks: 'Enlaces del sitio',
   },
@@ -98,6 +100,7 @@ export default function FooterBar({ lang }: { lang: Language }) {
           <a href={legalRouteFor(lang, 'terms')}>{t.terms}</a>
           <a href={legalRouteFor(lang, 'security')}>{t.security}</a>
           <a href={legalRouteFor(lang, 'data-retention')}>{t.dataRetention}</a>
+          <a href={legalRouteFor(lang, 'subprocessors')}>{t.subprocessors}</a>
         </div>
       </div>
     </footer>

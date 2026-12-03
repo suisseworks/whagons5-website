@@ -11,11 +11,13 @@ const pairs = [
   ['/es/industrias', '/en/industries'],
   ['/es/demo', '/en/demo'],
   ['/es/evaluacion', '/en/evaluation'],
+  ['/es/evaluacion-empresa', '/en/business-evaluation'],
   ['/es/blog', '/en/blog'],
   ['/es/privacy', '/en/privacy'],
   ['/es/terms', '/en/terms'],
   ['/es/security', '/en/security'],
   ['/es/data-retention', '/en/data-retention'],
+  ['/es/subprocessors', '/en/subprocessors'],
 ];
 
 function blogEntries(): MetadataRoute.Sitemap {

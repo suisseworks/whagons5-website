@@ -11,6 +11,7 @@ import {
 import NavBar from '../components/NavBar';
 import FooterBar from '../components/FooterBar';
 import RevealObserver from '../components/RevealObserver';
+import Rufo from '../components/rufo/Rufo';
 import '../globals.css';
 import '../styles/pages.css';
 
@@ -18,7 +19,7 @@ import '../styles/pages.css';
 // on reaching Google Fonts.
 const instrumentSans = localFont({
   src: '../fonts/instrument-sans-latin.woff2',
-  weight: '400 600',
+  weight: '400 700',
   variable: '--font-sans',
   display: 'swap',
 });
@@ -35,6 +36,11 @@ const jetBrainsMono = localFont({
 // flash. If the reveal observer has not started within three seconds (script
 // blocked or failed), everything is shown instead.
 const REVEAL_BOOT = `(function(d){d.classList.add('js');setTimeout(function(){if(!window.__whReveal)d.classList.add('no-reveal')},3000)})(document.documentElement);`;
+
+// Notes where the mouse is from the first paint. When the page loads under a
+// cursor that does not move, the browser says where it is only once, before
+// the app's code runs; Rufo reads it from here (see components/rufo/Rufo.tsx).
+const CURSOR_BOOT = `(function(w){function f(e){if(!e.pointerType||e.pointerType==='mouse')w.__whCursor={x:e.clientX,y:e.clientY}}w.addEventListener('pointerover',f,{passive:true,capture:true});w.addEventListener('pointermove',f,{passive:true,capture:true})})(window);`;
 
 interface LangLayoutProps {
   children: React.ReactNode;
@@ -178,6 +184,7 @@ export default async function LangLayout(props: LangLayoutProps) {
     >
       <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: CURSOR_BOOT }} />
         <a className="skip-link" href="#page-content">
           {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
         </a>
@@ -189,6 +196,7 @@ export default async function LangLayout(props: LangLayoutProps) {
         <div id="page-content" tabIndex={-1}>{children}</div>
         <FooterBar lang={lang} />
         <RevealObserver />
+        <Rufo lang={lang} />
       </body>
     </html>
   );

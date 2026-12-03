@@ -1,0 +1,201 @@
+/* Rufo in his corner. Layers, outside in:
+     dock    his home corner (fixed)
+     mover   where he is: an offset from home, set every frame by Rufo.tsx
+     air     how high he is off the ground (hops, flips), set by Rufo.tsx
+     tilt    leaning and squash-and-stretch from springs, set by Rufo.tsx
+     float   the idle bob: one endless CSS animation nothing interrupts,
+             so tricks never make him snap
+     body    the button; a few tricks still play as CSS animations here
+     face    which way he faces (mirror) and the pose images
+   The shadow stays on the ground under him. Only his body takes clicks. */
+
+.dock {
+  --s: 0.31; /* scale from the character sheet */
+  position: fixed;
+  right: 18px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 150; /* under the nav (200) and its menu */
+  width: 92px;
+  height: 100px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (max-width: 640px) {
+  .dock { --s: 0.21; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: 62px; height: 68px; }
+}
+
+.mover {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, 160px, 0);
+  will-change: transform;
+}
+
+.ground {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -10px;
+  height: 8px;
+  will-change: transform, opacity;
+}
+.shadow {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 10, 9, 0.24), transparent);
+  animation: shadow 2.6s ease-in-out infinite;
+}
+
+.air {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 58%;
+  will-change: transform;
+}
+.tilt {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.float {
+  position: absolute;
+  inset: 0;
+  animation: bob 2.6s ease-in-out infinite;
+}
+/* Asleep, the bob holds still (no jump) and he breathes slowly instead. */
+.dock[data-asleep] .float,
+.dock[data-asleep] .shadow { animation-play-state: paused; }
+.dock[data-asleep] .body { transform-origin: 50% 100%; animation: breathe 3.2s ease-in-out infinite; }
+
+.body {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: none;
+  font: inherit;
+  color: inherit;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.body[data-act='giggle'] { animation: giggle 0.5s ease-in-out 2; }
+.body[data-act='wiggle'] { animation: wiggle 0.9s ease-in-out; }
+
+.face {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 85%;
+  transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.face[data-mirror] { transform: scaleX(-1); }
+.body:hover .face { scale: 1.07; }
+.body:focus-visible { outline: 3px solid var(--red, #d4310a); outline-offset: 4px; }
+
+.img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: calc(var(--h) * var(--s) * 1px);
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  /* The pose he leaves fades out under the new one, so turning reads as
+     one motion without him ever looking see-through. */
+  transition: opacity 0.09s linear;
+}
+.img[data-on] { opacity: 1; z-index: 1; transition: none; }
+
+.bubble {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  padding: 8px 13px 9px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink, #0a0a09);
+  font-family: var(--sans, sans-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(10, 10, 9, 0.14), 0 1px 2px rgba(10, 10, 9, 0.12);
+  opacity: 0;
+  --tx: -50%;
+  transform: translate(var(--tx), 6px) scale(0.85);
+  transform-origin: 50% 100%;
+  transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.34, 1.5, 0.64, 1);
+  pointer-events: none;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 0 0 3px 0;
+  transform: translate(-50%, -6px) rotate(45deg);
+}
+.bubble[data-align='end'] { left: auto; right: -4px; --tx: 0; transform-origin: 85% 100%; }
+.bubble[data-align='end']::after { left: auto; right: 34px; transform: translate(50%, -6px) rotate(45deg); }
+.bubble[data-align='start'] { left: -4px; --tx: 0; transform-origin: 15% 100%; }
+.bubble[data-align='start']::after { left: 34px; }
+.bubble[data-show] { opacity: 1; transform: translate(var(--tx), 0) scale(1); }
+/* Near the top of the window the bubble goes under him. */
+.bubble[data-below] { bottom: auto; top: calc(100% + 20px); transform-origin: 50% 0; }
+.bubble[data-below]::after { top: auto; bottom: 100%; border-radius: 3px 0 0 0; transform: translate(-50%, 6px) rotate(45deg); }
+.bubble[data-below][data-align='end']::after { transform: translate(50%, 6px) rotate(45deg); }
+/* "Zzz" while he sleeps: quieter. */
+.bubble[data-soft] { font-weight: 500; color: var(--mid, #66615b); }
+
+@media (max-width: 640px) {
+  .bubble { font-size: 0.82rem; padding: 7px 11px 8px; }
+  .bubble[data-align='end']::after { right: 24px; }
+}
+
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes shadow {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.84); opacity: 0.72; }
+}
+@keyframes breathe {
+  0%, 100% { scale: 1 1; }
+  50% { scale: 1.04 0.95; }
+}
+@keyframes giggle {
+  0%, 100% { rotate: 0deg; translate: 0 0; }
+  25% { rotate: -5deg; translate: 0 -3px; }
+  75% { rotate: 5deg; translate: 0 -3px; }
+}
+/* Antlers-first shake, like shaking off water. */
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  15% { rotate: -7deg; }
+  30% { rotate: 7deg; }
+  45% { rotate: -5deg; }
+  60% { rotate: 4deg; }
+  75% { rotate: -2deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float, .shadow, .body[data-act] { animation: none; }
+  .img, .face { transition: none; }
+  .body:hover .face { scale: none; }
+}
+@media print {
+  .dock { display: none; }
+}

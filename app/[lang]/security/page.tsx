@@ -21,7 +21,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     es: {
       title: 'Política de Seguridad',
       description:
-        'Conoce el enfoque de Whagons para seguridad, control de acceso, protección de datos, monitoreo y respuesta a incidentes.',
+        'Los controles de seguridad que Whagons aplica hoy: una base de datos por organización, TLS, credenciales cifradas, permisos en el servidor y archivos privados.',
       alternates: {
         canonical: 'https://whagons.com/es/security',
         languages: { en: 'https://whagons.com/en/security', es: 'https://whagons.com/es/security' },
@@ -30,7 +30,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     en: {
       title: 'Security Policy',
       description:
-        'Learn about Whagons Systems LLC security practices for the U.S. hospitality website and Whagons operations platform.',
+        'The security controls Whagons runs today: a database per organization, TLS, encrypted credentials, server-side permissions and private files.',
       alternates: {
         canonical: 'https://whagons.com/en/security',
         languages: { en: 'https://whagons.com/en/security', es: 'https://whagons.com/es/security' },

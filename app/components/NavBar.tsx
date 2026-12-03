@@ -35,9 +35,10 @@ export default function NavBar({ lang }: NavBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuPanelRef = useRef<HTMLDivElement>(null);
-  // Pages that open on a dark hero (home, industries): the bar sits clear over
-  // it until the page scrolls.
-  const onDarkHero = pathname === `/${lang}` || routeKeyFromPath(pathname) === 'markets';
+  // Pages that open on a dark hero (home, industries, the hotel page): the bar
+  // sits clear over it until the page scrolls.
+  const routeKey = routeKeyFromPath(pathname);
+  const onDarkHero = pathname === `/${lang}` || routeKey === 'markets' || routeKey === 'hotels';
   const [atTop, setAtTop] = useState(true);
 
   const hrefs = {
@@ -50,9 +51,9 @@ export default function NavBar({ lang }: NavBarProps) {
   };
 
   const languageDestination = (nextLang: Language) => {
-    const legalMatch = pathname.match(/^\/(?:en|es)\/(privacy|terms|security)$/);
+    const legalMatch = pathname.match(/^\/(?:en|es)\/(privacy|terms|security|data-retention|subprocessors)$/);
     if (legalMatch) {
-      return legalRouteFor(nextLang, legalMatch[1] as 'privacy' | 'terms' | 'security');
+      return legalRouteFor(nextLang, legalMatch[1] as 'privacy' | 'terms' | 'security' | 'data-retention' | 'subprocessors');
     }
 
     // Blog posts and releases declare their translation with <link rel="alternate">.
