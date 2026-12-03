@@ -228,7 +228,7 @@ export default function ProductScene({ lang, frame, live = false, pulse = 0, cop
 }
 
 /** Curves between the team's space, the task, the assignee's phone and the KPI cards, measured when a pulse plays. */
-function usePulse(rootRef: RefObject<HTMLDivElement>, pulse: number, live: boolean) {
+function usePulse(rootRef: RefObject<HTMLDivElement | null>, pulse: number, live: boolean) {
   const [links, setLinks] = useState<{ w: number; h: number; paths: string[]; points: [number, number][] } | null>(null);
   useIsoLayoutEffect(() => {
     const root = rootRef.current;

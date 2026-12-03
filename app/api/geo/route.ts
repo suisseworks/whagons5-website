@@ -12,7 +12,6 @@ export function GET(request: NextRequest) {
     request.headers.get('cf-ipcountry') ||
     request.headers.get('x-vercel-ip-country') ||
     request.headers.get('x-country-code') ||
-    request.geo?.country ||
     ''
   ).toUpperCase();
   const country = /^[A-Z]{2}$/.test(raw) && raw !== 'XX' && raw !== 'T1' ? raw : null;

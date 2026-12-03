@@ -21,6 +21,11 @@ ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000
 
+# Upgrade Alpine system packages and remove unused package managers from the runtime image
+RUN apk upgrade --no-cache \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn* \
+     /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
+
 # Create a non-root user
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs

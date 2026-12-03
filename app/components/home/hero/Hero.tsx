@@ -43,9 +43,9 @@ export interface ConnectorProps {
   connected: boolean;
   onConnect: (via: 'drag' | 'click' | 'keyboard') => void;
   onDisconnect: () => void;
-  heroRef: RefObject<HTMLElement>;
+  heroRef: RefObject<HTMLElement | null>;
   /** Where the connection enters the mosaic. */
-  portRef: RefObject<HTMLElement>;
+  portRef: RefObject<HTMLElement | null>;
   reducedMotion: boolean;
   /** Increments to send a pulse of light towards the mosaic. */
   pulse: number;

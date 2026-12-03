@@ -36,7 +36,8 @@ const metadataByLang: Record<Language, { title: string; description: string; ogT
   },
 };
 
-export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const lang: Language = isLanguage(params.lang) ? params.lang : 'es';
   const t = metadataByLang[lang];
   const image = '/images/photos/industries-hero.jpg';
@@ -57,7 +58,8 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
   };
 }
 
-export default function Home({ params }: { params: { lang: string } }) {
+export default async function Home(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   const lang: Language = isLanguage(params.lang) ? params.lang : 'es';
   return <HomePage lang={lang} />;
 }

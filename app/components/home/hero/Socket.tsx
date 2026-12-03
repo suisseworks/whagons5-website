@@ -60,8 +60,8 @@ interface Props {
   connected: boolean;
   onConnect: (via: 'drag' | 'click' | 'keyboard') => void;
   onDisconnect: () => void;
-  heroRef: RefObject<HTMLElement>;
-  portRef: RefObject<HTMLElement>;
+  heroRef: RefObject<HTMLElement | null>;
+  portRef: RefObject<HTMLElement | null>;
   reducedMotion: boolean;
   /** Increments to send a pulse of light down the cable. */
   pulse: number;
