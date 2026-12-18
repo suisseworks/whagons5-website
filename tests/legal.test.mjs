@@ -9,7 +9,7 @@ import {
   securityContent,
   subprocessorsContent,
   termsContent,
-} from '../app/lib/legal.ts';
+} from '../src/lib/legal.ts';
 
 const pages = {
   privacy: privacyContent,
@@ -86,7 +86,7 @@ test('legal links point to pages that exist in the same language', () => {
           assert.ok(match, `${lang}/${page}: ${link.href}`);
           assert.equal(match[1], lang, `${lang}/${page} links ${link.href}`);
           assert.ok(match[2] in pages, `${lang}/${page} links ${link.href}`);
-          assert.ok(existsSync(new URL(`../app/[lang]/${match[2]}/page.tsx`, import.meta.url)), link.href);
+          assert.ok(existsSync(new URL(`../src/pages/[lang]/${match[2]}.astro`, import.meta.url)), link.href);
         }
       }
     }

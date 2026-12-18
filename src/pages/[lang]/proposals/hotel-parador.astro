@@ -1,0 +1,23 @@
+---
+// A private proposal for Hotel Parador (not indexed). The whole page is one
+// interactive editor, so it hydrates as a single island.
+import Base from '../../../layouts/Base.astro';
+import ParadorOffer from '../../../components/pricing/ParadorOffer.tsx';
+import type { Metadata } from '../../../lib/metadata.ts';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }];
+}
+
+const metadata: Metadata = {
+  title: 'Hotel Parador · Whagons proposal',
+  description: 'A hotel operations proposal prepared for Hotel Parador, Manuel Antonio.',
+  robots: { index: false, follow: false },
+  alternates: { canonical: '/en/proposals/hotel-parador', languages: { es: '/es/propuestas/hotel-parador', en: '/en/proposals/hotel-parador' } },
+  openGraph: { title: 'Hotel Parador · Whagons proposal', description: 'Coordinate housekeeping, maintenance and operational follow-through.', images: [] },
+  twitter: { card: 'summary', title: 'Hotel Parador · Whagons proposal', description: 'Coordinate housekeeping, maintenance and operational follow-through.', images: [] },
+};
+---
+<Base lang="en" metadata={metadata}>
+  <ParadorOffer client:load lang="en" />
+</Base>

@@ -1,0 +1,6 @@
+---
+// Links to other sites open in a new tab.
+const { href = '', ...rest } = Astro.props;
+const external = /^https?:\/\//.test(href) && !href.startsWith('https://whagons.com');
+---
+<a href={href} {...rest} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}><slot /></a>

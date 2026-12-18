@@ -4,31 +4,31 @@
   "private": true,
   "packageManager": "pnpm@11.7.0",
   "scripts": {
-    "dev": "next dev",
-    "dev:clean": "node -e \"try{require('fs').rmSync('.next',{recursive:true,force:true})}catch(e){}\" && next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler deploy",
+    "check": "astro check",
     "test": "node --test tests/demo-delivery.test.mjs tests/pricing.test.mjs tests/parador-offer.test.mjs tests/cronus-contact.test.mjs tests/cronus-careers.test.mjs tests/cronus-checklist.test.mjs tests/news.test.mjs tests/routes.test.mjs tests/legal.test.mjs",
     "blog:media": "node scripts/blog-media/render.mjs"
   },
   "dependencies": {
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/react": "7.1.10",
+    "astro": "7.5.2",
     "gray-matter": "^4.0.3",
-    "next": "15.5.29",
-    "next-mdx-remote": "^6.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "reading-time": "^1.5.0",
-    "remark-gfm": "^4.0.1",
     "sharp": "0.35.5"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^8.57.0",
-    "eslint-config-next": "15.5.29",
     "playwright-core": "1.58.2",
-    "typescript": "^5.8.3"
-  }
+    "typescript": "^5.8.3",
+    "wrangler": "4.176.0"
+  },
+  "type": "module"
 }

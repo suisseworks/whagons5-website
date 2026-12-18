@@ -1,0 +1,51 @@
+---
+// /es/industrias: the industries page in Spanish (English: /en/industries).
+import Base from '../../layouts/Base.astro';
+import IndustriasPageClient from '../../components/industries/IndustriasPageClient.tsx';
+import IndustryMap, { mapCopy } from '../../components/industries/IndustryMap.tsx';
+import { industriesContent } from '../../components/industries/content.ts';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }];
+}
+const lang = 'es';
+const t = industriesContent[lang];
+
+const metadata: Metadata = {
+  title: 'Software de Operaciones para Retail, Mantenimiento y Más',
+  description: 'Coordina responsables, tiempos, escalamientos y evidencia en retail, mantenimiento industrial, sectores regulados, salud, educación y construcción.',
+  keywords: [
+    'software para retail',
+    'software de mantenimiento preventivo',
+    'software para farmacéuticas',
+    'software de gestión educativa',
+    'software para construcción',
+    'gestión operativa por industria',
+    'software de operaciones multi-sede',
+  ],
+  alternates: {
+    canonical: 'https://whagons.com/es/industrias',
+    languages: { en: 'https://whagons.com/en/industries', es: 'https://whagons.com/es/industrias' },
+  },
+  openGraph: {
+    title: 'Whagons para mercados con operaciones complejas',
+    description: 'Un estándar operativo claro para retail, mantenimiento, sectores regulados, salud, educación y construcción.',
+    url: 'https://whagons.com/es/industrias',
+    locale: 'es_419',
+    type: 'website',
+    images: ['/images/industries/retail.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Whagons para Otros Mercados Operativos',
+    description: 'Operaciones complejas coordinadas con responsables, tiempos, escalamientos y evidencia.',
+    images: ['/images/industries/retail.jpg'],
+  },
+};
+---
+<Base lang={lang} metadata={metadata}>
+  <IndustriasPageClient lang={lang}>
+    <IndustryMap slot="map" client:visible t={mapCopy(t)} ago={t.ago} />
+  </IndustriasPageClient>
+</Base>

@@ -1,0 +1,19 @@
+---
+// An article's MDX body (blog post or "What's new" release) with what its
+// elements and components render as. The components in ./mdx read the
+// language from the page's `lang` param.
+import Figure from './mdx/Figure.astro';
+import Input from './mdx/Input.astro';
+import Li from './mdx/Li.astro';
+import Link from './mdx/Link.astro';
+import Pre from './mdx/Pre.astro';
+import Table from './mdx/Table.astro';
+import Video from './mdx/Video.astro';
+
+interface Props {
+  /** The MDX module's default export. */
+  content: (props: { components?: object }) => unknown;
+}
+const { content: Content } = Astro.props;
+---
+<Content components={{ pre: Pre, table: Table, li: Li, input: Input, a: Link, Video, Figure }} />

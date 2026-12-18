@@ -1,0 +1,6 @@
+---
+// GFM task-list checkbox. Markdown renders it disabled; here it is enabled so
+// readers can tick the checklist (the browser keeps the state, no script needed).
+const props = Astro.props;
+---
+{props.type === 'checkbox' ? <input type="checkbox" class="check" checked={Boolean(props.checked)} /> : <input {...props} />}

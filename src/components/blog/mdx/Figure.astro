@@ -1,0 +1,16 @@
+---
+// <Figure src="…" alt="…" /> in an article: a still image with an optional caption.
+import Image from '../../Img';
+
+interface Props {
+  src: string;
+  alt: string;
+  fig?: string;
+  caption?: string;
+  width?: string;
+  height?: string;
+  wide?: boolean;
+}
+const { src, alt, fig, caption, width = '1600', height = '900', wide } = Astro.props;
+---
+<figure class={`art-fig${wide ? ' wide' : ''}`}><Image className="fg" src={src} alt={alt} width={Number(width)} height={Number(height)} sizes="(max-width: 900px) 100vw, 700px" />{(fig || caption) && <figcaption class="cap">{fig && <b>FIG {fig}</b>}{caption && <span>{caption}</span>}</figcaption>}</figure>

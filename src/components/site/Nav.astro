@@ -1,0 +1,79 @@
+---
+// The site header. Active link and the clear-over-photo style are worked out
+// here from the page's path; scripts/nav.ts adds the menu, the scroll change
+// and the language picker.
+import {
+  LANGUAGE_LABELS,
+  SUPPORTED_LANGS,
+  legalRouteFor,
+  routeFor,
+  routeKeyFromPath,
+  type Language,
+  type LegalPageSlug,
+} from '../../lib/locales.ts';
+import { demoOffer } from '../../lib/demo-offer.ts';
+
+interface Props { lang: Language; pathname: string }
+const { lang, pathname: rawPath } = Astro.props;
+const pathname = rawPath.replace(/\/$/, '') || '/';
+
+const navContent = {
+  en: {
+    market: 'Hotel operations', platform: 'Platform', hotels: 'Hospitality', markets: 'Industries', blog: 'Blog',
+    menu: 'Toggle menu', closeMenu: 'Close menu', primaryNav: 'Primary navigation', language: 'Choose language',
+  },
+  es: {
+    market: 'Operaciones hoteleras', platform: 'Plataforma', hotels: 'Hospitalidad', markets: 'Industrias', blog: 'Blog',
+    menu: 'Abrir o cerrar menú', closeMenu: 'Cerrar menú', primaryNav: 'Navegación principal', language: 'Elegir idioma',
+  },
+} as const;
+const t = navContent[lang];
+
+// Pages that open on a dark hero (home, industries, the hotel page): the bar
+// sits clear over it until the page scrolls.
+const routeKey = routeKeyFromPath(pathname);
+const onDarkHero = pathname === `/${lang}` || routeKey === 'markets' || routeKey === 'hotels';
+
+const links = [
+  { href: routeFor(lang, 'platform'), label: t.platform },
+  { href: routeFor(lang, 'hotels'), label: t.hotels },
+  { href: routeFor(lang, 'markets'), label: t.markets },
+  { href: routeFor(lang, 'blog'), label: t.blog },
+];
+const isActive = (href: string) => href !== `/${lang}` && (pathname === href || pathname.startsWith(`${href}/`));
+
+// Where each language option goes. Blog posts and releases use their
+// translation's <link rel="alternate"> instead (scripts/nav.ts).
+const legal = pathname.match(/^\/(?:en|es)\/(privacy|terms|security|data-retention|subprocessors|delete-account)$/);
+const destination = (next: Language) => legal
+  ? legalRouteFor(next, legal[1] as LegalPageSlug)
+  : routeFor(next, routeKey || 'home');
+const useAlternate = routeKey === 'blog' || routeKey === 'news';
+---
+<nav class:list={['hospitality-nav', { 'nav-on-photo': onDarkHero }]} aria-label={t.primaryNav} data-site-nav data-dark-hero={onDarkHero ? '' : undefined}>
+  <a href={routeFor(lang, 'home')} class="logo" aria-label={`Whagons — ${t.market}`}>
+    <span class="logo-icon" aria-hidden="true"></span>
+    Whagons
+    <span class="logo-market">{t.market}</span>
+  </a>
+  <button class="hamburger" type="button" aria-label={t.menu} aria-expanded="false" aria-controls="primary-navigation" data-nav-toggle>
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+  </button>
+  <button class="nav-scrim" type="button" aria-label={t.closeMenu} tabindex="-1" data-nav-scrim></button>
+  <div id="primary-navigation" class="nav-r" data-nav-panel>
+    {links.map(({ href, label }) => (
+      <a href={href} class:list={['nl', { 'nl-active': isActive(href) }]} aria-current={isActive(href) ? 'page' : undefined}>{label}</a>
+    ))}
+    <a href={routeFor(lang, 'demo')} class="nd" data-track="demo_nav_click">{demoOffer[lang].cta} <span aria-hidden="true">→</span></a>
+    <label class="language-picker">
+      <span class="sr-only">{t.language}</span>
+      <select class="lang-btn market-btn" aria-label={t.language} data-nav-language data-use-alternate={useAlternate ? '' : undefined}>
+        {SUPPORTED_LANGS.map((language) => (
+          <option value={language} selected={language === lang} data-href={destination(language)}>{LANGUAGE_LABELS[language]}</option>
+        ))}
+      </select>
+    </label>
+  </div>
+</nav>

@@ -1,0 +1,6 @@
+---
+// A GFM task-list item is a label, so the whole line ticks its checkbox.
+const { class: className, ...rest } = Astro.props;
+const task = typeof className === 'string' && className.includes('task-list-item');
+---
+{task ? <li class={className} {...rest}><label class="task-label"><slot /></label></li> : <li class={className} {...rest}><slot /></li>}

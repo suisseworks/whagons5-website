@@ -1,0 +1,15 @@
+---
+// A blog post's rendered MDX (the default slot) with its heading ids and
+// sections, see lib/rehype-article.ts.
+import { articleSections } from '../../lib/rehype-article';
+
+interface Props {
+  /** Heading slug from the MDX pipeline → the id the article uses. */
+  ids: Record<string, string>;
+  /** Section ids are `<prefix>-s<n>`. */
+  prefix: string;
+}
+const { ids, prefix } = Astro.props;
+const html = articleSections(await Astro.slots.render('default'), ids, prefix);
+---
+<Fragment set:html={html} />

@@ -1,0 +1,10 @@
+---
+// <Video name="…" … /> in an article: the explainer animation, an island that
+// plays while on screen. Hydrates a little before it scrolls into view.
+import ArticleVideo, { type ArticleVideoProps } from '../ArticleVideo';
+import type { Language } from '../../../lib/locales';
+
+type Props = Omit<ArticleVideoProps, 'lang'>;
+const lang = Astro.params.lang as Language;
+---
+<ArticleVideo client:visible={{ rootMargin: '200px' }} lang={lang} {...Astro.props} />

@@ -12,7 +12,7 @@ import {
   itemFromTitle,
   toPageComment,
   validateChecklistComment,
-} from '../app/lib/cronus-checklist.mjs';
+} from '../src/lib/cronus-checklist.mjs';
 
 test('the access code matches only the configured value', () => {
   assert.equal(codeMatches('pipeline-2026', 'pipeline-2026'), true);

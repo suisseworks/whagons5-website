@@ -1,0 +1,8 @@
+---
+// One Spanish release: /es/novedades/<slug>.
+import Release from '../../../components/news/Release.astro';
+import { releaseParams } from '../../../components/news/NewsPages';
+
+export const getStaticPaths = () => releaseParams('es');
+---
+<Release lang="es" slug={Astro.params.slug as string} />

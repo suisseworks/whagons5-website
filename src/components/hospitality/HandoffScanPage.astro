@@ -1,0 +1,79 @@
+---
+// The Hotel Handoff Leak Scan page (/en/handoff-scan). Static HTML; the form is
+// the only island, plus the page view and data-track click events.
+import HandoffScanForm from './HandoffScanForm';
+import HospitalityAnalytics from './HospitalityAnalytics';
+
+const controls = ['Ownership', 'Due time', 'Escalation', 'Proof', 'Manager visibility'];
+---
+{/* It renders nothing, so it has no server HTML (client:only). */}
+<HospitalityAnalytics client:only="react" page="handoff_scan" />
+<main class="pg">
+  <section class="pg-hero">
+    <div class="pg-hero-inner pg-hero-split">
+      <div class="pg-hero-copy">
+        <p class="pg-eyebrow">Free · 20 minutes · Sacramento launch market</p>
+        <h1>Find where one hotel handoff breaks.</h1>
+        <p class="pg-lead">
+          Bring one recent guest issue, maintenance request, room-readiness problem, shift
+          handoff, or inspection finding. We will map what happened and show where control was lost.
+        </p>
+        <ul class="pg-points">
+          <li>No generic demo</li>
+          <li>One-page score within one business day</li>
+          <li>No purchase obligation</li>
+        </ul>
+      </div>
+      <div class="pg-panel" id="request-form">
+        <p class="pg-eyebrow">Request the working session</p>
+        <h2 style="font-size:1.5rem">Tell us which handoff you want to examine.</h2>
+        <p class="pg-small" style="margin-top:10px;margin-bottom:24px">
+          Our U.S. hospitality team will review your request and follow up using your
+          preferred contact method to arrange the session.
+        </p>
+        <HandoffScanForm client:load />
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-section">
+    <div class="pg-split">
+      <div>
+        <p class="pg-eyebrow">What to bring</p>
+        <h2>A real example, not a prepared presentation.</h2>
+        <p class="pg-text" style="margin-top:14px">
+          Choose something recent enough that you remember who reported it, who received it,
+          when it became late, and how completion was confirmed.
+        </p>
+        <p class="pg-eyebrow" style="margin-top:36px">What you receive</p>
+        <ul class="pg-checks">
+          <li>A current-state handoff map.</li>
+          <li>A score across the five operating controls.</li>
+          <li>One process improvement usable without Whagons.</li>
+          <li>A fit, not-yet, or no-fit recommendation.</li>
+        </ul>
+      </div>
+      <div class="pg-card pg-card-raised" style="padding:28px">
+        <p class="pg-eyebrow" style="margin-bottom:4px">Your handoff score</p>
+        <ol class="pg-steps">
+          {controls.map((item, index) => (
+            <li>
+              <span class="pg-num">0{index + 1}</span>
+              <h3>{item}</h3>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-cta">
+    <div>
+      <h2>Bilingual rollout is available when it helps frontline adoption.</h2>
+      <p class="pg-text">We will ask what languages the people performing the selected workflow use day to day.</p>
+      <div class="pg-actions">
+        <a class="pg-btn-secondary" href="#request-form">Request the working session</a>
+      </div>
+    </div>
+  </section>
+</main>

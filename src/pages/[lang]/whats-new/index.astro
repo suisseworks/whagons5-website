@@ -1,0 +1,9 @@
+---
+// What's new (English) index. /es/whats-new redirects to /es/novedades (worker/routing.ts).
+// Not built while English has no visible release.
+import NewsIndex from '../../../components/news/NewsIndex.astro';
+import { newsIndexParams } from '../../../components/news/NewsPages';
+
+export const getStaticPaths = () => newsIndexParams('en');
+---
+<NewsIndex lang="en" />

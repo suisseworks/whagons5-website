@@ -1,0 +1,13 @@
+---
+// Section heading on the hotel page: eyebrow, a two-beat title with the second
+// half in the accent colour, and an optional lead.
+import s from './HotelGroupsPage.module.css';
+
+interface Props { eyebrow: string; title: readonly [string, string]; lead?: string; id?: string }
+const { eyebrow, title, lead, id } = Astro.props;
+---
+<div class={s.head} data-reveal="">
+  <p class={s.eyebrow}>{eyebrow}</p>
+  <h2 id={id}>{title[0]} <em>{title[1]}</em></h2>
+  {lead && <p class={s.lead}>{lead}</p>}
+</div>

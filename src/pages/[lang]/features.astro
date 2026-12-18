@@ -1,0 +1,61 @@
+---
+// /en/features: the features page in English (Spanish: /es/funcionalidades).
+import Base from '../../layouts/Base.astro';
+import FeaturesPage, { content } from '../../components/features/FeaturesPage.tsx';
+import FeaturesStructuredData from '../../components/features/FeaturesStructuredData.tsx';
+import TaskGridMock from '../../components/product/TaskGridMock.tsx';
+import KanbanCloseUp from '../../components/product/KanbanCloseUp.tsx';
+import MissionControlMock from '../../components/product/MissionControlMock.tsx';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }];
+}
+const lang = 'en';
+const copy = content[lang];
+
+const metadata: Metadata = {
+  title: 'Hotel Operations Software Features',
+  description:
+    'Explore Whagons features for hotel workflow control, mobile execution, inspections, SOPs, analytics, escalation, and PMS-friendly integrations.',
+  keywords: [
+    'hotel operations software features',
+    'hotel workflow management',
+    'hotel maintenance software',
+    'hotel inspection software',
+  ],
+  alternates: {
+    canonical: 'https://whagons.com/en/features',
+    languages: {
+      en: 'https://whagons.com/en/features',
+      es: 'https://whagons.com/es/funcionalidades',
+      'x-default': 'https://whagons.com/en/features',
+    },
+  },
+  openGraph: {
+    title: 'Hotel Operations Software Features | Whagons',
+    description:
+      'Control hotel workflows from the first signal to a verified result—with mobile execution, standards, visibility, and integrations.',
+    url: 'https://whagons.com/en/features',
+    locale: 'en_US', alternateLocale: 'es_419',
+    type: 'website',
+    images: ['/images/industries/hoteleria.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Hotel Operations Software Features | Whagons',
+    description: 'Workflow control, mobile execution, standards, visibility, and integrations for hotel teams.',
+    images: ['/images/industries/hoteleria.jpg'],
+  },
+};
+---
+<Base lang={lang} metadata={metadata}>
+  <Fragment slot="head">
+    <FeaturesStructuredData lang={lang} />
+  </Fragment>
+  <FeaturesPage lang={lang}>
+    <TaskGridMock slot="heroShot" client:load lang={lang} label={copy.hero.shotAlt} />
+    <KanbanCloseUp slot="boardShot" client:visible lang={lang} label={copy.chapters[1].shotAlt} />
+    <MissionControlMock slot="overviewShot" client:visible lang={lang} />
+  </FeaturesPage>
+</Base>

@@ -1,0 +1,23 @@
+---
+// A private proposal for Hotel Parador (not indexed). The whole page is one
+// interactive editor, so it hydrates as a single island.
+import Base from '../../../layouts/Base.astro';
+import ParadorOffer from '../../../components/pricing/ParadorOffer.tsx';
+import type { Metadata } from '../../../lib/metadata.ts';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }];
+}
+
+const metadata: Metadata = {
+  title: 'Hotel Parador · Propuesta Whagons',
+  description: 'Una propuesta de operaciones hoteleras preparada para Hotel Parador, Manuel Antonio.',
+  robots: { index: false, follow: false },
+  alternates: { canonical: '/es/propuestas/hotel-parador', languages: { es: '/es/propuestas/hotel-parador', en: '/en/proposals/hotel-parador' } },
+  openGraph: { title: 'Hotel Parador · Propuesta Whagons', description: 'Coordinación de limpieza, mantenimiento y seguimiento operativo.', images: [] },
+  twitter: { card: 'summary', title: 'Hotel Parador · Propuesta Whagons', description: 'Coordinación de limpieza, mantenimiento y seguimiento operativo.', images: [] },
+};
+---
+<Base lang="es" metadata={metadata}>
+  <ParadorOffer client:load lang="es" />
+</Base>

@@ -1,22 +1,23 @@
 # Whagons Website
 
-Hotel-first, bilingual marketing site for Whagons 5, built with Next.js 14 and the App Router.
+Bilingual marketing site for Whagons 5. [Astro](https://astro.build) builds every page to static HTML in `dist/`, and a Cloudflare Worker (`worker/`) serves it at whagons.com with the redirects, form endpoints (`/api/*`), security headers and image resizing (`/_img`, Cloudflare Images). React components in `src/components/` render to HTML at build time; only the ones a page marks `client:*` ship JavaScript.
 
 ## Local development
 
 ```bash
 corepack enable
 pnpm install --frozen-lockfile
-pnpm dev
+pnpm dev        # Astro dev server, http://localhost:4321
+pnpm preview    # production build behind the Worker (wrangler dev), http://localhost:8787
 ```
 
-Open `http://localhost:3000`. English and Spanish pages live under `/en` and `/es`. Retired language URLs permanently redirect to equivalent English paths; their translations and lead-routing configuration have been removed.
+Pages live in `src/pages/[lang]/`; shared layout in `src/layouts/Base.astro`; redirects in `worker/routing.ts`. In `pnpm dev` there is no Worker: `/_img` serves the original file and `/api` is proxied to a `wrangler dev` on port 8787 if one is running. English and Spanish pages live under `/en` and `/es`. Retired language URLs permanently redirect to equivalent English paths; their translations and lead-routing configuration have been removed.
 
-Demo copy lives in `app/lib/demo-offer.ts`; "Request a demo" is the primary button in the nav, the home hero and the home closing section. The free hotel evaluation copy (the secondary button in the home hero and closing section, and the page at `/en/evaluation` and `/es/evaluacion`) lives in `app/lib/free-evaluation.ts`. Both forms use the existing demo delivery flow. The retired pilot waitlist URLs (`/en/pilot`, `/es/piloto`) permanently redirect to the demo page in the same language. Testimonials link to their historical 2022 source with a notice that its commercial terms are not the current offer.
+Demo copy lives in `src/lib/demo-offer.ts`; "Request a demo" is the primary button in the nav, the home hero and the home closing section. The free hotel evaluation copy (the secondary button in the home hero and closing section, and the page at `/en/evaluation` and `/es/evaluacion`) lives in `src/lib/free-evaluation.ts`. Both forms use the existing demo delivery flow. The retired pilot waitlist URLs (`/en/pilot`, `/es/piloto`) permanently redirect to the demo page in the same language. Testimonials link to their historical 2022 source with a notice that its commercial terms are not the current offer.
 
 ## Home page
 
-The home page (`app/components/home/`) opens on a mosaic of real operations that turns over into an animation of the Whagons interface, with a wall socket the visitor can plug the mosaic into. Its copy lives in `app/components/home/content.ts`; the hero's photos and clips are listed in `app/components/home/hero/media.ts`. [docs/home-hero-media.md](./docs/home-hero-media.md) covers the sequence, where each clip comes from and its licence, the shots still missing, and how the socket picks the visitor's plug standard (`/api/geo` returns the country the CDN reports; nothing is stored).
+The home page (`src/components/home/`) opens on a mosaic of real operations that turns over into an animation of the Whagons interface, with a wall socket the visitor can plug the mosaic into. Its copy lives in `src/components/home/content.ts`; the hero's photos and clips are listed in `src/components/home/hero/media.ts`. [docs/home-hero-media.md](./docs/home-hero-media.md) covers the sequence, where each clip comes from and its licence, the shots still missing, and how the socket picks the visitor's plug standard (`/api/geo` returns the country the CDN reports; nothing is stored).
 
 ## Blog
 
@@ -67,7 +68,7 @@ reviewNotes:                # optional, shown on draft previews only
   - Confirm the release date
 ```
 
-While a language has no published release the section does not exist there: the index, feed and release pages 404, nothing is added to the sitemap, and the footer and blog index links are not rendered (`newsLangs.js`, read by `next.config.js` at build time). Preview drafts with `NEWS_DRAFTS=1 pnpm build && NEWS_DRAFTS=1 pnpm start`; draft pages are `noindex` and never enter the sitemap.
+While a language has no published release the section does not exist there: the index, feed and release pages 404, nothing is added to the sitemap, and the footer and blog index links are not rendered (`src/lib/news-langs.mjs`, read by `astro.config.mjs` at build time). Preview drafts with `NEWS_DRAFTS=1 pnpm preview`; draft pages are `noindex` and never enter the sitemap.
 
 ## Blog animations
 
@@ -133,11 +134,12 @@ The language-specific demo segment IDs are optional but recommended in productio
 ## Quality checks
 
 ```bash
-pnpm test
-pnpm lint
+pnpm test                         # node --test: pricing, forms, redirects, legal
+pnpm exec tsc --noEmit            # site code
+pnpm exec tsc -p worker           # Worker
 pnpm build
 ```
 
 ## Production
 
-The Docker image uses Node 22 and the Next.js standalone server. Secrets are runtime environment variables and must not be copied into the image or committed. Recreate the container after changing an environment variable.
+`pnpm run deploy` builds the site and uploads it with the Worker (`wrangler deploy`, Worker `whagons-website`; config in `wrangler.jsonc`). The environment variables above are Worker secrets: set them with `wrangler secret put <NAME>` (or `wrangler secret bulk`), never in `wrangler.jsonc` or the repo. They reach the shared form code as `process.env` (nodejs_compat).

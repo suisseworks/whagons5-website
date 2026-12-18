@@ -1,0 +1,33 @@
+---
+// Plans and pricing in English. The Spanish page is /es/planes; the Worker
+// sends /es/pricing there and /en/planes here.
+import Base from '../../layouts/Base.astro';
+import PricingPage from '../../components/pricing/PricingPage.astro';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export function getStaticPaths() { return [{ params: { lang: 'en' } }]; }
+
+const metadata: Metadata = {
+  title: 'Plans & pricing',
+  description: 'Build your Whagons plan. Choose powerups and users, and see your monthly and onboarding costs.',
+  robots: { index: false, follow: false },
+  alternates: { canonical: '/en/pricing', languages: { en: '/en/pricing', es: '/es/planes' } },
+  openGraph: {
+    title: 'Plans & pricing | Whagons',
+    description: 'Choose your plan, powerups and users. See monthly subscription and implementation costs.',
+    url: '/en/pricing',
+    locale: 'en_US',
+    type: 'website',
+    images: ['/images/industries/hoteleria.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Plans & pricing | Whagons',
+    description: 'Choose your plan, powerups and users. See monthly subscription and implementation costs.',
+    images: ['/images/industries/hoteleria.jpg'],
+  },
+};
+---
+<Base lang="en" metadata={metadata}>
+  <PricingPage lang="en" />
+</Base>
