@@ -6,8 +6,9 @@ import FooterBar from '../components/FooterBar.tsx';
 import Nav from '../components/site/Nav.astro';
 import { HTML_LANG, SUPPORTED_LANGS, type Language } from '../lib/locales.ts';
 import { SITE_URL, resolveMetadata, type Metadata } from '../lib/metadata.ts';
-import '../styles/globals.css';
-import '../styles/pages.css';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 
 interface Props {
   lang: Language;
@@ -17,6 +18,15 @@ interface Props {
 }
 const { lang, metadata, pathname = Astro.url.pathname } = Astro.props;
 const tags = resolveMetadata(lang, metadata);
+
+// The site-wide stylesheets are plain files linked first in <head>, so every
+// page's own styles come after them and win ties, as they did under Next.js
+// (Astro would otherwise put the page's bundle first). The query string is a
+// content hash, so browsers fetch a new copy when a file changes.
+const globalStyles = ['globals.css', 'pages.css'].map((file) => {
+  const hash = createHash('sha256').update(readFileSync(path.join(process.cwd(), 'public', 'styles', file))).digest('hex').slice(0, 10);
+  return `/styles/${file}?v=${hash}`;
+});
 
 const descriptions: Record<Language, string> = {
   es: 'Software de operaciones hoteleras para coordinar responsables, plazos, escalamientos y evidencia entre equipos y turnos.',
@@ -50,6 +60,7 @@ const structuredData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {globalStyles.map((href) => <link rel="stylesheet" href={href} />)}
     {tags.map((t) => t.tag === 'title' ? <title>{t.text}</title> : t.tag === 'meta' ? <meta {...t.attrs} /> : <link {...t.attrs} />)}
     <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     {/* Before first paint, so [data-reveal] content can start hidden without a
