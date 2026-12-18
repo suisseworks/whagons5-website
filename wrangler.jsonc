@@ -1,0 +1,23 @@
+{
+  // whagons.com on Cloudflare Workers. `pnpm build` writes the site to dist/;
+  // `pnpm run deploy` builds and uploads it with this Worker in front.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whagons-website",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // process.env is filled from vars and secrets, so the shared form code in
+  // src/lib reads its settings the same way it did under Node.
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // /es/planes is served from dist/es/planes/index.html, with no trailing slash.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    // Every request goes through the Worker: language and legacy redirects,
+    // the hospitality.whagons.com rules and security headers apply to files too.
+    "run_worker_first": true
+  },
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true }
+}

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '../../../src/components/Img.tsx';
 import type { CSSProperties } from 'react';
 import { Language, routeFor } from '../../lib/locales';
 import IndustryMap from '../../components/industries/IndustryMap';

@@ -1,0 +1,71 @@
+---
+// Every page: <head> from the page's metadata, the site header and footer, and
+// the scroll-reveal script. Pages put their content in the default slot and any
+// extra <head> tags (JSON-LD, preloads) in slot="head".
+import FooterBar from '../components/FooterBar.tsx';
+import Nav from '../components/site/Nav.astro';
+import { HTML_LANG, SUPPORTED_LANGS, type Language } from '../lib/locales.ts';
+import { SITE_URL, resolveMetadata, type Metadata } from '../lib/metadata.ts';
+import '../styles/globals.css';
+import '../styles/pages.css';
+
+interface Props {
+  lang: Language;
+  metadata?: Metadata;
+  /** The page's path, for the header's active link. Defaults to the request path. */
+  pathname?: string;
+}
+const { lang, metadata, pathname = Astro.url.pathname } = Astro.props;
+const tags = resolveMetadata(lang, metadata);
+
+const descriptions: Record<Language, string> = {
+  es: 'Software de operaciones hoteleras para coordinar responsables, plazos, escalamientos y evidencia entre equipos y turnos.',
+  en: 'Hotel operations software for coordinating owners, due times, escalation, and completion evidence across teams and shifts.',
+};
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Whagons',
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/logo-whagons-horizontal-red.svg`,
+      description: descriptions[lang],
+      sameAs: ['https://www.linkedin.com/company/whagons/', 'https://www.facebook.com/whagons/', 'https://www.instagram.com/whagons/'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: 'Whagons',
+      inLanguage: SUPPORTED_LANGS.map((language) => HTML_LANG[language]),
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {tags.map((t) => t.tag === 'title' ? <title>{t.text}</title> : t.tag === 'meta' ? <meta {...t.attrs} /> : <link {...t.attrs} />)}
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {/* Before first paint, so [data-reveal] content can start hidden without a
+        flash. If the reveal script has not run within three seconds, everything shows. */}
+    <script is:inline>(function(d){d.classList.add('js');setTimeout(function(){if(!window.__whReveal)d.classList.add('no-reveal')},3000)})(document.documentElement);</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#page-content">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <Nav lang={lang} pathname={pathname} />
+    <div id="page-content" tabindex="-1"><slot /></div>
+    <FooterBar lang={lang} />
+    <script>
+      import '../scripts/reveal.ts';
+      import '../scripts/nav.ts';
+    </script>
+  </body>
+</html>
