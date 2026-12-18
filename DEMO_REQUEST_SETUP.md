@@ -4,7 +4,7 @@ The public form is available at `/en/demo` and `/es/demo`. It captures name, hot
 
 The free hotel evaluation at `/en/evaluation` and `/es/evaluacion` is the same form with different copy. It needs no extra settings: requests use the same segments and recipients below, and the internal email's subject reads `[Whagons] Free hotel evaluation - <company>` instead of `[Whagons] New demo request - <company>`. Its first line is `Source: Free hotel evaluation`.
 
-The retired pilot waitlist URLs (`/en/pilot`, `/es/piloto`) permanently redirect to the demo page in the same language (`next.config.js`).
+The retired pilot waitlist URLs (`/en/pilot`, `/es/piloto`) permanently redirect to the demo page in the same language (`worker/routing.ts`).
 
 ## 1. Flodesk
 
@@ -19,7 +19,7 @@ FLODESK_SEGMENT_BRIEF_ID=the_id_for_Whagons5-Brief
 
 The IDs are recommended for the shortest cold-start path. If omitted, the server searches for the exact segment names `Whagons-Demo-EN`, `Whagons-Demo-ES`, and `Whagons5-Brief` with a short timeout, then caches the result. English demo requests go only to the English segment; Spanish demo requests go only to the Spanish segment.
 
-Do not configure `FLODESK_API_URL`; the server always uses Flodesk's official HTTPS API. Keep all credentials in the deployment platform's secret store and recreate the running container after a change.
+Do not configure `FLODESK_API_URL`; the server always uses Flodesk's official HTTPS API. Keep all credentials as Worker secrets (`wrangler secret put`); a change takes effect on the next request.
 
 ## 2. Internal email notifications
 
@@ -86,12 +86,12 @@ The site itself is built from matas432/cronus-website:
 python3 tools/build.py --profile preview --out <this repo>/public/clients/cronus2
 ```
 
-`next.config.js` gives it:
+`worker/headers.ts` gives it:
 - the site's Content-Security-Policy
 - `X-Robots-Tag: noindex`
 - year-long caching for its hashed CSS and JS
 
-The middleware sends unknown page paths under it to the site's own `404.html`, through `/api/client-not-found/cronus2`, with a real 404 status. The middleware gets the list of known pages from `next.config.js`, which reads it from `public/` at build time.
+Unknown page paths under it get the site's own `404.html` with a real 404 status: Cloudflare serves the nearest `404.html` for a missing file (`not_found_handling` in `wrangler.jsonc`).
 
 ## 5. Cronus project checklist
 
