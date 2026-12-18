@@ -45,6 +45,23 @@ test('the retired pilot waitlist URLs permanently redirect to the demo in the sa
   assert.equal(routeKeyFromPath('/es/piloto'), null);
 });
 
+test('account deletion aliases permanently redirect to /delete-account in the same language', async () => {
+  const redirects = await nextConfig.redirects();
+  const expected = {
+    '/en/account-deletion': '/en/delete-account',
+    '/es/account-deletion': '/es/delete-account',
+    '/en/eliminar-cuenta': '/en/delete-account',
+    '/es/eliminar-cuenta': '/es/delete-account',
+  };
+
+  for (const [source, destination] of Object.entries(expected)) {
+    const rule = redirects.find((redirect) => redirect.source === source);
+    assert.ok(rule, `${source} redirects`);
+    assert.equal(rule.destination, destination);
+    assert.equal(rule.permanent, true);
+  }
+});
+
 test('hospitality.whagons.com serves only the hotel page', () => {
   assert.equal(isHospitalityHost('hospitality.whagons.com'), true);
   assert.equal(isHospitalityHost('Hospitality.whagons.com:443'), true);

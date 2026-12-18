@@ -87,7 +87,15 @@ export function routeFor(lang: Language, route: CoreRoute): string {
   return FULL_PAGE_ROUTES[lang][route];
 }
 
-export function legalRouteFor(lang: Language, page: 'privacy' | 'terms' | 'security' | 'data-retention' | 'subprocessors'): string {
+export type LegalPageSlug =
+  | 'privacy'
+  | 'terms'
+  | 'security'
+  | 'data-retention'
+  | 'subprocessors'
+  | 'delete-account';
+
+export function legalRouteFor(lang: Language, page: LegalPageSlug): string {
   return `/${lang === 'es' ? 'es' : 'en'}/${page}`;
 }
 

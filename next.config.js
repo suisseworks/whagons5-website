@@ -39,6 +39,13 @@ const nextConfig = {
         ['/en/piloto', '/en/demo'],
         ['/es/pilot', '/es/demo'],
       ].map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Account deletion URL aliases forward permanently to /delete-account.
+      ...[
+        ['/en/account-deletion', '/en/delete-account'],
+        ['/es/account-deletion', '/es/delete-account'],
+        ['/en/eliminar-cuenta', '/en/delete-account'],
+        ['/es/eliminar-cuenta', '/es/delete-account'],
+      ].map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
   env: {

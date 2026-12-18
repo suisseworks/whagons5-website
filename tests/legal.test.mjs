@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 
 import {
   dataRetentionContent,
+  deleteAccountContent,
   privacyContent,
   securityContent,
   subprocessorsContent,
@@ -16,6 +17,7 @@ const pages = {
   security: securityContent,
   'data-retention': dataRetentionContent,
   subprocessors: subprocessorsContent,
+  'delete-account': deleteAccountContent,
 };
 
 function allText(content) {
@@ -43,6 +45,7 @@ test('English and Spanish pages have the same structure', () => {
       const other = es[index];
       assert.equal(section.table?.rows.length, other.table?.rows.length, `${page} section ${index + 1} table rows`);
       assert.equal(section.bullets?.length, other.bullets?.length, `${page} section ${index + 1} bullets`);
+      assert.equal(Boolean(section.action), Boolean(other.action), `${page} section ${index + 1} action`);
       assert.equal(section.links?.length, other.links?.length, `${page} section ${index + 1} links`);
     });
   }
@@ -90,4 +93,33 @@ test('legal links point to pages that exist in the same language', () => {
   }
   assert.ok(privacyContent.en.sections.some((s) => s.links?.some((l) => l.href === '/en/subprocessors')));
   assert.ok(privacyContent.es.sections.some((s) => s.links?.some((l) => l.href === '/es/subprocessors')));
+  assert.ok(privacyContent.en.sections.some((s) => s.links?.some((l) => l.href === '/en/delete-account')));
+  assert.ok(privacyContent.es.sections.some((s) => s.links?.some((l) => l.href === '/es/delete-account')));
+});
+
+test('delete account page identifies app and developer, gives email action, and links policies', () => {
+  for (const lang of ['en', 'es']) {
+    const content = deleteAccountContent[lang];
+    const text = allText(content);
+    assert.match(text, /Whagons 5/, `${lang}/delete-account names Whagons 5`);
+    assert.match(text, /com\.whagons\.v5/, `${lang}/delete-account names com.whagons.v5`);
+    assert.match(text, /Whagons Systems LLC/, `${lang}/delete-account names Whagons Systems LLC`);
+    assert.match(text, /hello@whagons\.com/, `${lang}/delete-account names hello@whagons.com`);
+    assert.ok(
+      content.sections.some((s) => s.action?.href.startsWith('mailto:hello@whagons.com?')),
+      `${lang}/delete-account includes a pre-filled mailto action`
+    );
+    assert.ok(
+      content.primaryCtaHref?.startsWith('mailto:hello@whagons.com?'),
+      `${lang}/delete-account CTA opens pre-filled mailto`
+    );
+    assert.ok(
+      content.sections.some((s) => s.links?.some((l) => l.href === `/${lang}/data-retention`)),
+      `${lang}/delete-account links data retention`
+    );
+    assert.ok(
+      content.sections.some((s) => s.links?.some((l) => l.href === `/${lang}/privacy`)),
+      `${lang}/delete-account links privacy policy`
+    );
+  }
 });

@@ -51,6 +51,7 @@ export function middleware(request: NextRequest) {
       '': '', '/hospitality': '', '/plataforma': '/platform',
       '/funcionalidades': '/features', '/operaciones-hoteleras': '/hotel-operations',
       '/industrias': '/industries', '/hospitality/handoff-scan': '/handoff-scan',
+      '/account-deletion': '/delete-account', '/eliminar-cuenta': '/delete-account',
     };
     return redirect(request, `/en${equivalents[suffix] ?? suffix}`);
   }
@@ -72,7 +73,11 @@ export function middleware(request: NextRequest) {
   // Explicit /es and /en URLs never redirect. Only language-less URLs pick a
   // language: saved preference, then device language, then visitor country.
   const lang = detectLanguage(request);
-  const response = redirect(request, pathname === '/' ? `/${lang}` : `/${lang}${pathname}`, 307);
+  const normalizedPath = pathname.replace(/\/$/, '') || '/';
+  const aliased = normalizedPath === '/account-deletion' || normalizedPath === '/eliminar-cuenta'
+    ? '/delete-account'
+    : pathname;
+  const response = redirect(request, aliased === '/' ? `/${lang}` : `/${lang}${aliased}`, 307);
   // The redirect depends on these request headers; keep CDN caches per-visitor.
   response.headers.set('Vary', 'Accept-Language, Cookie');
   return response;

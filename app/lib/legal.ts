@@ -11,6 +11,7 @@ export interface LegalSection {
   table?: LegalTable;
   bullets?: string[];
   after?: string[];
+  action?: { label: string; href: string };
   links?: { label: string; href: string }[];
 }
 
@@ -24,7 +25,9 @@ export interface LegalPageContent {
   ctaTitle: string;
   ctaDescription: string;
   primaryCta: string;
+  primaryCtaHref?: string;
   secondaryCta: string;
+  secondaryCtaHref?: string;
 }
 
 const UPDATED = { es: '28 de noviembre de 2026', en: 'November 28, 2026' } as const;
@@ -146,6 +149,7 @@ export const privacyContent: Record<Language, LegalPageContent> = {
           'Para datos de la plataforma, dirígete a la organización que te dio acceso: ella controla esos datos y nosotros la ayudamos a responder. Si nos escribes sobre datos de la plataforma, pasaremos tu solicitud a esa organización.',
           'Para los datos que controla Whagons (sitio web, cuentas, facturación y diagnósticos), escríbenos a hello@whagons.com. Según dónde vivas, puedes tener derecho a acceder a tus datos, corregirlos, eliminarlos u oponerte a su tratamiento. Verificaremos tu identidad antes de actuar. Si te diste de alta en nuestra lista de correo, puedes darte de baja en cualquier momento.',
         ],
+        links: [{ label: 'Cómo eliminar tu cuenta', href: '/es/delete-account' }],
       },
       {
         title: '12. Menores de edad',
@@ -293,6 +297,7 @@ export const privacyContent: Record<Language, LegalPageContent> = {
           'For platform data, contact the organization that gave you access: it controls that data, and we help it respond. If you write to us about platform data, we will pass your request to that organization.',
           'For data Whagons controls (website, accounts, billing and diagnostics), write to hello@whagons.com. Depending on where you live, you may have the right to access, correct or delete your data, or to object to how it is used. We will verify your identity before acting. If you joined our email list, you can unsubscribe at any time.',
         ],
+        links: [{ label: 'How to delete your account', href: '/en/delete-account' }],
       },
       {
         title: '12. Children',
@@ -1107,5 +1112,188 @@ export const dataRetentionContent: Record<Language, LegalPageContent> = {
     ctaDescription: 'Write to us about retention, deletion, or any data request.',
     primaryCta: 'Request a demo',
     secondaryCta: 'Email Whagons',
+  },
+};
+
+const DELETE_ACCOUNT_UPDATED = { es: '18 de diciembre de 2026', en: 'December 18, 2026' } as const;
+
+const DELETE_ACCOUNT_MAILTO_EN =
+  'mailto:hello@whagons.com?subject=Account%20deletion%20request&body=' +
+  encodeURIComponent(
+    [
+      'Please delete my Whagons 5 account.',
+      '',
+      'Account email:',
+      'Full name (optional):',
+      'Organization name:',
+    ].join('\n')
+  );
+
+const DELETE_ACCOUNT_MAILTO_ES =
+  'mailto:hello@whagons.com?subject=Solicitud%20de%20eliminaci%C3%B3n%20de%20cuenta&body=' +
+  encodeURIComponent(
+    [
+      'Por favor eliminen mi cuenta de Whagons 5.',
+      '',
+      'Correo de la cuenta:',
+      'Nombre completo (opcional):',
+      'Nombre de la organización:',
+    ].join('\n')
+  );
+
+export const deleteAccountContent: Record<Language, LegalPageContent> = {
+  es: {
+    eyebrow: 'Legal',
+    title: 'Eliminar tu cuenta de Whagons 5',
+    intro:
+      'Cómo solicitar la eliminación de tu cuenta en la app y plataforma Whagons 5 (publicada por Whagons Systems LLC), qué datos personales se eliminan, qué registros de la organización pueden conservarse y cuánto tarda el proceso.',
+    updatedLabel: 'Última actualización',
+    updatedDate: DELETE_ACCOUNT_UPDATED.es,
+    sections: [
+      {
+        title: '1. Aplicación y desarrollador',
+        body: [
+          'Esta página aplica a Whagons 5 (app de Android com.whagons.v5, app de iOS y plataforma web de Whagons), desarrollada y publicada por Whagons Systems LLC. No aplica a la versión heredada Whagons 4.',
+          'Esta página es pública y no requiere iniciar sesión ni conocer el subdominio de ninguna organización. Tu cuenta personal de acceso en Whagons 5 funciona en todas las organizaciones a las que perteneces, mientras que el trabajo operativo registrado dentro de cada organización pertenece a esa organización.',
+        ],
+      },
+      {
+        title: '2. Cómo solicitar la eliminación de tu cuenta o de datos de una organización',
+        body: [
+          'Puedes elegir entre eliminar toda tu cuenta de Whagons 5 (en todas las organizaciones) o solicitar la eliminación de tu membresía y datos personales solo en una organización específica manteniendo activa tu cuenta global. Puedes enviar la solicitud desde la app móvil o por correo electrónico desde cualquier navegador:',
+        ],
+        bullets: [
+          'Desde la app de Whagons 5: abre Whagons 5, ve a Ajustes → Eliminar Cuenta, revisa el resumen y toca «Enviar solicitud». La app abrirá un correo preparado para hello@whagons.com con los datos de tu cuenta.',
+          'Desde esta página o por correo electrónico (sin iniciar sesión): usa el formulario de preparación de arriba o escribe directamente a hello@whagons.com desde el correo con el que inicias sesión, indicando si deseas eliminar toda tu cuenta de Whagons 5 o solo tus datos de una organización específica, junto con tu correo de cuenta y el nombre de la organización.',
+        ],
+        after: [
+          'Si ya no tienes acceso a la app o dejaste la organización, envía el correo directamente a hello@whagons.com desde tu dirección registrada.',
+        ],
+        action: {
+          label: 'Enviar solicitud a hello@whagons.com',
+          href: DELETE_ACCOUNT_MAILTO_ES,
+        },
+      },
+      {
+        title: '3. Datos que se eliminan',
+        body: [
+          'Si solicitas la eliminación completa de tu cuenta de Whagons 5, borramos tu cuenta global y los datos personales vinculados a ella en todas las organizaciones. Si solicitas eliminar tus datos solo en una organización específica, retiramos únicamente tu membresía y los elementos solicitados en esa organización:',
+        ],
+        bullets: [
+          'Cuenta y credenciales de inicio de sesión (eliminación completa): tu cuenta de autenticación en Whagons 5 (Google Firebase / Identity Platform) y las sesiones activas.',
+          'Perfil de usuario: tu nombre, dirección de correo electrónico, número de teléfono (si lo añadiste) y foto de perfil asociados a tu cuenta o a la organización indicada.',
+          'Membresía y acceso a organizaciones: tu acceso y registro de miembro en las organizaciones correspondientes.',
+          'Tokens de dispositivo y notificaciones push: los tokens de Android (FCM), iOS (APNs) y navegador utilizados para enviar notificaciones.',
+          'Preferencias personales: el idioma y los ajustes de interfaz o notificaciones guardados para tu cuenta.',
+        ],
+      },
+      {
+        title: '4. Datos que pueden conservarse o anonimizarse',
+        body: [
+          'Algunos registros no pertenecen a tu cuenta individual o están sujetos a retención temporal por razones operativas, técnicas o legales:',
+        ],
+        bullets: [
+          'Registros operativos de la organización: las tareas, comentarios, fotos, archivos adjuntos, formularios, aprobaciones, mensajes y registros de actividad que creaste para tu empleador u organización pertenecen a esa organización (responsable de esos datos). Según la política de tu organización y nuestra Política de Retención de Datos, esos registros pueden conservarse o desvincularse/anonimizarse respecto a tu cuenta.',
+          'Si también deseas que se eliminen registros operativos dentro de tu organización, solicítalo a un administrador de tu organización o indícalo en tu correo para que traslademos tu petición a la organización.',
+          'Respaldos y registros técnicos o legales: las copias de seguridad destinadas a recuperación ante fallos, los informes técnicos de error y los registros necesarios por obligaciones legales o de facturación se conservan temporalmente hasta que caducan o rotan conforme a nuestra Política de Retención de Datos.',
+        ],
+        links: [
+          { label: 'Política de Retención de Datos', href: '/es/data-retention' },
+          { label: 'Política de Privacidad', href: '/es/privacy' },
+        ],
+      },
+      {
+        title: '5. Verificación y plazo de procesamiento',
+        body: [
+          'Al recibir tu solicitud en hello@whagons.com, verificamos que proviene del titular de la cuenta (por ejemplo, confirmando desde el correo registrado).',
+          'Confirmamos la recepción por correo electrónico y completamos la eliminación de la cuenta en un plazo máximo de 30 días desde la verificación (normalmente en pocos días hábiles). Te enviaremos un correo de confirmación cuando el proceso termine.',
+          'Puedes seguir usando tu cuenta hasta que completemos la eliminación, salvo que nos pidas desactivar el acceso de inmediato. Las copias en respaldos de recuperación se depuran según su ciclo normal de expiración.',
+        ],
+      },
+    ],
+    ctaTitle: '¿Necesitas eliminar tu cuenta de Whagons 5?',
+    ctaDescription:
+      'Envía tu solicitud directamente a hello@whagons.com indicando tu correo de inicio de sesión y el nombre de tu organización.',
+    primaryCta: 'Solicitar eliminación por correo',
+    primaryCtaHref: DELETE_ACCOUNT_MAILTO_ES,
+    secondaryCta: 'Ver Política de Privacidad',
+    secondaryCtaHref: '/es/privacy',
+  },
+  en: {
+    eyebrow: 'Legal',
+    title: 'Delete Your Whagons 5 Account',
+    intro:
+      'How to request deletion of your account in the Whagons 5 app and platform (published by Whagons Systems LLC), what personal data is deleted, what organization-owned operational records may be retained, and how long processing takes.',
+    updatedLabel: 'Last updated',
+    updatedDate: DELETE_ACCOUNT_UPDATED.en,
+    sections: [
+      {
+        title: '1. App and developer',
+        body: [
+          'This page applies to Whagons 5 (Android app com.whagons.v5, iOS app, and Whagons web platform), developed and published by Whagons Systems LLC. It does not apply to legacy Whagons 4.',
+          'This page is public and works without signing in or knowing an organization subdomain. Your personal Whagons 5 sign-in account works across any organizations you belong to, while operational work recorded inside each organization belongs to that organization.',
+        ],
+      },
+      {
+        title: '2. How to request account or organization data deletion',
+        body: [
+          'You can choose to delete your entire Whagons 5 account (across all organizations) or request removal of your membership and personal data for a specific organization while keeping your global account active. Submit your request from the mobile app or by email from any browser:',
+        ],
+        bullets: [
+          'In the Whagons 5 app: open Whagons 5, go to Settings → Delete Account, review the summary, and tap "Send request". The app opens a pre-filled email addressed to hello@whagons.com with your account details.',
+          'From this page or by email (no sign-in required): use the request helper above or email hello@whagons.com directly from the email address you use to sign in, specifying whether you want to delete your entire Whagons 5 account or only your data for a specific organization, along with your account email and organization name.',
+        ],
+        after: [
+          'If you no longer have access to the app or have left the organization, email hello@whagons.com directly from your registered email address.',
+        ],
+        action: {
+          label: 'Email hello@whagons.com to delete account',
+          href: DELETE_ACCOUNT_MAILTO_EN,
+        },
+      },
+      {
+        title: '3. Data that is deleted',
+        body: [
+          'If you request full Whagons 5 account deletion, we delete your global sign-in account and the personal details tied to it across all organizations. If you request deletion for a specific organization only, we remove your membership and the requested personal details for that organization:',
+        ],
+        bullets: [
+          'Sign-in account and credentials (full deletion): your Whagons 5 authentication account (Google Firebase / Identity Platform) and active sessions.',
+          'User profile details: your display name, account email address, phone number (if provided), and profile photo linked to your account or the specified organization.',
+          'Organization membership and access: your workspace membership and access for the relevant organizations.',
+          'Device and push notification tokens: Android (FCM), iOS (APNs), and web push tokens and device registrations used to deliver notifications.',
+          'Personal preferences: language, notification, and interface preferences saved for your account.',
+        ],
+      },
+      {
+        title: '4. Data that may be retained or anonymized',
+        body: [
+          'Certain records are owned by your organization or retained temporarily for operational, technical, or legal reasons:',
+        ],
+        bullets: [
+          'Organization-owned operational records: tasks, comments, photos, uploaded files, forms, approvals, chat messages, and activity logs created for your employer or organization belong to that organization (the data controller). Per your organization’s policy and our Data Retention Policy, those records may be retained or anonymized after your personal account is deleted.',
+          'If you also want organization-owned operational records removed, contact your organization’s administrator or note it in your email so we can forward the request to the organization.',
+          'Backups and technical or legal records: disaster-recovery backups, technical error logs, and records required for legal or billing compliance may be retained temporarily until they expire or rotate out under our Data Retention Policy.',
+        ],
+        links: [
+          { label: 'Data Retention Policy', href: '/en/data-retention' },
+          { label: 'Privacy Policy', href: '/en/privacy' },
+        ],
+      },
+      {
+        title: '5. Verification and processing timeframe',
+        body: [
+          'After we receive your request at hello@whagons.com, we verify that it comes from the account holder (for example, by confirming from your registered email address).',
+          'We confirm receipt by email and complete account deletion within 30 days of verification (typically within a few business days). We will email you once deletion is complete.',
+          'You can continue using your account until deletion is processed unless you ask us to disable access immediately. Copies in disaster-recovery backups clear on their normal expiration cycle.',
+        ],
+      },
+    ],
+    ctaTitle: 'Ready to request account deletion?',
+    ctaDescription:
+      'Send your request directly to hello@whagons.com with your sign-in email address and organization name.',
+    primaryCta: 'Email hello@whagons.com',
+    primaryCtaHref: DELETE_ACCOUNT_MAILTO_EN,
+    secondaryCta: 'View Privacy Policy',
+    secondaryCtaHref: '/en/privacy',
   },
 };
