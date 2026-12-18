@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateOffer, defaultOffer, isOfferDraft } from '../app/lib/parador-offer.ts';
+import { calculateOffer, defaultOffer, isOfferDraft } from '../src/lib/parador-offer.ts';
 
 test('Parador starts without an invented negotiated concession', () => {
   const offer = calculateOffer(defaultOffer);

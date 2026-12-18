@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aiAllowance, calculatePrice, groups, groupPrice } from '../app/lib/pricing.ts';
+import { aiAllowance, calculatePrice, groups, groupPrice } from '../src/lib/pricing.ts';
 
 test('Costa Rica Professional quote separates recurring and one-time fees', () => {
   assert.deepEqual(calculatePrice('cr', 'professional', 60, ['people', 'supply']), {

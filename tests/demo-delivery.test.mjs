@@ -17,11 +17,11 @@ import {
   resolveLeadDeliveryOutcome,
   sendDemoNotification,
   upsertFlodeskSubscriber,
-} from '../app/lib/demo-delivery.mjs';
+} from '../src/lib/demo-delivery.mjs';
 import {
   BUSINESS_EVALUATION_SOURCE as BUSINESS_EVALUATION_PAGE_SOURCE,
   FREE_EVALUATION_SOURCE as EVALUATION_PAGE_SOURCE,
-} from '../app/lib/free-evaluation.ts';
+} from '../src/lib/free-evaluation.ts';
 
 const lead = {
   name: 'Matthias',

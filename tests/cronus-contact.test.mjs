@@ -12,8 +12,8 @@ import {
   sendCronusContact,
   validateCronusContact,
   verifyTurnstile,
-} from '../app/lib/cronus-contact.mjs';
-import { RESEND_EMAILS_URL } from '../app/lib/demo-delivery.mjs';
+} from '../src/lib/cronus-contact.mjs';
+import { RESEND_EMAILS_URL } from '../src/lib/demo-delivery.mjs';
 
 const valid = {
   name: '  Ana Engineer ',

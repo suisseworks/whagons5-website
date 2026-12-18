@@ -3,10 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createRequire } from 'node:module';
-
-const require = createRequire(import.meta.url);
-const { newsLangs } = require('../newsLangs.js');
+import { newsLangs } from '../src/lib/news-langs.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 
 function site(files) {
