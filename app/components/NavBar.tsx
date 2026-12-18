@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import {
   Language,
   LANGUAGE_LABELS,
+  LegalPageSlug,
   SUPPORTED_LANGS,
   legalRouteFor,
   routeFor,
@@ -51,9 +52,9 @@ export default function NavBar({ lang }: NavBarProps) {
   };
 
   const languageDestination = (nextLang: Language) => {
-    const legalMatch = pathname.match(/^\/(?:en|es)\/(privacy|terms|security|data-retention|subprocessors)$/);
+    const legalMatch = pathname.match(/^\/(?:en|es)\/(privacy|terms|security|data-retention|subprocessors|delete-account)$/);
     if (legalMatch) {
-      return legalRouteFor(nextLang, legalMatch[1] as 'privacy' | 'terms' | 'security' | 'data-retention' | 'subprocessors');
+      return legalRouteFor(nextLang, legalMatch[1] as LegalPageSlug);
     }
 
     // Blog posts and releases declare their translation with <link rel="alternate">.

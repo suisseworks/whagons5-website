@@ -23,6 +23,7 @@ const footerContent = {
     security: 'Security',
     dataRetention: 'Data retention',
     subprocessors: 'Subprocessors',
+    deleteAccount: 'Delete account',
     legal: 'Legal',
     siteLinks: 'Site links',
   },
@@ -48,6 +49,7 @@ const footerContent = {
     security: 'Seguridad',
     dataRetention: 'Retención de datos',
     subprocessors: 'Subencargados',
+    deleteAccount: 'Eliminar cuenta',
     legal: 'Legal',
     siteLinks: 'Enlaces del sitio',
   },
@@ -101,6 +103,7 @@ export default function FooterBar({ lang }: { lang: Language }) {
           <a href={legalRouteFor(lang, 'security')}>{t.security}</a>
           <a href={legalRouteFor(lang, 'data-retention')}>{t.dataRetention}</a>
           <a href={legalRouteFor(lang, 'subprocessors')}>{t.subprocessors}</a>
+          <a href={legalRouteFor(lang, 'delete-account')}>{t.deleteAccount}</a>
         </div>
       </div>
     </footer>

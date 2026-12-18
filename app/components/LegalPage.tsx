@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Language } from '../lib/i18n';
 import { LegalPageContent } from '../lib/legal';
@@ -6,6 +7,7 @@ import { routeFor } from '../lib/locales';
 interface LegalPageProps {
   lang: Language;
   content: LegalPageContent;
+  beforeProse?: ReactNode;
 }
 
 function slugify(value: string) {
@@ -17,7 +19,7 @@ function slugify(value: string) {
     .replace(/^-+|-+$/g, '');
 }
 
-export default function LegalPage({ lang, content }: LegalPageProps) {
+export default function LegalPage({ lang, content, beforeProse }: LegalPageProps) {
   const sections = content.sections.map((section, index) => ({ ...section, id: `${index + 1}-${slugify(section.title)}` }));
 
   return (
@@ -43,6 +45,7 @@ export default function LegalPage({ lang, content }: LegalPageProps) {
           ))}
         </nav>
         <div className="pg-prose">
+          {beforeProse}
           {sections.map((section) => (
             <article id={section.id} key={section.id}>
               <h2>{section.title}</h2>
@@ -85,6 +88,13 @@ export default function LegalPage({ lang, content }: LegalPageProps) {
               {section.after?.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {section.action ? (
+                <div className="pg-actions">
+                  <a href={section.action.href} className="pg-btn">
+                    {section.action.label} {'↗'}
+                  </a>
+                </div>
+              ) : null}
               {section.links?.map((link) => (
                 <p key={link.href}>
                   <Link href={link.href}>{link.label} &rarr;</Link>
@@ -100,12 +110,24 @@ export default function LegalPage({ lang, content }: LegalPageProps) {
           <h2>{content.ctaTitle}</h2>
           <p className="pg-text">{content.ctaDescription}</p>
           <div className="pg-actions">
-            <Link href={routeFor(lang, 'demo')} className="pg-btn">
-              {content.primaryCta} &rarr;
-            </Link>
-            <a href="mailto:hello@whagons.com" className="pg-btn-secondary">
-              {content.secondaryCta} {'↗'}
-            </a>
+            {content.primaryCtaHref ? (
+              <a href={content.primaryCtaHref} className="pg-btn">
+                {content.primaryCta} {'↗'}
+              </a>
+            ) : (
+              <Link href={routeFor(lang, 'demo')} className="pg-btn">
+                {content.primaryCta} &rarr;
+              </Link>
+            )}
+            {content.secondaryCtaHref ? (
+              <Link href={content.secondaryCtaHref} className="pg-btn-secondary">
+                {content.secondaryCta} &rarr;
+              </Link>
+            ) : (
+              <a href="mailto:hello@whagons.com" className="pg-btn-secondary">
+                {content.secondaryCta} {'↗'}
+              </a>
+            )}
           </div>
         </div>
       </section>
