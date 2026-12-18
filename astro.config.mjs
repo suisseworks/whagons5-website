@@ -29,6 +29,8 @@ export default defineConfig({
   integrations: [react(), mdx()],
   devToolbar: { enabled: false },
   vite: {
+    // Separate caches let several dev servers run side by side.
+    cacheDir: process.env.VITE_CACHE_DIR || 'node_modules/.vite',
     plugins: [devImages],
     server: { proxy: { '/api': 'http://127.0.0.1:8787' } },
     define: {
