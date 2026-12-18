@@ -1,0 +1,61 @@
+---
+// /es/funcionalidades: the features page in Spanish (English: /en/features).
+import Base from '../../layouts/Base.astro';
+import FeaturesPage, { content } from '../../components/features/FeaturesPage.tsx';
+import FeaturesStructuredData from '../../components/features/FeaturesStructuredData.tsx';
+import TaskGridMock from '../../components/product/TaskGridMock.tsx';
+import KanbanCloseUp from '../../components/product/KanbanCloseUp.tsx';
+import MissionControlMock from '../../components/product/MissionControlMock.tsx';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }];
+}
+const lang = 'es';
+const copy = content[lang];
+
+const metadata: Metadata = {
+  title: 'Funcionalidades para Operaciones Hoteleras',
+  description:
+    'Explora funcionalidades de Whagons para flujos hoteleros, ejecución móvil, inspecciones, procedimientos, analítica, escalamientos e integraciones.',
+  keywords: [
+    'funcionalidades software hotelero',
+    'gestión de operaciones hoteleras',
+    'software de mantenimiento hotelero',
+    'software de inspecciones hoteleras',
+  ],
+  alternates: {
+    canonical: 'https://whagons.com/es/funcionalidades',
+    languages: {
+      en: 'https://whagons.com/en/features',
+      es: 'https://whagons.com/es/funcionalidades',
+      'x-default': 'https://whagons.com/en/features',
+    },
+  },
+  openGraph: {
+    title: 'Funcionalidades para Operaciones Hoteleras | Whagons',
+    description:
+      'Controla flujos hoteleros desde la primera señal hasta un resultado verificado, con ejecución móvil, estándares, visibilidad e integraciones.',
+    url: 'https://whagons.com/es/funcionalidades',
+    locale: 'es_419', alternateLocale: 'en_US',
+    type: 'website',
+    images: ['/images/industries/hoteleria.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Funcionalidades para Operaciones Hoteleras | Whagons',
+    description: 'Control de flujos, ejecución móvil, estándares, visibilidad e integraciones para equipos hoteleros.',
+    images: ['/images/industries/hoteleria.jpg'],
+  },
+};
+---
+<Base lang={lang} metadata={metadata}>
+  <Fragment slot="head">
+    <FeaturesStructuredData lang={lang} />
+  </Fragment>
+  <FeaturesPage lang={lang}>
+    <TaskGridMock slot="heroShot" client:load lang={lang} label={copy.hero.shotAlt} />
+    <KanbanCloseUp slot="boardShot" client:visible lang={lang} label={copy.chapters[1].shotAlt} />
+    <MissionControlMock slot="overviewShot" client:visible lang={lang} />
+  </FeaturesPage>
+</Base>

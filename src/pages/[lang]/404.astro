@@ -1,0 +1,40 @@
+---
+// The 404 page for each language. The Worker serves it, with status 404, for
+// any missing page under /es or /en, so visitors keep their language, the
+// header and the way back.
+import Base from '../../layouts/Base.astro';
+import { langPaths, routeFor, type Language } from '../../lib/locales.ts';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Language;
+const es = lang === 'es';
+
+// The site defaults for the language, kept out of search results.
+const metadata: Metadata = { robots: 'noindex' };
+---
+<Base lang={lang} metadata={metadata}>
+  <main class="pg">
+    <section class="pg-hero">
+      <div class="pg-hero-inner">
+        <div class="pg-hero-copy">
+          <p class="pg-eyebrow">404 · {es ? 'Página no encontrada' : 'Page not found'}</p>
+          <h1>{es ? 'Busquemos el camino de vuelta.' : 'Let’s get you back on track.'}</h1>
+          <p class="pg-lead">
+            {es
+              ? 'Esta página no está disponible. Puedes volver al inicio para conocer Whagons o solicitar una demo para tu equipo.'
+              : 'This page is unavailable. Return to the homepage to explore Whagons or request a demo for your team.'}
+          </p>
+          <div class="pg-actions">
+            <a href={routeFor(lang, 'home')} class="pg-btn">
+              {es ? 'Volver al inicio' : 'Back to home'} <span aria-hidden="true">→</span>
+            </a>
+            <a href={routeFor(lang, 'demo')} class="pg-btn-secondary">
+              {es ? 'Solicitar una demo' : 'Request a demo'}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

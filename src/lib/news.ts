@@ -6,7 +6,7 @@
 // Drafts (`draft: true`) are hidden unless NEWS_DRAFTS=1, the same way the blog
 // uses BLOG_DRAFTS=1. While no release is published, the section does not
 // exist on the site: the index and feed 404, and the footer and blog links are
-// not rendered (see newsLangs.js).
+// not rendered (see news-langs.mjs).
 
 import fs from 'node:fs';
 import path from 'node:path';

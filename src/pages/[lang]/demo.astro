@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import DemoPageClient from '../../components/forms/DemoPageClient.tsx';
+import { formStrings } from '../../components/forms/strings.ts';
+import { demoOffer } from '../../lib/demo-offer.ts';
+import { OPEN_GRAPH_LOCALE, langPaths, localizedAlternates, type Language } from '../../lib/locales.ts';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Language;
+
+const sharedAlternates = localizedAlternates('/demo');
+const meta: Record<Language, Metadata> = {
+  es: {
+    title: 'Demo de Software para Operaciones Hoteleras',
+    description: 'Agenda un demo de Whagons enfocado en un flujo real de tu hotel: huéspedes, habitaciones, mantenimiento, inspecciones o turnos.',
+    keywords: ['demo software de operaciones hoteleras', 'plataforma de operaciones para hoteles', 'software de mantenimiento hotelero', 'gestión de solicitudes de huéspedes'],
+    alternates: { canonical: 'https://whagons.com/es/demo', languages: sharedAlternates },
+    openGraph: { title: 'Mira Whagons aplicado a la operación de tu hotel', description: 'Agenda un demo alrededor de un flujo real de huéspedes, habitaciones, mantenimiento, inspecciones o turnos.', url: 'https://whagons.com/es/demo', locale: OPEN_GRAPH_LOCALE.es, type: 'website', images: ['/images/industries/hoteleria.jpg'] },
+    twitter: { card: 'summary_large_image', title: 'Demo de operaciones hoteleras | Whagons', description: 'Mira Whagons aplicado a un flujo real de tu hotel.', images: ['/images/industries/hoteleria.jpg'] },
+  },
+  en: {
+    title: 'Hotel Operations Software Demo',
+    description: 'Schedule a Whagons demo focused on one real hotel workflow across guest requests, rooms, maintenance, inspections, or shifts.',
+    keywords: ['hotel operations software demo', 'hotel workflow platform demo', 'hotel maintenance software', 'guest request management software'],
+    alternates: { canonical: 'https://whagons.com/en/demo', languages: sharedAlternates },
+    openGraph: { title: 'See Whagons Around Your Hotel Operation', description: 'Schedule a demo around one real guest, room, maintenance, inspection, or shift workflow.', url: 'https://whagons.com/en/demo', locale: OPEN_GRAPH_LOCALE.en, type: 'website', images: ['/images/industries/hoteleria.jpg'] },
+    twitter: { card: 'summary_large_image', title: 'Hotel Operations Demo | Whagons', description: 'See Whagons applied to one real workflow from your hotel.', images: ['/images/industries/hoteleria.jpg'] },
+  },
+};
+
+const offer = demoOffer[lang];
+const metadata: Metadata = {
+  ...meta[lang],
+  title: offer.cta,
+  description: offer.description,
+  openGraph: { ...meta[lang].openGraph, title: offer.cta, description: offer.description },
+  twitter: { ...meta[lang].twitter, title: offer.cta, description: offer.description },
+};
+---
+<Base lang={lang} metadata={metadata}>
+  <DemoPageClient client:load lang={lang} strings={formStrings(lang)} />
+</Base>

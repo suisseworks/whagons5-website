@@ -13,7 +13,10 @@
   color: #f6f1e7;
 }
 .head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 32px 64px; align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
-.eyebrow { margin: 0 0 18px; color: #ffb68f; font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+/* The `.section` prefix on .eyebrow and .note keeps their margins ahead of
+   HomePage.module.css's `.page :where(p)` reset, which has the specificity of one
+   class; under Next.js this file loaded after it, which Astro does not guarantee. */
+.section .eyebrow { margin: 0 0 18px; color: #ffb68f; font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
 .head h2 { max-width: 15em; color: #f6f1e7; font-size: clamp(2.2rem, 1.1rem + 2.8vw, 3.8rem); font-weight: 650; line-height: 1.02; letter-spacing: -0.05em; }
 .lead { max-width: 28em; color: rgba(246, 241, 231, 0.7); font-size: 1.08rem; line-height: 1.6; }
 
@@ -41,7 +44,7 @@
 @keyframes drift { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.1) translate(-2%, -1.5%); } }
 .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10, 8, 6, 0.6)); pointer-events: none; }
 .label { position: absolute; left: 14px; bottom: 12px; z-index: 1; color: #fff; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
-.note { margin-top: 18px; color: rgba(246, 241, 231, 0.45); font-size: 0.82rem; }
+.section .note { margin-top: 18px; color: rgba(246, 241, 231, 0.45); font-size: 0.82rem; }
 
 @media (max-width: 999px) {
   .head { grid-template-columns: minmax(0, 1fr); }

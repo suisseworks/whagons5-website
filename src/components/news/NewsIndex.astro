@@ -1,0 +1,18 @@
+---
+// The "What's new" / "Novedades" index page for one language.
+import Base from '../../layouts/Base.astro';
+import { NewsIndexPage, newsIndexMetadata } from './NewsPages';
+import { newsFeedPath } from '../../lib/news';
+import type { Language } from '../../lib/locales';
+import '../../styles/blog.css';
+import '../../styles/news.css';
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+---
+<Base lang={lang} metadata={newsIndexMetadata(lang)}>
+  <link slot="head" rel="alternate" type="application/rss+xml" href={`https://whagons.com${newsFeedPath(lang)}`} />
+  <NewsIndexPage lang={lang} />
+</Base>

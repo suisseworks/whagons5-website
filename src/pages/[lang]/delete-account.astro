@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import DeleteAccountHelper from '../../components/DeleteAccountHelper.tsx';
+import LegalPage from '../../components/LegalPage.tsx';
+import { deleteAccountContent } from '../../lib/legal.ts';
+import { langPaths, type Language } from '../../lib/locales.ts';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Language;
+
+const meta: Record<Language, Metadata> = {
+  es: {
+    title: 'Eliminar tu cuenta de Whagons 5',
+    description: 'Cómo solicitar la eliminación de tu cuenta de Whagons 5 (com.whagons.v5, Whagons Systems LLC), qué datos se eliminan, qué registros pueden conservarse y el plazo de respuesta.',
+  },
+  en: {
+    title: 'Delete Your Whagons 5 Account',
+    description: 'How to request deletion of your Whagons 5 account (com.whagons.v5, Whagons Systems LLC), what data is deleted, what organization records may be retained, and processing timeframes.',
+  },
+};
+const { title, description } = meta[lang] as { title: string; description: string };
+const url = `https://whagons.com/${lang}/delete-account`;
+const imageAlt = lang === 'es' ? 'Áreas de huéspedes de un hotel al atardecer' : 'Hotel guest areas at sunset';
+const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: url, languages: { en: 'https://whagons.com/en/delete-account', es: 'https://whagons.com/es/delete-account' } },
+  openGraph: {
+    title, description, url,
+    locale: lang === 'es' ? 'es_419' : 'en_US',
+    type: 'website',
+    images: [{ url: '/images/industries/hoteleria.jpg', width: 800, height: 533, alt: imageAlt }],
+  },
+  twitter: { card: 'summary_large_image', title, description, images: [{ url: '/images/industries/hoteleria.jpg', alt: imageAlt }] },
+};
+---
+<Base lang={lang} metadata={metadata}>
+  {/* The request helper is the page's only interactive part. It goes in
+      LegalPage's beforeProse slot, so it sits above the policy text. */}
+  <LegalPage lang={lang} content={deleteAccountContent[lang]}>
+    <Fragment slot="beforeProse"><DeleteAccountHelper client:visible lang={lang} /></Fragment>
+  </LegalPage>
+</Base>

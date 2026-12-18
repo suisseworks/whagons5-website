@@ -1,7 +1,10 @@
-// Rehype plugin for blog articles:
-//  - gives every h2/h3 a stable id and records it for the table of contents;
-//  - wraps each h2 and the content after it in <section class="art-section">,
+// Article structure for blog posts:
+//  - every h2/h3 gets a stable id and an entry in the table of contents;
+//  - each h2 and the content after it is wrapped in <section class="art-section">,
 //    the unit the article layout reveals and spaces.
+// Astro renders the MDX with its own Markdown processor (Sätteri), which runs no
+// rehype plugins, so this works on what it gives back: the headings from the
+// module's getHeadings() and the rendered HTML (see components/blog/ArticleBody.astro).
 
 import { slugify } from './blog';
 
@@ -11,66 +14,48 @@ export interface TocItem {
   depth: 2 | 3;
 }
 
-interface HastNode {
-  type: string;
-  tagName?: string;
-  value?: string;
-  properties?: Record<string, unknown>;
-  children?: HastNode[];
+/** A heading as an MDX module's getHeadings() lists it, in document order. */
+export interface MdxHeading {
+  depth: number;
+  slug: string;
+  text: string;
 }
 
-function textOf(node: HastNode): string {
-  if (node.type === 'text') return node.value ?? '';
-  return (node.children ?? []).map(textOf).join('');
+/**
+ * The table of contents, and the id each h2/h3 gets in place of the slug the
+ * MDX pipeline gave it (ids come from slugify(), numbered when they repeat).
+ */
+export function articleToc(headings: MdxHeading[]): { toc: TocItem[]; ids: Record<string, string> } {
+  const used = new Map<string, number>();
+  const toc: TocItem[] = [];
+  const ids: Record<string, string> = {};
+  for (const heading of headings) {
+    if (heading.depth !== 2 && heading.depth !== 3) continue;
+    const text = heading.text.trim();
+    const base = slugify(text);
+    const count = used.get(base) ?? 0;
+    used.set(base, count + 1);
+    const id = count === 0 ? base : `${base}-${count + 1}`;
+    ids[heading.slug] = id;
+    toc.push({ id, text, depth: heading.depth });
+  }
+  return { toc, ids };
 }
 
-export default function rehypeArticle(options: { toc: TocItem[]; prefix?: string }) {
-  return (tree: HastNode) => {
-    const used = new Map<string, number>();
-    const uniqueId = (text: string) => {
-      const base = slugify(text);
-      const count = used.get(base) ?? 0;
-      used.set(base, count + 1);
-      return count === 0 ? base : `${base}-${count + 1}`;
-    };
-
-    const visit = (node: HastNode) => {
-      if (node.type === 'element' && (node.tagName === 'h2' || node.tagName === 'h3')) {
-        const text = textOf(node).trim();
-        const id = uniqueId(text);
-        node.properties = { ...node.properties, id };
-        options.toc.push({ id, text, depth: node.tagName === 'h2' ? 2 : 3 });
-      }
-      node.children?.forEach(visit);
-    };
-    visit(tree);
-
-    const sections: HastNode[] = [];
-    let current: HastNode[] = [];
-    const flush = () => {
-      if (!current.some((node) => node.type !== 'text' || (node.value ?? '').trim())) {
-        current = [];
-        return;
-      }
-      const index = sections.length;
-      sections.push({
-        type: 'element',
-        tagName: 'section',
-        properties: {
-          className: ['art-section'],
-          id: `${options.prefix ?? 'part'}-s${index}`,
-          // The first section is on screen at load; later ones reveal on scroll.
-          ...(index === 0 ? { dataRise: '' } : { dataReveal: '' }),
-        },
-        children: current,
-      });
-      current = [];
-    };
-    for (const child of tree.children ?? []) {
-      if (child.type === 'element' && child.tagName === 'h2') flush();
-      current.push(child);
-    }
-    flush();
-    tree.children = sections;
-  };
+/**
+ * Gives the rendered article body its heading ids and sections. Headings come
+ * from Markdown `##`, so every h2 sits at the top level of the body.
+ */
+export function articleSections(html: string, ids: Record<string, string>, prefix = 'part'): string {
+  const withIds = html.replace(/<(h[23]) id="([^"]*)"/g, (match, tag: string, slug: string) =>
+    ids[slug] ? `<${tag} id="${ids[slug]}"` : match);
+  const sections: string[] = [];
+  for (const part of withIds.split(/(?=<h2[\s>])/)) {
+    if (!part.trim()) continue;
+    const index = sections.length;
+    // The first section is on screen at load; later ones reveal on scroll.
+    const motion = index === 0 ? 'data-rise=""' : 'data-reveal=""';
+    sections.push(`<section class="art-section" id="${prefix}-s${index}" ${motion}>${part}</section>`);
+  }
+  return sections.join('');
 }

@@ -21,6 +21,7 @@ export interface Metadata {
     siteName?: string;
     type?: string;
     locale?: string;
+    alternateLocale?: string | string[];
     images?: Image | Image[];
     publishedTime?: string;
     modifiedTime?: string;
@@ -140,6 +141,7 @@ export function resolveMetadata(lang: Language, page: Metadata = {}): Tag[] {
     if (og.url) meta({ property: 'og:url', content: absolute(og.url) });
     meta({ property: 'og:site_name', content: og.siteName });
     meta({ property: 'og:locale', content: og.locale });
+    for (const alt of list(og.alternateLocale)) meta({ property: 'og:locale:alternate', content: alt });
     for (const image of list(og.images)) {
       const img = typeof image === 'string' ? { url: image } : image;
       meta({ property: 'og:image', content: absolute(img.url) });

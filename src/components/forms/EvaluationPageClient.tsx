@@ -1,17 +1,18 @@
 'use client';
 
-import { translations } from '../../lib/i18n';
-import { Language } from '../../lib/locales';
+import type { Language } from '../../lib/locales';
 import { BUSINESS_EVALUATION_SOURCE, FREE_EVALUATION_SOURCE, businessEvaluation, freeEvaluation } from '../../lib/free-evaluation';
-import DemoSection from '../../components/DemoSection';
-import ContactSection from '../../components/ContactSection';
+import DemoSection from '../DemoSection';
+import ContactSection from '../ContactSection';
+import type { FormStrings } from './strings';
 
 // The demo form, worded for a free evaluation (hotel or any business) and
 // tagged so the team's notification email says which one was requested.
-export default function EvaluationPageClient({ lang, variant = 'hotel' }: { lang: Language; variant?: 'hotel' | 'business' }) {
+// `strings` comes from formStrings(lang).
+export default function EvaluationPageClient({ lang, strings, variant = 'hotel' }: { lang: Language; strings: FormStrings; variant?: 'hotel' | 'business' }) {
   const copy = variant === 'business' ? businessEvaluation[lang] : freeEvaluation[lang];
   const t = {
-    ...translations[lang],
+    ...strings,
     demoPerks: copy.perks,
     demoSub: copy.formIntro,
     demoSubmit: copy.cta,

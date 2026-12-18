@@ -320,6 +320,12 @@
   .floats { grid-template-columns: minmax(0, 1fr); margin: 10px 0 0; }
   .note { margin: 6px 10px 10px; }
 }
+/* On the home page HomePage.module.css's `.page :where(p)` reset has always zeroed
+   these margins: it has the specificity of one class and under Next.js loaded after
+   this file. Astro does not keep that order, so it is set here. The platform page
+   (bare, outside that reset) keeps them. */
+.section .eyebrow, .section .lead, .section .colHead, .section .note { margin: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   .timer, .app, .map, .routes, .mapLabel, .mapStatus, .alertPin circle, .side li, .kpis b, .ring circle + circle, .columns i, .row, .card, .float, .said span, .hint, .tag, .clip, .status, .avatar, .notesCell b, .suggest span, .approve, .wave i, .capIcon::before, .capIcon::after, .agentIcon svg, .working { animation: none !important; }
   .working { -webkit-text-fill-color: currentColor; background: none; }

@@ -32,7 +32,7 @@
 /* ── Sidebar ─────────────────────────────── */
 .sidebar { grid-row: 1 / -1; display: flex; flex-direction: column; min-width: 0; padding: 1.5em 1em 1.2em; border-right: 1px solid #f1f1f3; background: #fcfcfc; }
 .logo { width: 7.4em; height: auto; margin: 0 0 2em .35em; fill: #c63c1c; }
-.sideTitle { margin: 0 0 .7em .35em; color: #a1a1aa; font-size: .72em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.sideTitle { color: #a1a1aa; font-size: .72em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .spaces { display: grid; gap: .2em; margin: 0; padding: 0; list-style: none; }
 .spaces li { display: flex; align-items: center; gap: .6em; min-width: 0; padding: .45em .35em; border-radius: .55em; color: #3f3f46; font-size: .92em; }
 .spaces li[data-active] { background: #f2f2f3; color: var(--ink); font-weight: 600; }
@@ -170,7 +170,7 @@
 /* ── Create task panel ───────────────────── */
 .scrim { position: absolute; inset: 0; z-index: 4; background: #18181b; opacity: 0; pointer-events: none; }
 .panel { position: absolute; top: 0; right: 0; bottom: 0; z-index: 5; display: flex; flex-direction: column; gap: 1em; width: 40%; padding: 1.5em 1.4em; border-left: 1px solid var(--line); background: #fff; box-shadow: -1.2em 0 2.4em #0000001f; transform: translateX(104%); }
-.panelTitle { margin: 0 0 .3em; font-size: 1.15em; font-weight: 700; letter-spacing: -.02em; }
+.panelTitle { font-size: 1.15em; font-weight: 700; letter-spacing: -.02em; }
 .field { display: grid; gap: .4em; min-width: 0; font-size: .86em; }
 .field > span:first-child { color: #52525b; font-weight: 600; }
 .fieldRow { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; }
@@ -202,7 +202,7 @@
 .phoneTitle { font-size: 1.12em; letter-spacing: -.01em; line-height: 1.2; }
 .phoneSpot { display: flex; align-items: center; gap: .35em; color: var(--muted); font-size: .86em; }
 .phoneTask .pill { display: inline-block; align-self: flex-start; }
-.phoneLabel { margin: .4em 0 0; color: #a1a1aa; font-size: .74em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.phoneLabel { color: #a1a1aa; font-size: .74em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .checklist { display: grid; gap: .6em; margin: 0; padding: 0; list-style: none; font-size: .9em; }
 .checklist li { display: flex; align-items: center; gap: .5em; }
 .checklist i { display: grid; place-items: center; width: 1.35em; height: 1.35em; flex-shrink: 0; border: 1.5px solid #d4d4d8; border-radius: .35em; color: #fff; }
@@ -308,6 +308,14 @@
   .scene[data-cursor='submit'] .cursor, .scene[data-cursor='gone'] .cursor { left: calc(100% - 3.8em); top: calc(100% - 2.4em); }
   .sample { left: 50%; translate: -50% 0; white-space: nowrap; }
 }
+
+/* Title and label margins, out of reach of HomePage.module.css's `.page :where(p)`
+   reset: under Next.js it won on the home page (no margins) and lost on the hotel
+   page, by stylesheet order, which Astro does not keep (see Hero.module.css). */
+.scene .sideTitle { margin: 0 0 .7em .35em; }
+.scene .panelTitle { margin: 0 0 .3em; }
+.scene .phoneLabel { margin: .4em 0 0; }
+[data-page='home'] .scene :is(.sideTitle, .panelTitle, .phoneLabel) { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .scene *, .scene { transition: none !important; animation: none !important; }

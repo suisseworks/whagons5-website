@@ -1,0 +1,54 @@
+---
+// /es/plataforma: the platform page in Spanish (English: /en/platform).
+import Base from '../../layouts/Base.astro';
+import PlatformPageClient from '../../components/platform/PlatformPageClient.tsx';
+import Adapt from '../../components/home/sections/Adapt.tsx';
+import Powerups from '../../components/home/sections/Powerups.tsx';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }];
+}
+const lang = 'es';
+
+const metadata: Metadata = {
+  title: 'Plataforma de Gestión Operativa y Automatización',
+  description: 'Coordina plantas, cuadrillas de campo, almacenes, obras y edificios: reportes por voz, QR o NFC, agentes de IA, flujos con responsables y plazos, evidencia, tarjetas KPI y powerups.',
+  keywords: [
+    'software de gestión operativa',
+    'automatización de procesos empresariales',
+    'software de control de operaciones',
+    'software de servicio en campo',
+    'software de mantenimiento preventivo',
+    'automatización de flujos de trabajo',
+    'software de cumplimiento y auditoría',
+    'gestión de activos empresariales',
+    'plataforma SLA empresarial',
+    'software de gestión de tareas',
+  ],
+  alternates: {
+    canonical: 'https://whagons.com/es/plataforma',
+    languages: { en: 'https://whagons.com/en/platform', es: 'https://whagons.com/es/plataforma' },
+  },
+  openGraph: {
+    title: 'La plataforma Whagons: cada equipo conectado',
+    description: 'Del primer reporte al trabajo verificado: responsables, plazos, evidencia y visibilidad para cualquier operación, junto a los sistemas que ya usas.',
+    url: 'https://whagons.com/es/plataforma',
+    locale: 'es_419',
+    type: 'website',
+    images: ['/images/industries/mantenimiento.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Plataforma de Gestión Operativa | Whagons',
+    description: 'Del primer reporte al trabajo verificado, para cualquier operación y junto a los sistemas que ya usas.',
+    images: ['/images/industries/mantenimiento.jpg'],
+  },
+};
+---
+<Base lang={lang} metadata={metadata}>
+  <PlatformPageClient lang={lang}>
+    <Adapt slot="adapt" client:load lang={lang} bare />
+    <Powerups slot="powerups" client:visible lang={lang} />
+  </PlatformPageClient>
+</Base>

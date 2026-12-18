@@ -5,8 +5,13 @@
 @font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
 @font-face { font-family: 'JetBrains Mono'; src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2'); font-weight: 400 500; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('/fonts/inter-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
-:root { --font-sans: 'Instrument Sans'; --font-mono: 'JetBrains Mono'; }
-.app-font { font-family: 'Inter', system-ui, sans-serif; }
+/* Metric-matched Arial for characters the fonts lack (arrows) and for the
+   moment before they load: the same overrides Next's font loader generated. */
+@font-face { font-family: 'Instrument Sans Fallback'; src: local('Arial'); ascent-override: 93.97%; descent-override: 24.22%; line-gap-override: 0%; size-adjust: 103.22%; }
+@font-face { font-family: 'JetBrains Mono Fallback'; src: local('Arial'); ascent-override: 77.57%; descent-override: 22.82%; line-gap-override: 0%; size-adjust: 131.49%; }
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); ascent-override: 89.79%; descent-override: 22.36%; line-gap-override: 0%; size-adjust: 107.89%; }
+:root { --font-sans: 'Instrument Sans', 'Instrument Sans Fallback'; --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback'; }
+.app-font { font-family: 'Inter', 'Inter Fallback'; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; scroll-behavior: smooth; overflow-x: clip; }
 :root {

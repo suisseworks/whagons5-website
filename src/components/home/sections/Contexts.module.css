@@ -103,6 +103,11 @@
   .media { aspect-ratio: 4 / 3.4; border-radius: 18px; }
   .day li { grid-template-columns: 48px minmax(0, 1fr); }
 }
+/* HomePage.module.css's `.page :where(p)` reset has always zeroed these margins: it
+   has the specificity of one class and under Next.js loaded after this file. Astro
+   does not keep that order, so it is set here. */
+.section .eyebrow, .section .label, .section .missing { margin: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   .layer, .layer video, .who, .chevron, .tab { transition: none; }
   .details { animation: none; }

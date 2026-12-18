@@ -1,0 +1,221 @@
+---
+/*
+ * Home page: Whagons adapts to the business, not the other way around.
+ * Hero (operations mosaic → the product), the floor team (the earlier hero
+ * photo and its cards), how it adapts, the same system in different
+ * operations, what each person does in it, the powerups you can turn on,
+ * where the work happens (clips and photos), customers, proof, questions and
+ * the next step.
+ *
+ * The page is static HTML; each animated section is its own island: the hero
+ * hydrates at once, the sections below when they come near the viewport.
+ */
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.tsx';
+import HospitalityAnalytics from '../../components/hospitality/HospitalityAnalytics.tsx';
+import Hero from '../../components/home/hero/Hero.tsx';
+import Field from '../../components/home/sections/Field.tsx';
+import Adapt from '../../components/home/sections/Adapt.tsx';
+import Contexts from '../../components/home/sections/Contexts.tsx';
+import HowItWorks from '../../components/home/sections/HowItWorks.tsx';
+import Powerups from '../../components/home/sections/Powerups.tsx';
+import Reel from '../../components/home/sections/Reel.tsx';
+import Backdrop from '../../components/home/sections/Backdrop.tsx';
+import CountUp from '../../components/home/CountUp.tsx';
+import { CASE_URL, CUSTOMERS, HOME_CONTENT, TESTIMONIALS } from '../../components/home/content.ts';
+import styles from '../../components/home/HomePage.module.css';
+import { demoOffer } from '../../lib/demo-offer.ts';
+import { businessEvaluation } from '../../lib/free-evaluation.ts';
+import { langPaths, legalRouteFor, OPEN_GRAPH_LOCALE, routeFor, type Language } from '../../lib/locales.ts';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Language;
+
+// The home page speaks to every operation; the hotel pages keep the layout's hotel defaults.
+const metadataByLang: Record<Language, { title: string; description: string; ogTitle: string; keywords: string[] }> = {
+  es: {
+    title: 'Whagons — Software de operaciones que se adapta a tu empresa',
+    description: 'Coordina personas, tareas y operaciones en un solo lugar: limpieza, mantenimiento, logística, comercio, hotelería e industria. Espacios, estados, formularios y rutinas configurados según cómo trabaja tu equipo.',
+    ogTitle: 'Whagons se adapta a tu empresa. Y no al revés.',
+    keywords: [
+      'software de operaciones',
+      'gestión de tareas operativas',
+      'software de mantenimiento',
+      'software de limpieza',
+      'gestión de operaciones logísticas',
+      'checklists digitales',
+      'software de operaciones hoteleras',
+      'coordinación de equipos de campo',
+    ],
+  },
+  en: {
+    title: 'Whagons — Operations software that adapts to your business',
+    description: 'Coordinate people, tasks and operations in one place: cleaning, maintenance, logistics, retail, hospitality and industry. Spaces, statuses, forms and routines set up around how your team works.',
+    ogTitle: 'Whagons adapts to your business. Not the other way around.',
+    keywords: [
+      'operations software',
+      'operational task management',
+      'maintenance software',
+      'cleaning operations software',
+      'logistics operations',
+      'digital checklists',
+      'hotel operations software',
+      'field team coordination',
+    ],
+  },
+};
+const m = metadataByLang[lang];
+const image = '/images/photos/industries-hero.jpg';
+const metadata: Metadata = {
+  title: { absolute: m.title },
+  description: m.description,
+  keywords: m.keywords,
+  openGraph: {
+    title: m.ogTitle,
+    description: m.description,
+    url: `https://whagons.com/${lang}`,
+    siteName: 'Whagons',
+    type: 'website',
+    locale: OPEN_GRAPH_LOCALE[lang],
+    images: [image],
+  },
+  twitter: { card: 'summary_large_image', title: m.ogTitle, description: m.description, images: [image] },
+};
+
+/** The proof section shows a few customers: Grupo El Lagar in large type, then IQS, Grupo Colono and Refritec. */
+const FEATURED_QUOTE = 1;
+const QUOTES = [3, 4, 5];
+
+const t = HOME_CONTENT[lang];
+const demo = demoOffer[lang];
+const evaluation = businessEvaluation[lang];
+const demoHref = routeFor(lang, 'demo');
+const evaluationHref = routeFor(lang, 'businessEvaluation');
+const testimonials = TESTIMONIALS[lang];
+const featured = testimonials[FEATURED_QUOTE];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.faq.items.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+};
+// Below the fold, sections hydrate a little before they scroll into view, so they are ready when they start.
+const near = { rootMargin: '300px' };
+---
+<Base lang={lang} metadata={metadata}>
+  {/* data-page="home" selects the hero's home-only margins (hero/Hero.module.css, hero/ProductScene.module.css). */}
+  <main class={styles.page} data-page="home">
+    <Hero
+      client:load
+      lang={lang}
+      copy={{
+        badge: t.hero.badge,
+        titleA: t.hero.titleA,
+        titleB: t.hero.titleB,
+        lead: t.hero.lead,
+        primary: { label: demo.cta, href: demoHref, track: 'demo_hero_click' },
+        secondary: { label: evaluation.cta, href: evaluationHref, track: 'evaluation_hero_click' },
+        mosaicLabel: t.hero.mosaicLabel,
+        pause: t.hero.pause,
+        play: t.hero.play,
+      }}
+    />
+
+    <Field lang={lang} />
+    <Adapt client:visible={near} lang={lang} />
+    <Contexts client:visible={near} lang={lang} />
+    <HowItWorks client:visible={near} lang={lang} />
+    <Powerups client:visible={near} lang={lang} />
+    <Reel client:visible={near} lang={lang} />
+
+    {/* ── Customers ─────────────────────────────── */}
+    <section class={styles.clients} aria-labelledby="clients-title">
+      <p id="clients-title" class={styles.clientsLabel}>{t.clients.label}</p>
+      <ul class={styles.clientList} data-reveal-kids="">
+        {CUSTOMERS.map((name) => <li>{name}</li>)}
+      </ul>
+      <p class={styles.award}><span aria-hidden="true">★</span>{t.clients.award}</p>
+    </section>
+
+    {/* ── Proof ─────────────────────────────────── */}
+    <section class={styles.proof} aria-labelledby="proof-title">
+      <div class={styles.proofHead} data-reveal="">
+        <p class={styles.eyebrow}>{t.proof.eyebrow}</p>
+        <h2 id="proof-title">{t.proof.title}</h2>
+      </div>
+      <figure class={styles.feature} data-reveal="">
+        <blockquote>{featured.quote}</blockquote>
+        <figcaption><strong>{featured.name}</strong><span>{featured.role}</span></figcaption>
+      </figure>
+      <div class={styles.quotes}>
+        {QUOTES.map((index) => testimonials[index]).map((item, i) => (
+          <figure class={styles.quote} data-reveal="" style={`--d:${(i % 3) * 0.06}s`}>
+            <blockquote>{item.quote}</blockquote>
+            <figcaption><strong>{item.name}</strong><span>{item.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class={styles.source}>{demo.source}</p>
+
+      <article class={styles.case} data-reveal="">
+        <div>
+          <p class={styles.eyebrow}>{t.proof.caseLabel}</p>
+          <h3>{t.proof.caseTitle}</h3>
+          <p>{t.proof.caseText}</p>
+          <a href={CASE_URL} target="_blank" rel="noreferrer">{t.proof.caseLink} <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl>
+          {/* Hydrated once the page is idle, so each figure is ready to count up before it scrolls into view. */}
+          {t.proof.caseMetrics.map(([value, label]) => (
+            <div><dt>{label}</dt><dd><CountUp client:idle value={value} /></dd></div>
+          ))}
+        </dl>
+      </article>
+    </section>
+
+    {/* ── FAQ ───────────────────────────────────── */}
+    <section class={styles.faq} id="faq" aria-labelledby="faq-title">
+      <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+      <div class={styles.faqIntro} data-reveal="">
+        <p class={styles.eyebrow}>{t.faq.eyebrow}</p>
+        <h2 id="faq-title">{t.faq.title}</h2>
+        <p>{t.faq.lead}</p>
+        <div class={styles.faqContact}>
+          <a href="mailto:hello@whagons.com">hello@whagons.com</a>
+        </div>
+        <div class={styles.faqPhoto}>
+          <Img src="/images/photos/faq-team.jpg" alt="" fill sizes="(max-width: 999px) 92vw, 460px" />
+        </div>
+      </div>
+      <div class={styles.faqList} data-reveal="" style="--d:.06s">
+        {t.faq.items.map(([question, answer], index) => (
+          <details class={styles.faqItem}>
+            <summary>{question}<span class={styles.faqIcon} aria-hidden="true" /></summary>
+            <p>
+              {answer}
+              {index === t.faq.items.length - 1 && <Fragment>{' '}<a href={legalRouteFor(lang, 'security')}>{t.faq.security}</a></Fragment>}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    {/* ── Next step ─────────────────────────────── */}
+    <section class={styles.final} aria-labelledby="final-title">
+      <Backdrop client:visible={near} src="/media/home/delivery-walk.mp4" poster="/media/home/delivery-walk.jpg" focus="50% 42%" />
+      <div class={styles.finalInner} data-reveal="">
+        <p class={styles.finalEyebrow}>{t.final.eyebrow}</p>
+        <h2 id="final-title">{t.final.title}</h2>
+        <p class={styles.finalText}>{t.final.text}</p>
+        <div class={styles.finalActions}>
+          <a class={styles.btnPrimary} href={demoHref} data-track="demo_final_click">{demo.cta}<svg class={styles.arrow} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          <a class={styles.btnGhost} href={evaluationHref} data-track="evaluation_final_click">{evaluation.cta}</a>
+        </div>
+        <p class={styles.finalNote}>{t.final.note}</p>
+      </div>
+    </section>
+
+    {/* Page view and data-track clicks, from page load. It renders nothing, so it has no server HTML (client:only). */}
+    <HospitalityAnalytics client:only="react" page="home" market={lang === 'es' ? 'latam' : 'us'} />
+  </main>
+</Base>

@@ -21,14 +21,17 @@ if (!('IntersectionObserver' in window)) {
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
   const scan = () => {
     document.querySelectorAll('[data-reveal]:not(.is-in), [data-reveal-kids]:not(.is-in)').forEach((el) => {
-      if (seen.has(el)) return;
+      // Inside an island React has not hydrated yet: wait, so the class is not
+      // added to server HTML React is about to compare against.
+      if (seen.has(el) || el.closest('astro-island[ssr]')) return;
       seen.add(el);
       io.observe(el);
     });
   };
   scan();
   // Islands (client:visible) can mount new content later.
-  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  // Astro removes the island's ssr attribute once it has hydrated.
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['ssr'] });
 }
 
 export {};

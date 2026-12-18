@@ -1,0 +1,155 @@
+---
+// One blog post: content/blog/<lang>/<slug>.mdx, rendered at build time.
+// Drafts are left out unless BLOG_DRAFTS=1 (see lib/blog.ts).
+import type { MarkdownHeading } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import ArticleBody from '../../../components/blog/ArticleBody.astro';
+import ArticleContent from '../../../components/blog/ArticleContent.astro';
+import ArticleRail from '../../../components/blog/ArticleRail';
+import CoverMedia from '../../../components/blog/CoverMedia';
+import PostFeed from '../../../components/blog/PostFeed';
+import { toFeedPost } from '../../../components/blog/feed';
+import { categoryLabel, formatPostDate, getPost, getPosts, getTranslations, postPath } from '../../../lib/blog';
+import { HTML_LANG, OPEN_GRAPH_LOCALE, SUPPORTED_LANGS, routeFor, type Language } from '../../../lib/locales';
+import type { Metadata } from '../../../lib/metadata';
+import { articleToc } from '../../../lib/rehype-article';
+import '../../../styles/blog.css';
+
+export function getStaticPaths() {
+  return SUPPORTED_LANGS.flatMap((lang) => getPosts(lang).map((post) => ({ params: { lang, slug: post.slug } })));
+}
+
+const SITE = 'https://whagons.com';
+
+const copy = {
+  es: {
+    author: 'Autor', published: 'Publicado', reading: 'Lectura', powerup: 'Powerup', related: 'Más del blog',
+    endLabel: 'Pruébalo en tu operación',
+    endTitle: (name?: string) => (name ? `¿Quieres ver ${name} con tu equipo?` : '¿Quieres verlo con tu equipo?'),
+    endText: 'En una demo configuramos el ejemplo con tus áreas, turnos y ubicaciones reales, y te mostramos qué ve cada rol.',
+    demo: 'Solicitar una demo', all: 'Ver todos los artículos',
+  },
+  en: {
+    author: 'Author', published: 'Published', reading: 'Reading time', powerup: 'Powerup', related: 'More from the blog',
+    endLabel: 'Try it in your operation',
+    endTitle: (name?: string) => (name ? `Want to see ${name} with your team?` : 'Want to see it with your team?'),
+    endText: 'In a demo we set the example up with your real departments, shifts and locations, and show what each role sees.',
+    demo: 'Request a demo', all: 'See all posts',
+  },
+} as const;
+
+const lang = Astro.params.lang as Language;
+const post = getPost(lang, Astro.params.slug as string)!;
+const t = copy[lang];
+
+const modules = import.meta.glob<{ default: (props: { components?: object }) => unknown; getHeadings: () => MarkdownHeading[] }>('/content/blog/*/*.mdx');
+const { default: Content, getHeadings } = await modules[`/content/blog/${lang}/${post.slug}.mdx`]();
+const { toc, ids } = articleToc(getHeadings());
+
+const url = `${SITE}${postPath(post)}`;
+const languages: Record<string, string> = { [post.lang]: url };
+for (const [language, translation] of Object.entries(getTranslations(post))) {
+  if (translation) languages[language] = `${SITE}${postPath(translation)}`;
+}
+const image = post.ogImage ?? post.cover;
+const metadata: Metadata = {
+  title: post.title,
+  description: post.standfirst,
+  alternates: { canonical: url, languages },
+  openGraph: {
+    type: 'article',
+    title: post.title,
+    description: post.standfirst,
+    url,
+    siteName: 'Whagons',
+    locale: OPEN_GRAPH_LOCALE[post.lang],
+    publishedTime: post.date,
+    modifiedTime: post.updated ?? post.date,
+    authors: [post.author],
+    ...(image ? { images: [image] } : {}),
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: post.title,
+    description: post.standfirst,
+    ...(image ? { images: [image] } : {}),
+  },
+};
+
+const related = getPosts(lang)
+  .filter((candidate) => candidate.slug !== post.slug)
+  .map((candidate) => toFeedPost(lang, candidate));
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.standfirst,
+  inLanguage: HTML_LANG[lang],
+  datePublished: post.date,
+  dateModified: post.updated ?? post.date,
+  author: { '@type': 'Organization', name: post.author, url: SITE },
+  publisher: { '@id': `${SITE}/#organization` },
+  mainEntityOfPage: url,
+  articleSection: categoryLabel(lang, post.category),
+  ...(post.cover ? { image: `${SITE}${post.cover}` } : {}),
+};
+---
+<Base lang={lang} metadata={metadata}>
+  <Fragment slot="head">
+    {/* Next's `authors` and `openGraph.section`, which lib/metadata.ts does not cover. */}
+    <meta name="author" content={post.author} />
+    <meta property="article:section" content={categoryLabel(lang, post.category)} />
+  </Fragment>
+  <main class="blog art">
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <div id="topProg" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="art-hero g12">
+        {post.cover && (
+          <div class="art-cover" data-rise="">
+            <CoverMedia client:load image={post.cover} video={post.coverVideo} alt={post.coverAlt} eager />
+          </div>
+        )}
+        <div class="art-hd">
+          <a class="chip" href={routeFor(lang, 'blog')} data-rise="">{categoryLabel(lang, post.category)}</a>
+          <h1 id="art-title" data-rise="" style="--d: .04s">{post.title}</h1>
+          <p class="standfirst" data-rise="" style="--d: .1s">{post.standfirst}</p>
+          <div class="art-meta" data-rise="" style="--d: .16s">
+            <div class="m1"><div class="lbl">{t.author}</div><div class="vv"><span class="br" aria-hidden="true"></span>{post.author}</div></div>
+            <div class="m2"><div class="lbl">{t.published}</div><div class="vv"><span class="br" aria-hidden="true"></span><time datetime={post.date}>{formatPostDate(lang, post.date)}</time></div></div>
+            <div class="m3"><div class="lbl">{t.reading}</div><div class="vv"><span class="br" aria-hidden="true"></span>{post.readingMinutes} min</div></div>
+            {post.powerup && (
+              <div class="m4"><div class="lbl">{t.powerup}</div><div class="vv"><span class="br" aria-hidden="true"></span>{post.powerup}</div></div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <div class="body-grid g12">
+        <ArticleRail client:load lang={lang} slug={post.slug} title={post.title} toc={toc} url={url} />
+        <article class="prose" id="body">
+          <ArticleBody ids={ids} prefix={post.slug}><ArticleContent content={Content} /></ArticleBody>
+          <aside class="art-end" data-reveal="">
+            <div class="lbl">{t.endLabel}</div>
+            <p class="art-end-title">{t.endTitle(post.powerup)}</p>
+            <p>{t.endText}</p>
+            <div class="acts">
+              <a class="btn" href={routeFor(lang, 'demo')} data-track="blog_article_demo_click">
+                {t.demo}
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </a>
+              <a class="tlink" href={routeFor(lang, 'blog')}>{t.all} <span class="arr" aria-hidden="true">→</span></a>
+            </div>
+          </aside>
+        </article>
+      </div>
+
+      {related.length > 0 && (
+        <section class="more-sec" aria-labelledby="related-title" data-reveal="">
+          <h2 class="rel-lbl" id="related-title">{t.related}</h2>
+          <PostFeed client:visible lang={lang} posts={related} />
+        </section>
+      )}
+    </div>
+  </main>
+</Base>

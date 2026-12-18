@@ -1,21 +1,7 @@
-import Image from '../Img.tsx';
-import HospitalityAnalytics from './HospitalityAnalytics';
-import OperationsHeroDemo from '../home/OperationsHeroDemo';
-import Backdrop from '../home/sections/Backdrop';
-import CountUp from '../home/CountUp';
-import { MEDIA } from '../home/hero/media';
-import Departments, { type DepartmentKey } from './Departments';
-import FlowSteps from './FlowSteps';
-import HotelHero from './HotelHero';
-import TaskGridMock from '../product/TaskGridMock';
-import PhoneCrop from '../product/PhoneCrop';
-import { routeFor } from '../../lib/locales';
-import home from '../home/HomePage.module.css';
-import s from './HotelGroupsPage.module.css';
-
+---
 /*
  * The hotel page for hotels and hotel groups: /es/operaciones-hoteleras and
- * /en/hotel-operations.
+ * /en/hotel-operations (also what hospitality.whagons.com serves).
  *
  * It looks and moves like the home page: the same living mosaic, with hotel
  * scenes and a room key card in place of the plug (HotelHero), the room 204
@@ -23,10 +9,32 @@ import s from './HotelGroupsPage.module.css';
  * moves on by itself (Departments), and the home page's buttons, questions
  * and closing band (their styles come from HomePage.module.css).
  *
+ * The page is static HTML; each animated section is its own island: the hero
+ * hydrates at once, the sections below a little before they scroll into view.
+ *
  * The page shows no prices or plans and does not link to the pricing page.
  * Every mention of the PMS says that Whagons integrates with it and does not
  * replace it. The only customer figures are the published refrigeration case.
  */
+import Image from '../Img.tsx';
+import HospitalityAnalytics from './HospitalityAnalytics.tsx';
+// Stylesheet order matters (equal-specificity rules override each other), and
+// follows the Next.js site's: Backdrop, HomePage, OperationsHeroDemo, this
+// page's, the hero's, KeyCard, PhoneCrop, AppShell, TaskGridMock. Keep these
+// imports in this order.
+import Backdrop from '../home/sections/Backdrop.tsx';
+import home from '../home/HomePage.module.css';
+import OperationsHeroDemo from '../home/OperationsHeroDemo.tsx';
+import s from './HotelGroupsPage.module.css';
+import Departments, { type DepartmentKey } from './Departments.tsx';
+import FlowSteps from './FlowSteps.tsx';
+import HotelHero from './HotelHero.tsx';
+import crop from '../product/PhoneCrop.module.css';
+import TaskGridMock from '../product/TaskGridMock.tsx';
+import CountUp from '../home/CountUp.tsx';
+import { MEDIA } from '../home/hero/media.ts';
+import { routeFor } from '../../lib/locales.ts';
+import SectionHead from './SectionHead.astro';
 
 type Headline = [plain: string, accent: string];
 
@@ -268,204 +276,191 @@ const copy = {
     },
   },
 } as const;
-
 type Language = keyof typeof copy;
+interface Props { lang?: Language }
 
-function Arrow() {
-  return (
-    <svg className={home.arrow} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+const { lang = 'es' } = Astro.props;
+const t = copy[lang];
+const market = lang === 'es' ? 'latam' : 'us';
+// Below the fold, sections hydrate a little before they scroll into view, so they are ready when they start.
+const near = { rootMargin: '300px' };
+const sectionIds = [t.ids.departments, t.ids.groups, t.ids.integrations, t.ids.start];
+const closing = MEDIA.hotelRoomService;
+const closingPoster = closing.poster!;
+---
+{/* Page view and data-track clicks, from page load. It renders nothing, so it has no server HTML (client:only). */}
+<HospitalityAnalytics client:only="react" page={`${market}_hotel_operations`} market={market} />
+<main class={`${home.page} ${s.page}`}>
+  {/* ── Hero ──────────────────────────────────── */}
+  <HotelHero client:load lang={lang} copy={{
+    badge: t.eyebrow,
+    titleA: t.title[0],
+    titleB: t.title[1],
+    lead: t.lead,
+    primary: { label: t.demo, href: routeFor(lang, 'demo'), track: 'operations_demo_click' },
+    mosaicLabel: t.mosaicLabel,
+    pause: t.pause,
+    play: t.play,
+  }} />
+  <ul class={s.ribbon}>{t.ribbon.map((item, i) => <li><b>0{i + 1}</b>{item}</li>)}</ul>
 
-/** Section heading: eyebrow, a two-beat title with the second half in the accent colour, and an optional lead. */
-function Head({ eyebrow, title, lead, id }: { eyebrow: string; title: Readonly<Headline>; lead?: string; id?: string }) {
-  return (
-    <div className={s.head} data-reveal="">
-      <p className={s.eyebrow}>{eyebrow}</p>
-      <h2 id={id}>{title[0]} <em>{title[1]}</em></h2>
-      {lead && <p className={s.lead}>{lead}</p>}
+  {/* Not a <nav> element: the site styles every <nav> as the fixed top bar. */}
+  <div class={s.sections} role="navigation" aria-label={t.sectionsLabel}>
+    {sectionIds.map((id, i) => <a href={`#${id}`}>{t.sections[i]}</a>)}
+  </div>
+
+  {/* ── The problem ───────────────────────────── */}
+  <section class={`${s.band} ${s.problem}`}>
+    <SectionHead eyebrow={t.problem.eyebrow} title={t.problem.title} />
+    <ol class={s.rows}>
+      {t.problem.cards.map(([title, text], i) => (
+        <li data-reveal="" style={{ '--d': `${i * 0.05}s` }}>
+          <span class={s.num}>0{i + 1}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {/* ── Room 204 ──────────────────────────────── */}
+  <section class={`${s.band} ${s.dark}`}>
+    <SectionHead eyebrow={t.flow.eyebrow} title={t.flow.title} lead={t.flow.lead} />
+    <FlowSteps client:visible={near} steps={t.flow.steps} photo={MEDIA.plumbing.src} focus={MEDIA.plumbing.focus} alt={t.flow.photoAlt} caption={MEDIA.plumbing.label[lang]} />
+  </section>
+
+  {/* ── By department ─────────────────────────── */}
+  <section class={s.band} id={t.ids.departments}>
+    <SectionHead eyebrow={t.departments.eyebrow} title={t.departments.title} />
+    <Departments client:visible={near} lang={lang} items={t.departments.cards.map(([key, name, points]) => ({ key, name, points }))} />
+  </section>
+
+  {/* ── The work in view ──────────────────────── */}
+  <section class={`${s.band} ${s.white}`}>
+    <div class={s.split}>
+      <SectionHead eyebrow={t.product.eyebrow} title={t.product.title} />
+      <p class={s.lead} data-reveal="">{t.product.lead}</p>
     </div>
-  );
-}
+    <div class={s.stage} data-reveal="">
+      <figure class={s.screenshot}>
+        <div class={s.screenshotBar}><span aria-hidden="true">● ● ●</span> Whagons · Hotel Premium</div>
+        {/* PhoneCrop's markup, so the grid inside can be its own island. Hydrated once
+            the page is idle: its figures count up only if it is still off screen then. */}
+        <div class={crop.crop}><div class={crop.inner}><TaskGridMock client:idle lang={lang} label={t.product.shotAlt} /></div></div>
+      </figure>
+    </div>
+  </section>
 
-export default function HotelGroupsPage({ lang = 'es' }: { lang?: Language }) {
-  const t = copy[lang];
-  const market = lang === 'es' ? 'latam' : 'us';
-
-  return <>
-    <HospitalityAnalytics page={`${market}_hotel_operations`} market={market} />
-    <main className={`${home.page} ${s.page}`}>
-      {/* ── Hero ──────────────────────────────────── */}
-      <HotelHero lang={lang} copy={{
-        badge: t.eyebrow,
-        titleA: t.title[0],
-        titleB: t.title[1],
-        lead: t.lead,
-        primary: { label: t.demo, href: routeFor(lang, 'demo'), track: 'operations_demo_click' },
-        mosaicLabel: t.mosaicLabel,
-        pause: t.pause,
-        play: t.play,
-      }} />
-      <ul className={s.ribbon}>{t.ribbon.map((item, i) => <li key={item}><b>0{i + 1}</b>{item}</li>)}</ul>
-
-      {/* Not a <nav> element: the site styles every <nav> as the fixed top bar. */}
-      <div className={s.sections} role="navigation" aria-label={t.sectionsLabel}>
-        {([t.ids.departments, t.ids.groups, t.ids.integrations, t.ids.start] as const).map((id, i) => <a key={id} href={`#${id}`}>{t.sections[i]}</a>)}
+  {/* ── Voice, QR and NFC ─────────────────────── */}
+  <section class={s.band}>
+    <SectionHead eyebrow={t.capture.eyebrow} title={t.capture.title} />
+    <div class={s.capture}>
+      <div class={s.channels}>
+        {t.capture.cards.map(([label, title, text], i) => (
+          <article data-reveal="" style={{ '--d': `${i * 0.06}s` }}>
+            <span class={s.chip}>{label}</span>
+            <div><h3>{title}</h3><p>{text}</p></div>
+          </article>
+        ))}
       </div>
+      <div class={s.demo} data-reveal=""><OperationsHeroDemo client:visible={near} lang={lang} /></div>
+    </div>
+  </section>
 
-      {/* ── The problem ───────────────────────────── */}
-      <section className={`${s.band} ${s.problem}`}>
-        <Head eyebrow={t.problem.eyebrow} title={t.problem.title} />
-        <ol className={s.rows}>
-          {t.problem.cards.map(([title, text], i) => (
-            <li key={title} data-reveal="" style={{ ['--d' as string]: `${i * 0.05}s` }}>
-              <span className={s.num}>0{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+  {/* ── Hotel groups ──────────────────────────── */}
+  <section class={`${s.band} ${s.groups}`} id={t.ids.groups}>
+    <Image className={s.groupsPhoto} src="/images/photos/lobby.jpg" alt="" fill sizes="100vw" />
+    <SectionHead eyebrow={t.groups.eyebrow} title={t.groups.title} lead={t.groups.lead} />
+    <div class={`${s.cards} ${s.three}`}>
+      {t.groups.cards.map(([title, text], i) => (
+        <article class={s.glass} data-reveal="" style={{ '--d': `${i * 0.06}s` }}>
+          <span class={s.num}>0{i + 1}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
 
-      {/* ── Room 204 ──────────────────────────────── */}
-      <section className={`${s.band} ${s.dark}`}>
-        <Head eyebrow={t.flow.eyebrow} title={t.flow.title} lead={t.flow.lead} />
-        <FlowSteps steps={t.flow.steps} photo={MEDIA.plumbing.src} focus={MEDIA.plumbing.focus} alt={t.flow.photoAlt} caption={MEDIA.plumbing.label[lang]} />
-      </section>
+  {/* ── Integrations ──────────────────────────── */}
+  <section class={s.band} id={t.ids.integrations}>
+    <div class={s.integrations}>
+      <SectionHead eyebrow={t.integrations.eyebrow} title={t.integrations.title} lead={t.integrations.lead} />
+      <ul class={s.pms} aria-label={t.integrations.pmsLabel} data-reveal="">
+        {t.integrations.pms.map((name) => <li><span aria-hidden="true" />{name}</li>)}
+        <li class={s.anyPms}>{t.integrations.anyPms}</li>
+      </ul>
+    </div>
+    <div class={`${s.cards} ${s.three}`}>
+      {t.integrations.cards.map(([title, text], i) => (
+        <article class={s.card} data-reveal="" style={{ '--d': `${i * 0.06}s` }}>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
 
-      {/* ── By department ─────────────────────────── */}
-      <section className={s.band} id={t.ids.departments}>
-        <Head eyebrow={t.departments.eyebrow} title={t.departments.title} />
-        <Departments lang={lang} items={t.departments.cards.map(([key, name, points]) => ({ key, name, points }))} />
-      </section>
+  {/* ── Results ───────────────────────────────── */}
+  <section class={`${s.band} ${s.resultsBand}`}>
+    <div class={s.results} data-reveal="">
+      <div class={s.head}>
+        <p class={s.eyebrow}>{t.results.eyebrow}</p>
+        <h2>{t.results.title[0]} <em>{t.results.title[1]}</em></h2>
+      </div>
+      <dl>
+        {/* Hydrated once the page is idle, so each figure is ready to count up before it scrolls into view. */}
+        {t.results.stats.map(([figure, text]) => (
+          <div><dt><CountUp client:idle value={figure} /></dt><dd>{text}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
 
-      {/* ── The work in view ──────────────────────── */}
-      <section className={`${s.band} ${s.white}`}>
-        <div className={s.split}>
-          <Head eyebrow={t.product.eyebrow} title={t.product.title} />
-          <p className={s.lead} data-reveal="">{t.product.lead}</p>
-        </div>
-        <div className={s.stage} data-reveal="">
-          <figure className={s.screenshot}>
-            <div className={s.screenshotBar}><span aria-hidden="true">● ● ●</span> Whagons · Hotel Premium</div>
-            <PhoneCrop><TaskGridMock lang={lang} label={t.product.shotAlt} /></PhoneCrop>
-          </figure>
-        </div>
-      </section>
+  {/* ── How to start ──────────────────────────── */}
+  <section class={`${s.band} ${s.white}`} id={t.ids.start}>
+    <SectionHead eyebrow={t.start.eyebrow} title={t.start.title} />
+    <ol class={s.steps}>
+      {t.start.steps.map(([label, title, text], i) => (
+        <li data-reveal="" style={{ '--d': `${i * 0.07}s` }}>
+          <span class={s.tag}>{label}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
 
-      {/* ── Voice, QR and NFC ─────────────────────── */}
-      <section className={s.band}>
-        <Head eyebrow={t.capture.eyebrow} title={t.capture.title} />
-        <div className={s.capture}>
-          <div className={s.channels}>
-            {t.capture.cards.map(([label, title, text], i) => (
-              <article key={label} data-reveal="" style={{ ['--d' as string]: `${i * 0.06}s` }}>
-                <span className={s.chip}>{label}</span>
-                <div><h3>{title}</h3><p>{text}</p></div>
-              </article>
-            ))}
-          </div>
-          <div className={s.demo} data-reveal=""><OperationsHeroDemo lang={lang} /></div>
-        </div>
-      </section>
+  {/* ── Questions ─────────────────────────────── */}
+  <section class={`${home.faq} ${s.faq}`}>
+    <div class={home.faqIntro} data-reveal="">
+      <div class={s.head}>
+        <p class={s.eyebrow}>{t.faq.eyebrow}</p>
+        <h2>{t.faq.title[0]} <em>{t.faq.title[1]}</em></h2>
+      </div>
+      <div class={home.faqPhoto}>
+        <Image src="/images/photos/hero-woman.jpg" alt="" fill sizes="(max-width: 999px) 92vw, 460px" style={{ objectPosition: '60% 30%' }} />
+      </div>
+    </div>
+    <div class={home.faqList} data-reveal="" style={{ '--d': '.06s' }}>
+      {t.faq.items.map(([question, answer], i) => (
+        <details class={home.faqItem} open={i === 0}>
+          <summary>{question}<span class={home.faqIcon} aria-hidden="true" /></summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
 
-      {/* ── Hotel groups ──────────────────────────── */}
-      <section className={`${s.band} ${s.groups}`} id={t.ids.groups}>
-        <Image className={s.groupsPhoto} src="/images/photos/lobby.jpg" alt="" fill sizes="100vw" />
-        <Head eyebrow={t.groups.eyebrow} title={t.groups.title} lead={t.groups.lead} />
-        <div className={`${s.cards} ${s.three}`}>
-          {t.groups.cards.map(([title, text], i) => (
-            <article className={s.glass} key={title} data-reveal="" style={{ ['--d' as string]: `${i * 0.06}s` }}>
-              <span className={s.num}>0{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Integrations ──────────────────────────── */}
-      <section className={s.band} id={t.ids.integrations}>
-        <div className={s.integrations}>
-          <Head eyebrow={t.integrations.eyebrow} title={t.integrations.title} lead={t.integrations.lead} />
-          <ul className={s.pms} aria-label={t.integrations.pmsLabel} data-reveal="">
-            {t.integrations.pms.map((name) => <li key={name}><span aria-hidden="true" />{name}</li>)}
-            <li className={s.anyPms}>{t.integrations.anyPms}</li>
-          </ul>
-        </div>
-        <div className={`${s.cards} ${s.three}`}>
-          {t.integrations.cards.map(([title, text], i) => (
-            <article className={s.card} key={title} data-reveal="" style={{ ['--d' as string]: `${i * 0.06}s` }}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Results ───────────────────────────────── */}
-      <section className={`${s.band} ${s.resultsBand}`}>
-        <div className={s.results} data-reveal="">
-          <div className={s.head}>
-            <p className={s.eyebrow}>{t.results.eyebrow}</p>
-            <h2>{t.results.title[0]} <em>{t.results.title[1]}</em></h2>
-          </div>
-          <dl>
-            {t.results.stats.map(([figure, text]) => (
-              <div key={figure}><dt><CountUp value={figure} /></dt><dd>{text}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* ── How to start ──────────────────────────── */}
-      <section className={`${s.band} ${s.white}`} id={t.ids.start}>
-        <Head eyebrow={t.start.eyebrow} title={t.start.title} />
-        <ol className={s.steps}>
-          {t.start.steps.map(([label, title, text], i) => (
-            <li key={title} data-reveal="" style={{ ['--d' as string]: `${i * 0.07}s` }}>
-              <span className={s.tag}>{label}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* ── Questions ─────────────────────────────── */}
-      <section className={`${home.faq} ${s.faq}`}>
-        <div className={home.faqIntro} data-reveal="">
-          <div className={s.head}>
-            <p className={s.eyebrow}>{t.faq.eyebrow}</p>
-            <h2>{t.faq.title[0]} <em>{t.faq.title[1]}</em></h2>
-          </div>
-          <div className={home.faqPhoto}>
-            <Image src="/images/photos/hero-woman.jpg" alt="" fill sizes="(max-width: 999px) 92vw, 460px" style={{ objectPosition: '60% 30%' }} />
-          </div>
-        </div>
-        <div className={home.faqList} data-reveal="" style={{ ['--d' as string]: '.06s' }}>
-          {t.faq.items.map(([question, answer], i) => (
-            <details key={question} className={home.faqItem} open={i === 0}>
-              <summary>{question}<span className={home.faqIcon} aria-hidden="true" /></summary>
-              <p>{answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Closing ───────────────────────────────── */}
-      <section className={`${home.final} ${s.final}`} id={t.ids.contact}>
-        <Backdrop src={MEDIA.hotelRoomService.src} poster={MEDIA.hotelRoomService.poster!} focus={MEDIA.hotelRoomService.focus} />
-        <div className={home.finalInner} data-reveal="">
-          <p className={home.finalEyebrow}>{t.brand}</p>
-          <h2>{t.final.title[0]} <em>{t.final.title[1]}</em></h2>
-          <div className={home.finalActions}>
-            <a className={home.btnPrimary} href={routeFor(lang, 'demo')} data-track="operations_final_demo_click">{t.demo}<Arrow /></a>
-          </div>
-        </div>
-      </section>
-    </main>
-  </>;
-}
+  {/* ── Closing ───────────────────────────────── */}
+  <section class={`${home.final} ${s.final}`} id={t.ids.contact}>
+    <Backdrop client:visible={near} src={closing.src} poster={closingPoster} focus={closing.focus} />
+    <div class={home.finalInner} data-reveal="">
+      <p class={home.finalEyebrow}>{t.brand}</p>
+      <h2>{t.final.title[0]} <em>{t.final.title[1]}</em></h2>
+      <div class={home.finalActions}>
+        <a class={home.btnPrimary} href={routeFor(lang, 'demo')} data-track="operations_final_demo_click">{t.demo}<svg class={home.arrow} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,40 @@
+---
+// One release page: content/news/<lang>/<slug>.mdx, rendered at build time.
+// Drafts only exist when NEWS_DRAFTS=1 (see lib/news.ts) and are not indexed.
+import Base from '../../layouts/Base.astro';
+import ArticleContent from '../blog/ArticleContent.astro';
+import { DemoCta, MoreReleases, ReleaseHero, newsSection, releaseMetadata, releaseStructuredData } from './NewsPages';
+import { getRelease, newsFeedPath } from '../../lib/news';
+import type { Language } from '../../lib/locales';
+import '../../styles/blog.css';
+import '../../styles/news.css';
+
+interface Props {
+  lang: Language;
+  slug: string;
+}
+const { lang, slug } = Astro.props;
+const release = getRelease(lang, slug)!;
+const modules = import.meta.glob<{ default: (props: { components?: object }) => unknown }>('/content/news/*/*.mdx');
+const { default: Content } = await modules[`/content/news/${lang}/${slug}.mdx`]();
+---
+<Base lang={lang} metadata={releaseMetadata(lang, slug)}>
+  <Fragment slot="head">
+    {/* Next's `alternates.types` and `openGraph.section`, which lib/metadata.ts does not cover. */}
+    <link rel="alternate" type="application/rss+xml" href={`https://whagons.com${newsFeedPath(lang)}`} />
+    <meta property="article:section" content={newsSection(lang)} />
+  </Fragment>
+  <main class="blog art nw">
+    <script type="application/ld+json" set:html={JSON.stringify(releaseStructuredData(lang, release))} />
+    <div class="wrap">
+      <ReleaseHero lang={lang} release={release} />
+      <div class="body-grid g12">
+        <article class="prose nw-prose" id="body">
+          <ArticleContent content={Content} />
+          <DemoCta lang={lang} track="news_release_demo_click" />
+        </article>
+      </div>
+      <MoreReleases lang={lang} release={release} />
+    </div>
+  </main>
+</Base>

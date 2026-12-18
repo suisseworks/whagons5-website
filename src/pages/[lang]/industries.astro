@@ -1,0 +1,49 @@
+---
+// /en/industries: the industries page in English (Spanish: /es/industrias).
+import Base from '../../layouts/Base.astro';
+import IndustriasPageClient from '../../components/industries/IndustriasPageClient.tsx';
+import IndustryMap, { mapCopy } from '../../components/industries/IndustryMap.tsx';
+import { industriesContent } from '../../components/industries/content.ts';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }];
+}
+const lang = 'en';
+const t = industriesContent[lang];
+
+const metadata: Metadata = {
+  title: 'Operations Software for Retail, Maintenance & More',
+  description:
+    'Coordinate ownership, timing, escalation, and evidence across retail, industrial maintenance, regulated sectors, health, education, and construction.',
+  keywords: [
+    'retail operations software',
+    'industrial maintenance software',
+    'pharma compliance workflows',
+    'construction operations software',
+  ],
+  alternates: {
+    canonical: 'https://whagons.com/en/industries',
+    languages: { en: 'https://whagons.com/en/industries', es: 'https://whagons.com/es/industrias' },
+  },
+  openGraph: {
+    title: 'Operations Software by Industry',
+    description: 'One clear operating standard for retail, maintenance, regulated industries, health, education, and construction.',
+    url: 'https://whagons.com/en/industries',
+    locale: 'en_US',
+    type: 'website',
+    images: ['/images/industries/retail.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Operations Software by Industry | Whagons',
+    description: 'Complex operations coordinated through ownership, timing, escalation, and evidence.',
+    images: ['/images/industries/retail.jpg'],
+  },
+};
+---
+<Base lang={lang} metadata={metadata}>
+  <IndustriasPageClient lang={lang}>
+    <IndustryMap slot="map" client:visible t={mapCopy(t)} ago={t.ago} />
+  </IndustriasPageClient>
+</Base>

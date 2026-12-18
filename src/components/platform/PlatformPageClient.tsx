@@ -1,9 +1,7 @@
 import type { ReactNode } from 'react';
-import { Language } from '../../lib/i18n';
+import type { Language } from '../../lib/i18n';
 import { routeFor } from '../../lib/locales';
 import { businessEvaluation } from '../../lib/free-evaluation';
-import Adapt from '../../components/home/sections/Adapt';
-import Powerups from '../../components/home/sections/Powerups';
 import Capabilities from './Capabilities';
 import styles from './PlatformPage.module.css';
 
@@ -13,6 +11,10 @@ import styles from './PlatformPage.module.css';
  * home page (grid, Kanban, map, capture channels and the triage agent), then
  * one task from report to verified, the capabilities, the powerups, how it
  * sits next to the systems a company already has, and the next step.
+ *
+ * This component renders static HTML. The two interactive sections, the
+ * home's Adapt window (bare) and Powerups, are islands the Astro page passes
+ * in as the `adapt` and `powerups` slots.
  */
 
 type StepIcon = 'voice' | 'agent' | 'clip' | 'check';
@@ -73,7 +75,7 @@ const STEP_ICONS: Record<StepIcon, ReactNode> = {
   check: <path d="M20 6 9 17l-5-5" />,
 };
 
-export default function PlatformPageClient({ lang }: { lang: Language }) {
+export default function PlatformPageClient({ lang, adapt, powerups }: { lang: Language; adapt?: ReactNode; powerups?: ReactNode }) {
   const t = content[lang];
   const demoHref = routeFor(lang, 'demo');
   const evaluation = businessEvaluation[lang];
@@ -97,7 +99,7 @@ export default function PlatformPageClient({ lang }: { lang: Language }) {
       </div>
 
       <div className={styles.productHeading}><span>{t.screen}</span><span>{t.screenNote}</span></div>
-      <div className={styles.product}><Adapt lang={lang} bare /></div>
+      <div className={styles.product}>{adapt}</div>
       <ul className={styles.lenses} data-reveal-kids="">
         {t.lenses.map(([title, desc], i) => <li key={title}><span>0{i + 1}</span><p><strong>{title}</strong>{desc}</p></li>)}
       </ul>
@@ -124,7 +126,7 @@ export default function PlatformPageClient({ lang }: { lang: Language }) {
 
     <Capabilities lang={lang} />
 
-    <Powerups lang={lang} />
+    {powerups}
 
     <section className={styles.connections} aria-labelledby="platform-connect-title">
       <div className={styles.sectionIntro} data-reveal="">

@@ -22,6 +22,11 @@ import styles from './HomePage.module.css';
  * operations, what each person does in it, the powerups you can turn on,
  * where the work happens (clips and photos), customers, proof, questions and
  * the next step.
+ *
+ * Only the old Next.js page (app/[lang]/page.tsx) renders this component. The
+ * Astro page, src/pages/[lang]/index.astro, builds the same tree itself so each
+ * interactive section hydrates as its own island; keep the two in step until
+ * app/ is removed.
  */
 /** The proof section shows a few customers: Grupo El Lagar in large type, then IQS, Grupo Colono and Refritec. */
 const FEATURED_QUOTE = 1;
@@ -36,7 +41,7 @@ export default function HomePage({ lang }: { lang: Language }) {
   const testimonials = TESTIMONIALS[lang];
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} data-page="home">
       <Hero
         lang={lang}
         copy={{

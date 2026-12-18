@@ -1,13 +1,14 @@
-import Image from '../../../src/components/Img.tsx';
-import type { CSSProperties } from 'react';
-import { Language, routeFor } from '../../lib/locales';
-import IndustryMap from '../../components/industries/IndustryMap';
-import { INDUSTRY_COLORS, industriesContent } from '../../components/industries/content';
-import s from '../../components/industries/IndustriesPage.module.css';
+import Image from '../Img.tsx';
+import type { CSSProperties, ReactNode } from 'react';
+import { routeFor, type Language } from '../../lib/locales';
+import { INDUSTRY_COLORS, industriesContent } from './content';
+import s from './IndustriesPage.module.css';
 
 // One page for every industry beyond hotels (which also has its own page):
 // a live map of an example day, the four rules that never change, then one
 // chapter per industry with the problem, a day in Whagons and what it tracks.
+// This renders static HTML; the live map (IndustryMap) is an island the
+// Astro page passes in as the `map` slot.
 
 function Arrow() {
   return (
@@ -26,7 +27,7 @@ function Check() {
   );
 }
 
-export default function IndustriasPageClient({ lang }: { lang: Language }) {
+export default function IndustriasPageClient({ lang, map }: { lang: Language; map?: ReactNode }) {
   const t = industriesContent[lang === 'en' ? 'en' : 'es'];
   const demoHref = routeFor(lang, 'demo');
   const hotelHref = routeFor(lang, 'hotels');
@@ -56,7 +57,7 @@ export default function IndustriasPageClient({ lang }: { lang: Language }) {
           <p>{t.map.text}</p>
         </div>
         <div data-reveal="" style={{ ['--d' as string]: '.08s' }}>
-          <IndustryMap t={t} ago={t.ago} />
+          {map}
         </div>
         <div className={s.points}>
           {t.map.points.map(([title, text], index) => (

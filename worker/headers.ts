@@ -17,6 +17,8 @@ export function withHeaders(response: Response, pathname: string): Response {
   h.set('X-Frame-Options', 'DENY');
   h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
+  if (pathname.endsWith('/rss.xml')) h.set('Content-Type', 'application/rss+xml; charset=utf-8');
+
   if (/^\/_astro\//.test(pathname)) h.set('Cache-Control', IMMUTABLE);
   else if (/^\/fonts\//.test(pathname)) h.set('Cache-Control', 'public, max-age=604800');
   else if (/^\/media\//.test(pathname) || /^\/clients\/[^/]+\/video\//.test(pathname)) h.set('Cache-Control', MEDIA);

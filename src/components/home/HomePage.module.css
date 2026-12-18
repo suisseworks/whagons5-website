@@ -19,6 +19,9 @@
 }
 .page * { box-sizing: border-box; }
 .page section[id] { scroll-margin-top: 88px; }
+/* These resets have the specificity of one class, like the section stylesheets'
+   rules. Stylesheet order between files is not fixed, so the hero and section
+   stylesheets set the margins that must win or lose against them explicitly. */
 .page :where(h2, h3) { margin: 0; font-family: var(--sans); text-wrap: balance; }
 .page :where(p) { margin: 0; }
 

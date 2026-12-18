@@ -1,12 +1,11 @@
 // Shared pages for "What's new" (/en/whats-new) and "Novedades" (/es/novedades).
-// The route files under app/[lang] are thin wrappers around these.
+// The pages under src/pages/[lang]/whats-new and src/pages/[lang]/novedades are
+// thin wrappers around these. Everything here renders to static HTML; a
+// release page renders its MDX body itself, between ReleaseHero and DemoCta.
 
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { compileMDX } from 'next-mdx-remote/rsc';
-import remarkGfm from 'remark-gfm';
 import { formatPostDate } from '../../lib/blog';
 import { HTML_LANG, type Language, OPEN_GRAPH_LOCALE, routeFor } from '../../lib/locales';
+import type { Metadata } from '../../lib/metadata';
 import {
   NEWS_FALLBACK_IMAGE,
   type ReleaseMeta,
@@ -17,7 +16,6 @@ import {
   newsIndexPath,
   releasePath,
 } from '../../lib/news';
-import { articleComponents } from '../blog/mdxComponents';
 
 const SITE = 'https://whagons.com';
 
@@ -114,7 +112,8 @@ function DraftNotice({ lang, notes }: { lang: Language; notes: string[] }) {
   );
 }
 
-function DemoCta({ lang, track }: { lang: Language; track: string }) {
+/** The demo call to action that closes a release's body. */
+export function DemoCta({ lang, track }: { lang: Language; track: string }) {
   const t = copy[lang];
   return (
     <aside className="art-end nw-end" data-reveal="">
@@ -131,6 +130,12 @@ function DemoCta({ lang, track }: { lang: Language; track: string }) {
 
 // ── Index ───────────────────────────────────────────────
 
+/** getStaticPaths for the index and the feed. Nothing published yet in a language: the section does not exist there. */
+export function newsIndexParams(lang: Language) {
+  return getReleases(lang).length > 0 ? [{ params: { lang } }] : [];
+}
+
+/** The page adds the feed link itself (Next's `alternates.types`): see newsFeedPath(). */
 export function newsIndexMetadata(lang: Language): Metadata {
   const t = copy[lang];
   const releases = getReleases(lang);
@@ -147,7 +152,6 @@ export function newsIndexMetadata(lang: Language): Metadata {
         [otherLang(lang)]: `${SITE}${newsIndexPath(otherLang(lang))}`,
         'x-default': `${SITE}${newsIndexPath('en')}`,
       },
-      types: { 'application/rss+xml': `${SITE}${newsFeedPath(lang)}` },
     },
     ...(releases.some((release) => release.draft) ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
@@ -163,11 +167,10 @@ export function newsIndexMetadata(lang: Language): Metadata {
   };
 }
 
+/** Only built for a language with a visible release (see newsIndexParams). */
 export function NewsIndexPage({ lang }: { lang: Language }) {
   const t = copy[lang];
   const releases = getReleases(lang);
-  // Nothing published yet: the section does not exist.
-  if (releases.length === 0) notFound();
   const url = `${SITE}${newsIndexPath(lang)}`;
   const structuredData = {
     '@context': 'https://schema.org',
@@ -242,10 +245,12 @@ export function NewsIndexPage({ lang }: { lang: Language }) {
 
 // ── One release ─────────────────────────────────────────
 
+/** getStaticPaths for the release pages. */
 export function releaseParams(lang: Language) {
-  return getReleases(lang).map((release) => ({ lang, slug: release.slug }));
+  return getReleases(lang).map((release) => ({ params: { lang, slug: release.slug } }));
 }
 
+/** As newsIndexMetadata, the page adds the feed link and the `article:section` tag. */
 export function releaseMetadata(lang: Language, slug: string): Metadata {
   const release = getRelease(lang, slug);
   if (!release) return {};
@@ -258,7 +263,7 @@ export function releaseMetadata(lang: Language, slug: string): Metadata {
   return {
     title: release.title,
     description: release.summary,
-    alternates: { canonical: url, languages, types: { 'application/rss+xml': `${SITE}${newsFeedPath(lang)}` } },
+    alternates: { canonical: url, languages },
     ...(release.draft ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       type: 'article',
@@ -269,26 +274,21 @@ export function releaseMetadata(lang: Language, slug: string): Metadata {
       locale: OPEN_GRAPH_LOCALE[lang],
       publishedTime: release.date,
       modifiedTime: release.updated ?? release.date,
-      section: copy[lang].section,
       images: [image],
     },
     twitter: { card: 'summary_large_image', title: release.title, description: release.summary, images: [image] },
   };
 }
 
-export async function ReleasePage({ lang, slug }: { lang: Language; slug: string }) {
-  const release = getRelease(lang, slug);
-  if (!release) notFound();
-  const t = copy[lang];
-  const { content } = await compileMDX({
-    source: release.body,
-    components: articleComponents(lang),
-    options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
-  });
+export function newsSection(lang: Language): string {
+  return copy[lang].section;
+}
 
+export function releaseStructuredData(lang: Language, release: ReleaseMeta) {
+  const t = copy[lang];
   const url = `${SITE}${releasePath(release)}`;
   const image = absolute(release.screenshot ?? release.ogImage ?? NEWS_FALLBACK_IMAGE);
-  const structuredData = {
+  return {
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -320,58 +320,55 @@ export async function ReleasePage({ lang, slug }: { lang: Language; slug: string
       },
     ],
   };
-  const others = getReleases(lang).filter((candidate) => candidate.slug !== release.slug).slice(0, 4);
+}
 
+/** Breadcrumbs, title, dates and screenshot above the release's body. */
+export function ReleaseHero({ lang, release }: { lang: Language; release: ReleaseMeta }) {
+  const t = copy[lang];
   return (
-    <main className="blog art nw">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <div className="wrap">
-        <header className="nw-hero g12">
-          <div className="nw-hero-hd">
-            <div className="nw-crumbs lbl">
-              <a href={newsIndexPath(lang)}>{t.section}</a><span aria-hidden="true">/</span><span>{release.tag ?? t.section}</span>
-            </div>
-            {release.draft && <DraftNotice lang={lang} notes={release.reviewNotes} />}
-            <h1 id="art-title" data-rise="">{release.title}</h1>
-            <p className="standfirst" data-rise="" style={{ ['--d' as string]: '.1s' }}>{release.summary}</p>
-            <div className="art-meta" data-rise="" style={{ ['--d' as string]: '.16s' }}>
-              <div className="m1"><div className="lbl">{t.published}</div><div className="vv"><span className="br" aria-hidden="true" /><time dateTime={release.date}>{formatPostDate(lang, release.date)}</time></div></div>
-              {release.updated && (
-                <div className="m2"><div className="lbl">{t.updated}</div><div className="vv"><span className="br" aria-hidden="true" /><time dateTime={release.updated}>{formatPostDate(lang, release.updated)}</time></div></div>
-              )}
-              {release.tag && (
-                <div className="m3"><div className="lbl">{t.type}</div><div className="vv"><span className="br" aria-hidden="true" />{release.tag}</div></div>
-              )}
-            </div>
-          </div>
-          <div className="nw-hero-shot" data-rise="" style={{ ['--d' as string]: '.12s' }}>
-            <Screenshot lang={lang} release={release} eager />
-          </div>
-        </header>
-
-        <div className="body-grid g12">
-          <article className="prose nw-prose" id="body">
-            {content}
-            <DemoCta lang={lang} track="news_release_demo_click" />
-          </article>
+    <header className="nw-hero g12">
+      <div className="nw-hero-hd">
+        <div className="nw-crumbs lbl">
+          <a href={newsIndexPath(lang)}>{t.section}</a><span aria-hidden="true">/</span><span>{release.tag ?? t.section}</span>
         </div>
-
-        {others.length > 0 && (
-          <section className="more-sec" aria-labelledby="more-news" data-reveal="">
-            <h2 className="rel-lbl" id="more-news">{t.all}</h2>
-            <div className="feed">
-              {others.map((other) => (
-                <a key={other.slug} className="frow" href={releasePath(other)}>
-                  <span className="f-l">{formatPostDate(lang, other.date)}</span>
-                  <span className="f-t">{other.title}</span>
-                  <span className="f-d">{other.tag ?? ''}</span>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
+        {release.draft && <DraftNotice lang={lang} notes={release.reviewNotes} />}
+        <h1 id="art-title" data-rise="">{release.title}</h1>
+        <p className="standfirst" data-rise="" style={{ ['--d' as string]: '.1s' }}>{release.summary}</p>
+        <div className="art-meta" data-rise="" style={{ ['--d' as string]: '.16s' }}>
+          <div className="m1"><div className="lbl">{t.published}</div><div className="vv"><span className="br" aria-hidden="true" /><time dateTime={release.date}>{formatPostDate(lang, release.date)}</time></div></div>
+          {release.updated && (
+            <div className="m2"><div className="lbl">{t.updated}</div><div className="vv"><span className="br" aria-hidden="true" /><time dateTime={release.updated}>{formatPostDate(lang, release.updated)}</time></div></div>
+          )}
+          {release.tag && (
+            <div className="m3"><div className="lbl">{t.type}</div><div className="vv"><span className="br" aria-hidden="true" />{release.tag}</div></div>
+          )}
+        </div>
       </div>
-    </main>
+      <div className="nw-hero-shot" data-rise="" style={{ ['--d' as string]: '.12s' }}>
+        <Screenshot lang={lang} release={release} eager />
+      </div>
+    </header>
+  );
+}
+
+/** Up to four other releases, below the body. */
+export function MoreReleases({ lang, release }: { lang: Language; release: ReleaseMeta }) {
+  const t = copy[lang];
+  const others = getReleases(lang).filter((candidate) => candidate.slug !== release.slug).slice(0, 4);
+  if (others.length === 0) return null;
+  return (
+    <section className="more-sec" aria-labelledby="more-news" data-reveal="">
+      <h2 className="rel-lbl" id="more-news">{t.all}</h2>
+      <div className="feed">
+        {others.map((other) => (
+          <a key={other.slug} className="frow" href={releasePath(other)}>
+            <span className="f-l">{formatPostDate(lang, other.date)}</span>
+            <span className="f-t">{other.title}</span>
+            <span className="f-d">{other.tag ?? ''}</span>
+          </a>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -380,10 +377,10 @@ export async function ReleasePage({ lang, slug }: { lang: Language; slug: string
 const escape = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** Only built for a language with a visible release (see newsIndexParams). */
 export function newsFeedResponse(lang: Language): Response {
   const t = copy[lang];
   const releases = getReleases(lang);
-  if (releases.length === 0) return new Response('Not found', { status: 404 });
   const items = releases.map((release) => {
     const url = `${SITE}${releasePath(release)}`;
     return `    <item>

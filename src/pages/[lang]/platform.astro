@@ -1,0 +1,44 @@
+---
+// /en/platform: the platform page in English (Spanish: /es/plataforma).
+import Base from '../../layouts/Base.astro';
+import PlatformPageClient from '../../components/platform/PlatformPageClient.tsx';
+import Adapt from '../../components/home/sections/Adapt.tsx';
+import Powerups from '../../components/home/sections/Powerups.tsx';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }];
+}
+const lang = 'en';
+
+const metadata: Metadata = {
+  title: 'Operations Management Platform & Workflow Automation',
+  description:
+    'Coordinate plants, field crews, warehouses, sites and buildings: reports by voice, QR or NFC, AI agents, workflows with owners and due times, evidence, KPI cards and powerups.',
+  keywords: ['operations management software', 'workflow automation software', 'field service management software', 'preventive maintenance software', 'task management software'],
+  alternates: {
+    canonical: 'https://whagons.com/en/platform',
+    languages: { en: 'https://whagons.com/en/platform', es: 'https://whagons.com/es/plataforma' },
+  },
+  openGraph: {
+    title: 'The Whagons platform: every team connected',
+    description: 'From the first report to verified work: owners, due times, evidence and visibility for any operation, next to the systems you already use.',
+    url: 'https://whagons.com/en/platform',
+    locale: 'en_US',
+    type: 'website',
+    images: ['/images/industries/mantenimiento.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Operations Management Platform | Whagons',
+    description: 'From the first report to verified work, for any operation and next to the systems you already use.',
+    images: ['/images/industries/mantenimiento.jpg'],
+  },
+};
+---
+<Base lang={lang} metadata={metadata}>
+  <PlatformPageClient lang={lang}>
+    <Adapt slot="adapt" client:load lang={lang} bare />
+    <Powerups slot="powerups" client:visible lang={lang} />
+  </PlatformPageClient>
+</Base>

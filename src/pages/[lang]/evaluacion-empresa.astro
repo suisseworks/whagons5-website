@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import EvaluationPageClient from '../../components/forms/EvaluationPageClient.tsx';
+import { formStrings } from '../../components/forms/strings.ts';
+import { businessEvaluation } from '../../lib/free-evaluation.ts';
+import type { Metadata } from '../../lib/metadata.ts';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }];
+}
+
+const copy = businessEvaluation.es;
+
+const metadata: Metadata = {
+  title: copy.metaTitle,
+  description: copy.metaDescription,
+  alternates: {
+    canonical: 'https://whagons.com/es/evaluacion-empresa',
+    languages: { en: 'https://whagons.com/en/business-evaluation', es: 'https://whagons.com/es/evaluacion-empresa' },
+  },
+  openGraph: {
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    url: 'https://whagons.com/es/evaluacion-empresa',
+    locale: 'es_419',
+    type: 'website',
+    images: ['/images/industries/mantenimiento.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${copy.metaTitle} | Whagons`,
+    description: copy.metaDescription,
+    images: ['/images/industries/mantenimiento.jpg'],
+  },
+};
+---
+<Base lang="es" metadata={metadata}>
+  <EvaluationPageClient client:load lang="es" strings={formStrings('es')} variant="business" />
+</Base>

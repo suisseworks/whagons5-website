@@ -1,0 +1,30 @@
+---
+// Fenced code block: a header with the kind of block and a copy button.
+import CopyButton from '../CopyButton';
+import type { Language } from '../../../lib/locales';
+
+const copy = {
+  es: { code: 'Plantilla', copy: 'Copiar', copied: 'Copiado' },
+  en: { code: 'Template', copy: 'Copy', copied: 'Copied' },
+} as const;
+
+// Fenced block languages used in articles, shown in the block header.
+const BLOCK_LABELS: Record<Language, Record<string, string>> = {
+  es: { text: 'Texto', message: 'Mensaje', label: 'Etiqueta', naming: 'Nombres', checklist: 'Lista' },
+  en: { text: 'Text', message: 'Message', label: 'Label', naming: 'Naming', checklist: 'Checklist' },
+};
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+const decode = (html: string) => html.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, name: string) => {
+  if (name[0] !== '#') return ENTITIES[name.toLowerCase()] ?? entity;
+  return String.fromCodePoint(name[1] === 'x' || name[1] === 'X' ? parseInt(name.slice(2), 16) : Number(name.slice(1)));
+});
+
+const lang = Astro.params.lang as Language;
+const t = copy[lang];
+// The slot is the rendered <code class="language-…">…</code>.
+const code = await Astro.slots.render('default');
+const language = code.match(/class="language-([^"\s]+)/)?.[1] || 'text';
+const text = decode(code.replace(/<[^>]*>/g, '')).replace(/\n$/, '');
+---
+<div class="art-code"><div class="ch"><span>{t.code}<span class="lang">{BLOCK_LABELS[lang][language] ?? language}</span></span><CopyButton client:visible text={text} label={t.copy} done={t.copied} /></div><pre><code>{text}</code></pre></div>

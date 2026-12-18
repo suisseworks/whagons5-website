@@ -45,3 +45,8 @@
   .section { padding: 88px 16px; }
   .copy .points { display: grid; gap: 10px; }
 }
+
+/* HomePage.module.css's `.page :where(p)` reset has always zeroed this margin: it has
+   the specificity of one class and under Next.js loaded after this file. Astro does
+   not keep that order, so it is set here. */
+.section .eyebrow { margin: 0; }

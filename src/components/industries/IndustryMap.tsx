@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { INDUSTRY_COLORS, type IndustriesContent, type IndustrySlug } from './content';
+import { INDUSTRY_COLORS, type IndustriesContent, type Industry, type IndustrySlug } from './content';
 import styles from './IndustryMap.module.css';
 
 // Live map, after the one on whagons.ch: sites of six industries, field teams
@@ -10,6 +10,24 @@ import styles from './IndustryMap.module.css';
 // operation rather than a real country or city.
 
 type Focus = IndustrySlug | 'all';
+
+/** The part of the page copy the map shows (an island gets only this, not every chapter). */
+export type IndustryMapCopy = Pick<IndustriesContent, 'map' | 'zones' | 'sites' | 'events'> & {
+  labels: Pick<IndustriesContent['labels'], 'nav'>;
+  industries: Pick<Industry, 'slug' | 'short'>[];
+};
+
+/** Picks the map's copy out of the page copy. */
+export function mapCopy(t: IndustriesContent): IndustryMapCopy {
+  return {
+    map: t.map,
+    zones: t.zones,
+    sites: t.sites,
+    events: t.events,
+    labels: { nav: t.labels.nav },
+    industries: t.industries.map(({ slug, short }) => ({ slug, short })),
+  };
+}
 
 const MAP_W = 1000;
 const MAP_H = 640;
@@ -57,7 +75,7 @@ const ROADS = [
 const CLOSED_TODAY = 312;
 const TICK_MS = 2800;
 
-export default function IndustryMap({ t, ago }: { t: IndustriesContent; ago: string[] }) {
+export default function IndustryMap({ t, ago }: { t: IndustryMapCopy; ago: string[] }) {
   const [focus, setFocus] = useState<Focus>('all');
   const [tick, setTick] = useState(0);
   const svgRef = useRef<SVGSVGElement>(null);

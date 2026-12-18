@@ -1,0 +1,63 @@
+---
+// The pricing page body, shared by /es/planes and /en/pricing. The hero, the
+// customers, the questions and the closing call to action are static HTML;
+// only the calculator (PricingPage.tsx) is hydrated. The sections after it go
+// in as its children, so the page keeps the order it had as one component.
+import PricingCalculator from './PricingPage.tsx';
+import { routeFor, type Language } from '../../lib/locales.ts';
+import { businessEvaluation } from '../../lib/free-evaluation.ts';
+import { CUSTOMERS, TESTIMONIALS } from '../home/content.ts';
+import styles from './PricingPage.module.css';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const testimonial = TESTIMONIALS[lang][1];
+const questions = es ? [
+  ['¿Cómo se cuentan los usuarios?', 'Se cuenta cada cuenta habilitada, incluidos los administradores. Una persona se cuenta una sola vez aunque use varios powerups. Los formularios públicos sin inicio de sesión no generan una licencia.'],
+  ['¿Qué se paga una sola vez?', 'La implementación incluye la configuración y la capacitación inicial. Se suma a la primera mensualidad. La formación adicional se cotiza por separado.'],
+  ['¿Qué no incluye esta estimación?', 'Impuestos, integraciones y consumo variable de telefonía, investigación e IA por encima del uso incluido en el Asistente de operaciones con IA. Microsoft 365 Automations se cotiza por proyecto. Las propiedades, disponibilidad y condiciones del servicio se definen en el contrato.'],
+  ['¿En qué moneda se cobra?', 'Todos los precios están en dólares estadounidenses (USD), antes de impuestos, en ambos mercados.'],
+  ['¿Puedo agregar powerups después?', 'Sí. Los powerups se activan para toda la organización cuando tu operación los necesita, y los permisos de cada rol deciden quién los usa. Lo incluido en tu plan no se cobra de nuevo.'],
+  ['¿Estos precios aplican a clientes actuales?', 'Estos son precios propuestos para clientes nuevos. Los clientes actuales conservan su tarifa Legacy individual. Enterprise se cotiza desde los valores mostrados, según el alcance contratado.'],
+] : [
+  ['How are users counted?', 'Each enabled account counts, including administrators. A person is counted just once even when using multiple powerups. Public forms that do not require a login do not generate a user license.'],
+  ['What is paid only once?', 'Implementation includes configuration and initial training. It is added to your first monthly payment. Extra training is quoted separately.'],
+  ['What is excluded from this estimate?', 'Taxes, integrations and variable usage for calling, research, and AI beyond the usage included with AI Operations Manager. Microsoft 365 Automations is quoted per project. Properties, availability and service terms are defined in your contract.'],
+  ['What currency do you bill in?', 'All prices are in US dollars (USD), before taxes, in both markets.'],
+  ['Can I add powerups later?', 'Yes. Powerups switch on for the whole organization when your operation needs them, and each role’s permissions decide who uses them. What your plan includes is never charged twice.'],
+  ['Do these rates apply to existing customers?', 'These are proposed rates for new customers. Existing customers retain their individual Legacy rate. Enterprise starts at the amounts shown and is quoted according to scope.'],
+];
+---
+<main class={styles.page}>
+  <header class={styles.hero}>
+    <div class={styles.eyebrow}><span></span>{es ? 'PLANES E INVERSIÓN' : 'PLANS & PRICING'}</div>
+    <h1>{es ? 'Tu operación.' : 'Your operation.'}<br /><span>{es ? 'Tu plan.' : 'Your plan.'}</span></h1>
+    <p>{es ? 'Empieza con lo que necesitas. Suma posibilidades a medida que creces.' : 'Start with what you need. Add possibilities as you grow.'}</p>
+    <div class={styles.heroBottom}><span>{es ? '01 Elige tu plan' : '01 Choose your plan'}</span><i></i><span>{es ? '02 Personalízalo' : '02 Make it yours'}</span><i></i><span>{es ? '03 Conoce tu inversión' : '03 See your investment'}</span></div>
+    <div class={styles.orbit} aria-hidden="true"><div></div><div></div><div></div><span>W<span>+</span></span></div>
+  </header>
+
+  <PricingCalculator client:load lang={lang}>
+    <section class={styles.proof} aria-label={es ? 'Clientes' : 'Customers'}>
+      <figure>
+        <blockquote>“{testimonial.quote}”</blockquote>
+        <figcaption><strong>{testimonial.name}</strong><span>{testimonial.role}</span></figcaption>
+      </figure>
+      <div><span class={styles.kicker}>{es ? 'EQUIPOS QUE YA TRABAJAN CON WHAGONS' : 'TEAMS ALREADY WORKING WITH WHAGONS'}</span><ul>{CUSTOMERS.map((name) => <li>{name}</li>)}</ul></div>
+    </section>
+
+    <section class={styles.faq} aria-labelledby="details-title"><div><span class={styles.kicker}>{es ? 'ANTES DE EMPEZAR' : 'BEFORE YOU BEGIN'}</span><h2 id="details-title">{es ? 'Las cuentas, claras.' : 'A clear view of the costs.'}</h2></div><div>
+      {questions.map(([question, answer]) => <details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}
+    </div></section>
+
+    <section class={styles.finalCta} aria-labelledby="final-cta-title">
+      <h2 id="final-cta-title">{es ? '¿No sabes qué plan elegir?' : 'Not sure which plan fits?'}</h2>
+      <p>{es ? 'Revisamos tu operación contigo y armamos el paquete que necesitas, sin compromiso.' : 'We review your operation with you and put together the package you need, with no commitment.'}</p>
+      <div>
+        <a class={styles.ctaPrimary} href={routeFor(lang, 'demo')} data-track="pricing_final_demo_click">{es ? 'Solicitar una demo' : 'Request a demo'}<span aria-hidden="true">→</span></a>
+        <a class={styles.ctaSecondary} href={routeFor(lang, 'businessEvaluation')} data-track="pricing_final_evaluation_click">{businessEvaluation[lang].cta}</a>
+      </div>
+    </section>
+  </PricingCalculator>
+</main>

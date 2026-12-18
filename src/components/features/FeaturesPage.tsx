@@ -1,8 +1,5 @@
 import type { ReactNode } from 'react';
 import Image from '../Img.tsx';
-import KanbanCloseUp from '../product/KanbanCloseUp';
-import TaskGridMock from '../product/TaskGridMock';
-import MissionControlMock from '../product/MissionControlMock';
 import PhoneCrop from '../product/PhoneCrop';
 import styles from './FeaturesPage.module.css';
 
@@ -69,7 +66,7 @@ type PageContent = {
   };
 };
 
-const content: Record<FeaturesLanguage, PageContent> = {
+export const content: Record<FeaturesLanguage, PageContent> = {
   en: {
     hero: {
       eyebrow: 'Hotel operations · Feature by feature',
@@ -470,7 +467,10 @@ function Shot({ src, width, height, caption, alt, priority, children }: { src?: 
   );
 }
 
-export default function FeaturesPage({ lang }: { lang: FeaturesLanguage }) {
+// This renders static HTML. The three product screens are islands the Astro
+// page passes in as slots: heroShot (TaskGridMock), boardShot (KanbanCloseUp)
+// and overviewShot (MissionControlMock).
+export default function FeaturesPage({ lang, heroShot, boardShot, overviewShot }: { lang: FeaturesLanguage; heroShot?: ReactNode; boardShot?: ReactNode; overviewShot?: ReactNode }) {
   const copy = content[lang];
   const demoHref = `/${lang}/demo`;
   const platformHref = lang === 'es' ? '/es/plataforma' : '/en/platform';
@@ -500,7 +500,7 @@ export default function FeaturesPage({ lang }: { lang: FeaturesLanguage }) {
               ))}
             </ul>
           </div>
-          <Shot caption={copy.hero.shotCaption} alt={copy.hero.shotAlt}><PhoneCrop><TaskGridMock lang={lang} label={copy.hero.shotAlt} /></PhoneCrop></Shot>
+          <Shot caption={copy.hero.shotCaption} alt={copy.hero.shotAlt}><PhoneCrop>{heroShot}</PhoneCrop></Shot>
         </div>
       </section>
 
@@ -535,8 +535,8 @@ export default function FeaturesPage({ lang }: { lang: FeaturesLanguage }) {
               <div className={chapterIndex % 2 === 1 ? 'pg-split' : 'pg-split pg-split-reverse'} style={{ marginBottom: 40 }}>
                 {intro}
                 {shot === 'board'
-                  ? <Shot caption={chapter.shotCaption} alt={chapter.shotAlt}><KanbanCloseUp lang={lang} label={chapter.shotAlt} /></Shot>
-                  : <Shot caption={chapter.shotCaption} alt={chapter.shotAlt}><div role="img" aria-label={chapter.shotAlt}><MissionControlMock lang={lang} /></div></Shot>}
+                  ? <Shot caption={chapter.shotCaption} alt={chapter.shotAlt}>{boardShot}</Shot>
+                  : <Shot caption={chapter.shotCaption} alt={chapter.shotAlt}><div role="img" aria-label={chapter.shotAlt}>{overviewShot}</div></Shot>}
               </div>
             ) : (
               intro

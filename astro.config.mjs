@@ -26,7 +26,9 @@ export default defineConfig({
   site: 'https://whagons.com',
   trailingSlash: 'never',
   build: { format: 'directory', inlineStylesheets: 'auto' },
-  integrations: [react(), mdx()],
+  // MDX as the old next-mdx-remote + remark-gfm pipeline rendered it: straight
+  // quotes, and code blocks left to the blog's own Pre component.
+  integrations: [react(), mdx({ smartypants: false, syntaxHighlight: false })],
   devToolbar: { enabled: false },
   vite: {
     // Separate caches let several dev servers run side by side.

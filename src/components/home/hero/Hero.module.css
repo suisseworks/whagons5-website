@@ -45,7 +45,6 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 30px;
   padding: 7px 14px 7px 11px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
@@ -72,7 +71,6 @@
 .title em { display: block; margin-top: 0.08em; color: var(--accent); font-style: normal; }
 .lead {
   max-width: 34em;
-  margin: 32px 0 0;
   color: rgba(246, 241, 231, 0.76);
   font-size: clamp(1.04rem, 0.96rem + 0.28vw, 1.2rem);
   line-height: 1.6;
@@ -301,9 +299,8 @@
 /* ── Phones: four tiles ───────────────────── */
 @media (max-width: 767px) {
   .hero { padding: 100px 16px 58px; }
-  .badge { margin-bottom: 22px; font-size: 0.66rem; }
+  .badge { font-size: 0.66rem; }
   .title { font-size: clamp(2.4rem, 10.4vw, 3.3rem); letter-spacing: -0.048em; }
-  .lead { margin-top: 20px; }
   .actions { margin-top: 26px; }
   .actions a { flex: 1 1 100%; }
   .stage { height: min(122vw, 540px); margin-top: 56px; }
@@ -316,6 +313,20 @@
   .pause { top: -40px; }
   .caption { left: 10px; bottom: 9px; font-size: 9.5px; }
 }
+
+/* ── Badge and lead margins ───────────────────
+   HomePage.module.css's `.page :where(p)` margin reset (on the home and hotel
+   pages) has the specificity of one class, so under Next.js stylesheet order
+   decided these margins: the reset won on the home page, which shows none,
+   and lost on the hotel page. Astro orders stylesheets differently, so both
+   results are set here, out of reach of the reset. */
+.copy .badge { margin: 0 0 30px; }
+.copy .lead { margin: 32px 0 0; }
+@media (max-width: 767px) {
+  .copy .badge { margin-bottom: 22px; }
+  .copy .lead { margin-top: 20px; }
+}
+[data-page='home'] .copy .badge, [data-page='home'] .copy .lead { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .card, .media, .media video, .sceneLayer, .sceneLayer > *, .primary, .secondary, .arrow { transition: none !important; }
