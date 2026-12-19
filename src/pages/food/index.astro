@@ -1,0 +1,1584 @@
+---
+// Whagons Food Safety: standalone landing page for https://food.whagons.com
+// (outreach domain whagonsfood.com forwards here). Self-contained: inline
+// CSS and vanilla JS, no site header/footer, no trackers. Prices, limits and
+// contact routing live in the CONFIG object at the top of the first <script>.
+// Product screenshots live in public/verticals/.
+import Wordmark from '../../components/verticals/Wordmark.astro';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/verticals/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/verticals/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#121110">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whagons Food Safety: floor logs and 1-click SQF / FSIS audit packs</title>
+<meta name="description" content="Offline shared-tablet PIN logs in English and Spanish, live CCP limit alerts with automatic CAPAs and lot holds, append-only records, and a 1-click SQF Ed 10 / BRCGS / FDA / FSIS audit pack. Built for food plants with 20 to 249 people.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://food.whagons.com/">
+<meta property="og:title" content="Whagons Food Safety: replace floor clipboards with a 1-click audit pack">
+<meta property="og:description" content="Shared-tablet PIN logs that work offline, live CCP limits with auto-CAPA and lot hold, a 7-day QA review queue, and 1-click SQF / FSIS audit packs. $399/month per plant founding pilot.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://food.whagons.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230A192F'/%3E%3Cpath fill='%23D2320C' d='M20 41c-3 0-6-1-8-3l-6-6c3-3 7-3 10 0l2 2c2 2 4 2 6 0l10-10c3-3 7-3 10 0L30 38c-3 2-6 3-10 3Z'/%3E%3Cpath fill='%23FFFFFF' d='M37 41c-3 0-6-1-8-3l-2-2 5-4 2 1c1 2 4 2 5 0l10-9c3-3 7-3 10 0L45 38c-2 2-5 3-8 3Z'/%3E%3C/svg%3E">
+<style is:inline>
+:root{--acc:#1D4ED8;--acc-h:#1E40AF;--acc-soft:#E3EAFD;--acc-ink:#1E3A8A;--acc-bright:#7DA2FF;--acc-bright-h:#A3BEFF;--acc-bright-ink:#0B1A3D}
+@font-face{font-family:'Instrument Sans';src:url('/verticals/fonts/instrument-sans-latin.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('/verticals/fonts/inter-latin.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('/verticals/fonts/jetbrains-mono-latin.woff2') format('woff2');font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Sans Fallback';src:local('Arial');ascent-override:93.97%;descent-override:24.22%;line-gap-override:0%;size-adjust:103.22%}
+@font-face{font-family:'Inter Fallback';src:local('Arial');ascent-override:89.79%;descent-override:22.36%;line-gap-override:0%;size-adjust:107.89%}
+@font-face{font-family:'JetBrains Mono Fallback';src:local('Arial');ascent-override:77.57%;descent-override:22.82%;line-gap-override:0%;size-adjust:131.49%}
+:root{
+  --night:#121110; --night-2:#1B1A18; --night-3:#252320;
+  --on-night:#F5F2EC; --on-night-2:rgba(245,242,236,.74); --on-night-3:rgba(245,242,236,.58);
+  --night-rule:rgba(245,242,236,.12);
+  --cream:#F5F1EA; --cream-2:#EDE6DA; --sand:#E4D9C8;
+  --paper:#FFFFFF;
+  --ink:#121110; --ink-2:#47443E; --ink-3:#66625A;
+  --rule:rgba(18,17,16,.11); --rule-2:rgba(18,17,16,.2);
+  --brand:#D2320C;
+  --ok:#047857; --ok-soft:#DDF3E9; --bad:#B42318; --bad-soft:#FDE7E4; --warn:#9A4507; --warn-soft:#FDF0D9; --warn-dot:#F59E0B;
+  --sans:'Instrument Sans','Instrument Sans Fallback',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --app:'Inter','Inter Fallback',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono','JetBrains Mono Fallback',ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+p,li{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+.tnum{font-variant-numeric:tabular-nums}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-64px;background:var(--paper);color:var(--ink);padding:12px 16px;border-radius:10px;z-index:100;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--acc-bright);outline-offset:2px}
+.light :focus-visible,main :focus-visible{outline-color:var(--acc)}
+.dark :focus-visible{outline-color:var(--acc-bright)}
+
+/* labels */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.eyebrow b{font-weight:500;color:var(--ink-3)}
+.dark .eyebrow{color:var(--acc-bright)}
+.dark .eyebrow b{color:var(--on-night-3)}
+.pill-label{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-night-2);border:1px solid var(--night-rule);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px}
+.pill-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc-bright);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc-bright) 25%,transparent)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:10px;border:1px solid transparent;font-family:var(--sans);font-weight:600;font-size:15.5px;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--acc);color:#fff}
+.btn-primary:hover{background:var(--acc-h)}
+.btn-ghost{background:var(--paper);border-color:var(--rule-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-bright{background:var(--acc-bright);color:var(--acc-bright-ink)}
+.btn-bright:hover{background:var(--acc-bright-h)}
+.btn-dark-ghost{background:rgba(255,255,255,.04);border-color:rgba(245,242,236,.24);color:var(--on-night)}
+.btn-dark-ghost:hover{border-color:var(--on-night);background:rgba(255,255,255,.08)}
+.btn-sm{min-height:40px;padding:9px 15px;font-size:14.5px}
+.btn .arr{transition:transform .2s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+@media (max-width:560px){.btn{white-space:normal;text-align:center}.hero-ctas .btn,.close-ctas .btn{flex:1 1 100%}}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(18,17,16,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--night-rule);color:var(--on-night)}
+.bar{display:flex;align-items:center;gap:24px;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.brand svg{width:112px;height:28px}
+.brand-label{font-weight:600;font-size:15px;padding-left:12px;border-left:1px solid var(--night-rule);color:var(--on-night)}
+.nav{display:flex;gap:28px;margin-left:auto;font-size:14.5px}
+.nav a{color:var(--on-night-2);text-decoration:none;padding:8px 0}
+.nav a:hover{color:var(--on-night)}
+.bar-right{display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;border:1px solid var(--night-rule);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;padding:6px 11px;border-radius:999px;font-family:var(--mono);font-size:12px;cursor:pointer;color:var(--on-night-2);min-width:40px;min-height:32px}
+.lang button[aria-pressed="true"]{background:var(--on-night);color:var(--night)}
+@media (max-width:960px){.nav{display:none}.bar-right{margin-left:auto}}
+@media (max-width:520px){.bar-cta{display:none}.brand svg{width:96px;height:24px}.brand-label{font-size:14px}}
+
+/* hero */
+.hero{position:relative;background:var(--night);color:var(--on-night);overflow:hidden;padding:88px 0 104px}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:900px;height:900px;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc-bright) 20%,transparent),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-200px;bottom:-380px;width:800px;height:700px;background:radial-gradient(closest-side,rgba(210,50,12,.16),transparent 70%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:64px;align-items:center}
+.hero h1{font-size:clamp(40px,5vw,66px);line-height:.98;letter-spacing:-.045em;font-weight:600;margin:22px 0 24px}
+.hero h1 .hl{color:var(--acc-bright);display:block}
+.hero .sub{font-size:18px;line-height:1.6;color:var(--on-night-2);max-width:54ch;margin-bottom:32px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--night-rule)}
+.facts li{display:flex;flex-direction:column;gap:2px}
+.facts strong{font-weight:600;font-size:15px;color:var(--on-night)}
+.facts span{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--on-night-3)}
+@media (max-width:1020px){.hero-grid{grid-template-columns:1fr;gap:56px}.hero{padding:64px 0 80px}}
+@media (max-width:560px){.hero{padding:44px 0 64px}.hero .sub{font-size:17px}.facts{flex-direction:column;gap:14px}}
+
+/* product UI (Inter) */
+.app{font-family:var(--app);color:#111827;background:#fff;border-radius:12px;font-size:13px;line-height:1.4;letter-spacing:-.005em}
+.app b{font-weight:600}
+.app small{display:block;color:#6B7280;font-size:12px}
+.av{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-size:11px;font-weight:600;color:#fff;flex-shrink:0}
+.st{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-ok{background:var(--ok-soft);color:var(--ok)}
+.st-bad{background:var(--bad-soft);color:var(--bad)}
+.st-warn{background:var(--warn-soft);color:var(--warn)}
+.st-idle{background:#F1F2F4;color:#4B5563}
+.st-acc{background:var(--acc-soft);color:var(--acc-ink)}
+
+/* hero art */
+.art{position:relative;padding:72px 0 40px 28px}
+.art .app-board{box-shadow:0 50px 100px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+.ab-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #EEF0F3}
+.ab-top .logo{width:22px;height:22px;border-radius:6px;background:var(--acc);display:grid;place-items:center}
+.ab-top .logo::after{content:"";width:9px;height:9px;border:2px solid #fff;border-radius:2px}
+.ab-top .ttl{font-weight:600;font-size:14px}
+.ab-top .meta{color:#6B7280;font-size:12px}
+.ab-top .live{margin-left:auto}
+.ab-kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #EEF0F3}
+.ab-kpis div{padding:12px 16px;border-right:1px solid #EEF0F3}
+.ab-kpis div:last-child{border-right:0}
+.ab-kpis small{font-size:11px}
+.ab-kpis b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.ab-kpis .bad b{color:var(--bad)}
+.ab-rows{list-style:none}
+.ab-rows li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #F1F2F4}
+.ab-rows li:last-child{border-bottom:0}
+.ab-rows li.alert{background:linear-gradient(90deg,#FEF3F2,#fff 70%);box-shadow:inset 3px 0 0 var(--bad)}
+.toast{position:absolute;left:0;bottom:0;width:min(330px,78%);font-family:var(--app);background:#fff;border-radius:12px;padding:14px 14px 14px 16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.04);display:grid;grid-template-columns:32px 1fr;gap:12px;color:#111827;font-size:13px;line-height:1.4}
+.toast .ic{width:32px;height:32px;border-radius:9px;background:var(--bad-soft);color:var(--bad);display:grid;place-items:center;font-weight:700}
+.toast b{font-weight:600;display:block}
+.toast small{color:#6B7280;font-size:12px;display:block;margin-bottom:10px}
+.toast .go{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#fff;border-radius:8px;padding:7px 11px;font-weight:600;font-size:12.5px}
+.score{position:absolute;right:-12px;top:0;width:210px;font-family:var(--app);background:#fff;color:#111827;border-radius:12px;padding:14px 16px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);font-size:12px}
+.score small{color:#6B7280;display:block}
+.score b{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em;margin:2px 0 8px}
+.score b i{font-style:normal;font-size:13px;color:var(--ok);margin-left:6px;letter-spacing:0}
+.score .sbar{height:6px;border-radius:3px;background:#EEF0F3;overflow:hidden}
+.score .sbar i{display:block;height:100%;width:100%;background:var(--ok);border-radius:3px}
+@media (max-width:1180px){.score{right:0}}
+@media (max-width:620px){
+  .art{padding:0 0 92px}
+  .score{display:none}
+  .toast{left:12px;right:12px;width:auto}
+  .ab-kpis{grid-template-columns:repeat(2,1fr)}
+  .ab-kpis div:nth-child(2){border-right:0}
+  .ab-kpis div:nth-child(-n+2){border-bottom:1px solid #EEF0F3}
+  .ab-top .meta{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .ab-rows li.alert .st-bad::before{animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .toast{animation:pop .7s .5s var(--ease) both}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+}
+
+/* sections */
+section{scroll-margin-top:72px}
+.sec{padding:112px 0}
+.sec-cream{background:var(--cream)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+.sec-head h2{font-size:clamp(32px,3.8vw,52px);letter-spacing:-.04em;line-height:1.02;margin-top:16px}
+.sec-head p{color:var(--ink-2);font-size:17.5px;line-height:1.6;max-width:52ch}
+.sec-head.solo{grid-template-columns:1fr}
+.sec-head p.eyebrow{font-size:12px;color:var(--acc);line-height:1.4}
+.dark .sec-head p.eyebrow,.dark p.eyebrow{color:var(--acc-bright)}
+@media (max-width:900px){.sec-head{grid-template-columns:1fr;margin-bottom:40px}.sec{padding:80px 0}}
+@media (max-width:560px){.sec{padding:64px 0}}
+
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start}
+.stage{background:var(--sand);border-radius:22px;padding:28px;position:relative}
+.screen{box-shadow:0 30px 60px -34px rgba(60,40,10,.45),0 0 0 1px rgba(0,0,0,.05);overflow:hidden;min-height:480px;display:grid;grid-template-rows:auto 1fr}
+.sc-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #EEF0F3;font-size:12.5px;color:#6B7280}
+.sc-top .crumb b{color:#111827}
+.sc-top .clock{white-space:nowrap;margin-left:auto;font-family:var(--mono);font-size:11.5px;color:#374151;background:#F3F4F6;border-radius:6px;padding:3px 8px}
+.sc-body{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:0}
+.sites{border-right:1px solid #EEF0F3;padding:10px 8px;background:#FAFAFB}
+.sites h4{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#9CA3AF;font-weight:600;padding:6px 8px}
+.sites ul{list-style:none}
+.sites li{display:grid;grid-template-columns:8px 1fr;gap:9px;align-items:start;padding:8px;border-radius:8px;font-size:12.5px}
+.sites li i{width:8px;height:8px;border-radius:50%;margin-top:5px;background:#D1D5DB}
+.sites li.ok i{background:#10B981}.sites li.warn i{background:#F59E0B}.sites li.bad i{background:#EF4444}.sites li.acc i{background:var(--acc)}
+.sites li.on{background:#fff;box-shadow:0 0 0 1px #E5E7EB}
+.sites li small{font-size:11.5px}
+.panel{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px;outline:none}
+.p-time{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--bad);display:flex;align-items:center;gap:8px}
+.p-time.okc{color:var(--ok)}.p-time.acc{color:var(--acc-ink)}
+.panel h3{font-family:var(--app);font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:#111827}
+.panel p{color:#4B5563;font-size:13.5px;line-height:1.55;max-width:56ch}
+.cands{display:grid;gap:8px}
+.cand{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid #E5E7EB;border-radius:10px}
+.cand.dim{opacity:.6}
+.cand.pick{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mgrid div{min-width:0;overflow-wrap:anywhere;border:1px solid #EEF0F3;border-radius:10px;padding:10px 12px;background:#FAFAFB}
+.mgrid small{font-size:11px}
+.mgrid b{display:block;font-size:13.5px;margin-top:2px}
+.checks{list-style:none;display:grid;border:1px solid #EEF0F3;border-radius:10px;overflow:hidden}
+.checks li{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:9px 12px;border-bottom:1px solid #F1F2F4;font-size:13px}
+.checks li:last-child{border-bottom:0}
+.checks li .ck{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:#10B981;margin-top:1px}
+.checks li.fail{background:#FFFBFA}
+.checks li.fail .ck{background:#EF4444}
+.checks li small{margin-top:2px}
+.scores{display:flex;gap:8px;flex-wrap:wrap}
+.scores span{display:inline-flex;gap:8px;align-items:baseline;border:1px solid #EEF0F3;border-radius:10px;padding:8px 12px;font-size:12px;color:#6B7280}
+.scores b{font-size:15px;color:#111827}
+.mini-rep{border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px;display:grid;gap:10px;background:linear-gradient(#fff,#FAFAFB)}
+.mini-rep .row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:#4B5563;border-bottom:1px dashed #E5E7EB;padding-bottom:8px}
+.mini-rep .row:last-child{border-bottom:0;padding-bottom:0}
+.mini-rep .row b{color:#111827}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.abtn{font-family:var(--app);display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:9px 14px;border-radius:9px;border:1px solid transparent;font-size:13.5px;font-weight:600;cursor:pointer;background:var(--acc);color:#fff}
+.abtn:hover{background:var(--acc-h)}
+.abtn.sec2{background:#fff;color:#111827;border-color:#D1D5DB}
+.abtn.sec2:hover{border-color:#111827}
+.capchip{position:absolute;left:44px;bottom:44px;display:inline-flex;align-items:center;gap:10px;background:var(--night);color:var(--on-night);font-size:13px;border-radius:9px;padding:9px 13px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);pointer-events:none}
+.capchip span{font-family:var(--mono);font-size:11.5px;color:var(--acc-bright)}
+.stage-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.steps{list-style:none;display:grid;gap:4px;counter-reset:s}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;width:100%;padding:18px 18px 18px 16px;border-radius:12px;border-left:2px solid transparent;transition:background-color .25s var(--ease)}
+.steps button:hover{background:rgba(18,17,16,.04)}
+.steps button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.steps .n{font-family:var(--mono);font-size:12px;color:var(--ink-3);padding-top:4px}
+.steps b{hyphens:auto;overflow-wrap:break-word;font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--ink-3)}
+.steps span.d{grid-column:2;font-size:15px;color:var(--ink-3);line-height:1.5;display:none}
+.steps button[aria-current="step"]{background:var(--paper);box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 30px -20px rgba(60,40,10,.4)}
+.steps button[aria-current="step"] .n{color:var(--acc)}
+.steps button[aria-current="step"] b{color:var(--ink)}
+.steps button[aria-current="step"] span.d{display:block;color:var(--ink-2)}
+.steps button.done b{color:var(--ink-2)}
+.steps button.done .n::after{content:" ✓";color:var(--ok)}
+.demo-note{margin-top:20px;padding:14px 16px;border:1px dashed var(--rule-2);border-radius:12px;font-size:14px;color:var(--ink-2)}
+.demo > *{min-width:0}
+@media (max-width:1020px){.demo{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps span.d{display:none!important}}
+@media (max-width:720px){
+  .stage{padding:12px;border-radius:16px}
+  .sc-body{grid-template-columns:1fr}
+  .sites{display:none}
+  .screen{min-height:0}
+  .panel{padding:18px 16px}
+  .capchip{display:none}
+  .mgrid{grid-template-columns:1fr 1fr}
+  .steps button{padding:12px}
+  .steps b{font-size:15.5px}
+}
+@media (prefers-reduced-motion:no-preference){.panel > *{animation:rise .45s var(--ease) both}.panel > *:nth-child(2){animation-delay:.04s}.panel > *:nth-child(3){animation-delay:.08s}.panel > *:nth-child(4){animation-delay:.12s}.panel > *:nth-child(5){animation-delay:.16s}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+.trail{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.trail div{border:1px solid #EEF0F3;border-left:3px solid #EF4444;border-radius:10px;padding:10px 12px;background:#FFFBFA}
+.trail div.v2{border-left-color:#10B981;background:#F6FEF9}
+.trail small{font-size:11px}
+.trail b{display:block;font-size:20px;letter-spacing:-.02em;margin:2px 0}
+.read{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border:1px solid #EEF0F3;border-radius:12px;padding:14px 16px;background:#FAFAFB}
+.read b{font-size:34px;letter-spacing:-.03em;line-height:1}
+.read.bad{border-color:#FCA5A5;background:#FEF3F2}
+.read.bad b{color:var(--bad)}
+@media (max-width:420px){.trail{grid-template-columns:1fr}}
+
+/* dark band */
+.dark{background:var(--night);color:var(--on-night)}
+.dark .sec-head p{color:var(--on-night-2)}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.plan{background:var(--paper);border:1px solid var(--rule);border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+.plan-bar{display:flex;justify-content:space-between;gap:12px;padding:16px 28px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--rule)}
+.plan-body{padding:28px 28px 32px;display:flex;flex-direction:column;flex:1}
+.plan-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.plan h3{font-size:24px;letter-spacing:-.03em}
+.plan .who{color:var(--ink-3);font-size:15px;margin-bottom:24px}
+.price{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.price b{font-size:64px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.price span{color:var(--ink-3);font-size:15px}
+.price-text{font-size:44px!important}
+.plan .limits{font-size:14.5px;color:var(--ink-2);margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.ticks{list-style:none;display:grid;gap:12px;font-size:15.5px;color:var(--ink-2);margin-bottom:32px}
+.ticks li{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}
+.ticks li::before{content:"";width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--acc-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.9' fill='none' stroke='%23121110' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.plan.feat{background:var(--night);color:var(--on-night);border-color:var(--night)}
+.plan.feat .plan-bar{color:var(--acc-bright);border-bottom-color:var(--night-rule)}
+.plan.feat .plan-bar span:last-child{color:var(--on-night-3)}
+.plan.feat .who,.plan.feat .price span{color:var(--on-night-3)}
+.plan.feat .limits{color:var(--on-night-2);border-bottom-color:var(--night-rule)}
+.plan.feat .ticks{color:var(--on-night-2)}
+.plan.feat .ticks li::before{background-color:color-mix(in srgb,var(--acc-bright) 22%,transparent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.9' fill='none' stroke='%23F5F2EC' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.plan.feat .btn-primary{background:var(--acc-bright);color:var(--acc-bright-ink)}
+.plan.feat .btn-primary:hover{background:var(--acc-bright-h)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.plan.feat .badge{background:color-mix(in srgb,var(--acc-bright) 18%,transparent);color:var(--acc-bright)}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:40px;padding-top:32px;border-top:1px solid var(--rule)}
+.terms h3{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.terms ul{list-style:none;display:grid;gap:10px;color:var(--ink-2);font-size:15.5px}
+.terms li{padding-left:18px;position:relative}
+.terms li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--ink-3)}
+@media (max-width:860px){.plans,.terms{grid-template-columns:1fr}}
+@media (max-width:420px){.price b{font-size:52px}.plan-bar,.plan-body{padding-left:20px;padding-right:20px}}
+
+/* fit */
+.fit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+.fit-panel{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:32px}
+.result-panel{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:32px;position:sticky;top:88px}
+.result-panel:has(.r-empty){background:transparent;border:1px dashed var(--rule-2)}
+.field{display:grid;gap:7px;margin-bottom:20px}
+.field label,.legend{font-weight:600;font-size:15px;color:var(--ink)}
+.field .hint{font-size:13.5px;color:var(--ink-3)}
+.field input[type=number],.field input[type=text]{width:100%;min-height:50px;border:1px solid var(--rule-2);border-radius:10px;padding:12px 14px;background:var(--paper);font-size:16px;color:var(--ink)}
+.field input:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 4px var(--acc-soft)}
+.field input[aria-invalid="true"]{border-color:var(--bad)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check-row{display:flex;gap:12px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);cursor:pointer;margin-bottom:20px}
+.check-row input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex-shrink:0}
+.check-row b{display:block;font-weight:600;font-size:15px}
+.check-row span span{display:block;font-size:13.5px;color:var(--ink-3);margin-top:2px}
+.optional .legend{display:block;font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.err{color:var(--bad);font-size:14px;font-weight:600;min-height:1.2em}
+.result-panel h3{font-size:30px;letter-spacing:-.035em;margin-bottom:6px}
+.result-panel .r-price{font-size:16px;color:var(--ink-2);margin-bottom:14px}
+.result-panel .r-why{font-size:15px;color:var(--ink-2);margin-bottom:20px}
+.result-panel .ticks{font-size:15px;margin-bottom:24px}
+.r-actions{display:flex;flex-wrap:wrap;gap:10px}
+.r-note{font-size:13.5px;color:var(--ink-3);margin-top:14px}
+.r-empty{color:var(--ink-3);font-size:16px}
+.r-custom h3{color:var(--warn)}
+.copied{font-size:14px;color:var(--ok);font-weight:600;min-height:1.3em;margin-top:10px}
+@media (max-width:860px){.fit{grid-template-columns:1fr}.result-panel{position:static}}
+@media (max-width:440px){.row2{grid-template-columns:1fr}.fit-panel,.result-panel{padding:22px}}
+
+/* faq */
+.faq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.faq-wrap .sec-head{display:block;margin:0;position:sticky;top:96px}
+.faq{border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:600;font-size:18px;letter-spacing:-.015em;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:20px;font-weight:400;color:var(--ink-3);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq .a{padding:0 0 24px;color:var(--ink-2);font-size:16px;line-height:1.65;max-width:62ch}
+.faq .a .btn{margin-top:14px}
+@media (max-width:900px){.faq-wrap{grid-template-columns:1fr;gap:32px}.faq-wrap .sec-head{position:static}}
+
+/* close + footer */
+.close-band{position:relative;overflow:hidden;background:var(--night);color:var(--on-night);padding:112px 0}
+.close-band::before{content:"";position:absolute;right:-200px;top:-300px;width:800px;height:800px;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc-bright) 18%,transparent),transparent 70%)}
+.close-inner{position:relative;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between}
+.close-band h2{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.045em;line-height:1;max-width:16ch;margin-bottom:16px}
+.close-band p{color:var(--on-night-2);font-size:17px}
+.close-ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:560px){.close-band{padding:72px 0}}
+footer{padding:28px 0 36px;font-size:14px;color:var(--on-night-3);background:var(--night);border-top:1px solid var(--night-rule)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.foot a{color:var(--on-night-2)}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+
+/* dialogs */
+dialog{border:0;padding:0;border-radius:18px;max-width:min(760px,calc(100vw - 24px));width:100%;max-height:calc(100vh - 32px);box-shadow:0 40px 100px rgba(0,0,0,.45);color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:rgba(18,17,16,.66);backdrop-filter:blur(3px)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper);z-index:1}
+.dlg-head h2{font-size:21px;letter-spacing:-.03em}
+.dlg-body{padding:24px}
+.dlg-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:16px 24px;border-top:1px solid var(--rule);background:var(--cream);position:sticky;bottom:0}
+.x{border:1px solid var(--rule-2);background:var(--paper);width:40px;height:40px;border-radius:999px;cursor:pointer;font-size:20px;line-height:1;flex-shrink:0}
+.illus{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;background:var(--warn-soft);color:#7C2D12;border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:20px}
+.illus strong{white-space:nowrap}
+.rep-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.rep-head .brand svg{width:100px;height:25px}
+.rep-head .brand-label{color:var(--ink);border-left-color:var(--rule-2)}
+.rep-head h3{font-size:22px;margin-top:12px}
+.rep-head .meta{text-align:right;font-size:13.5px;color:var(--ink-3)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:22px}
+.kv div{padding:12px 14px;border-bottom:1px solid var(--rule);font-size:14.5px}
+.kv div:nth-last-child(-n+2){border-bottom:0}
+.kv div:nth-child(odd){border-right:1px solid var(--rule)}
+.kv dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.kv dd{margin:3px 0 0;font-weight:600}
+.kv dl{margin:0}
+.rep h4{font-size:15px;margin:24px 0 10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{text-align:left;padding:12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.tbl td:last-child,.tbl th:last-child{text-align:right}
+.tbl-wrap{overflow-x:auto}
+.bundle{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper)}
+.bundle-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:var(--cream);border-bottom:1px solid var(--rule)}
+.bundle-zip{font-family:var(--mono);font-size:13px;word-break:break-all}
+.bundle-badge{display:inline-flex;padding:4px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:12px;font-weight:600;white-space:nowrap}
+.bundle-list{list-style:none}
+.bundle-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.bundle-row:last-child{border-bottom:0}
+.ftype{display:inline-flex;justify-content:center;font-family:var(--mono);font-size:10.5px;padding:4px 6px;border-radius:5px;text-transform:uppercase;background:var(--cream-2);color:var(--ink-2)}
+.ft-csv{background:var(--acc-soft);color:var(--acc-ink)}
+.ft-dir{background:var(--warn-soft);color:var(--warn)}
+.bundle-file{font-family:var(--mono);font-size:13px;word-break:break-word;display:block}
+.bundle-desc{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin-top:2px;display:block}
+.bundle-perm{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--cream);font-size:13.5px;color:var(--ink-2);line-height:1.5}
+@media (max-width:560px){.kv{grid-template-columns:1fr}.kv div:nth-child(odd){border-right:0}.kv div:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}.kv div:last-child{border-bottom:0}.rep-head .meta{text-align:left}.dlg-body{padding:18px}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{
+  body > :not(dialog[open]){display:none!important}
+  body{background:#fff}
+  dialog[open]{position:static;display:block;max-width:none;width:auto;max-height:none;box-shadow:none;border:0;border-radius:0;overflow:visible}
+  dialog::backdrop{display:none}
+  .dlg-head,.dlg-foot{position:static}
+  .no-print{display:none!important}
+}
+
+/* compliance / proof band */
+.ca-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;margin-bottom:64px}
+.ca-top h2{font-size:clamp(32px,3.8vw,50px);letter-spacing:-.04em;line-height:1.02;margin:16px 0 18px}
+.ca-top p.lead{color:var(--on-night-2);font-size:17.5px;line-height:1.6;max-width:52ch;margin-bottom:28px}
+.shot{margin:0}
+.shot-frame{background:var(--night-3);border-radius:18px;padding:12px;box-shadow:0 0 0 1px var(--night-rule),0 50px 90px -40px rgba(0,0,0,.8)}
+.shot-frame img{width:100%;height:auto;border-radius:9px}
+.shot figcaption{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--on-night-3)}
+.ca-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--night-rule)}
+.ca-item{padding:28px 24px 8px 0;display:flex;flex-direction:column;gap:10px}
+.ca-item + .ca-item{padding-left:24px;border-left:1px solid var(--night-rule)}
+.ca-item h3{font-size:18px;letter-spacing:-.02em;line-height:1.25}
+.ca-item p{font-size:15px;line-height:1.55;color:var(--on-night-2)}
+.ca-stat{margin-top:auto;padding-top:18px}
+.ca-stat b{display:block;font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.ca-stat span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--on-night-3);margin-top:6px}
+.meter{height:4px;border-radius:2px;background:var(--night-rule);margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc-bright);border-radius:2px}
+.meter.amber i{background:var(--warn-dot)}
+.ca-note{font-size:15px;color:var(--on-night-2);line-height:1.55;max-width:56ch}
+.ca-legal{margin-top:12px;font-size:13px;color:var(--on-night-3);max-width:60ch}
+.ca-actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:1020px){.ca-top{grid-template-columns:1fr;gap:40px}.ca-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ca-item:nth-child(3){padding-left:0;border-left:0}.ca-item:nth-child(n+3){border-top:1px solid var(--night-rule)}}
+@media (max-width:600px){.ca-grid{grid-template-columns:1fr}.ca-item,.ca-item + .ca-item{padding:24px 0 8px;border-left:0}.ca-item + .ca-item{border-top:1px solid var(--night-rule)}}
+
+/* setup */
+.setup{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:su}
+.setup li{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:28px 28px 30px;counter-increment:su;display:flex;flex-direction:column}
+.setup li::before{content:"0" counter(su);font-family:var(--mono);font-size:12px;color:var(--acc);margin-bottom:40px}
+.setup h3{font-size:22px;letter-spacing:-.03em;margin-bottom:10px}
+.setup p{color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.setup .step-meta{margin-top:auto;padding-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+@media (max-width:860px){.setup{grid-template-columns:1fr}.setup li::before{margin-bottom:20px}}
+
+/* food: hero pilot note */
+.pilot{display:flex;gap:12px;align-items:flex-start;margin-top:36px;padding:16px 18px;border:1px solid var(--night-rule);border-radius:14px;background:rgba(255,255,255,.03);font-size:14.5px;line-height:1.55;color:var(--on-night-2);max-width:60ch}
+.pilot-dot{width:8px;height:8px;border-radius:50%;background:var(--warn-dot);margin-top:7px;flex-shrink:0;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+/* kiosk hero art */
+.k-op{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #EEF0F3}
+.k-op .ok{margin-left:auto}
+.k-read{padding:16px;border-bottom:1px solid #EEF0F3;display:grid;gap:10px}
+.k-read .lbl b{font-size:14px}
+.k-read .num{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#FEF3F2;border:1px solid #FCA5A5;border-radius:12px;padding:12px 14px}
+.k-read .num b{font-size:34px;letter-spacing:-.03em;color:var(--bad);line-height:1}
+.k-read .num small{color:#7F1D1D}
+.ab-rows .tm{font-family:var(--mono);font-size:11px;color:#6B7280;width:44px}
+.kiosk .ab-rows li{grid-template-columns:44px minmax(0,1fr) auto}
+/* modules */
+.mods-ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:md}
+.mod{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:28px 28px 30px;display:flex;flex-direction:column;gap:10px;counter-increment:md}
+.mod::before{content:"0" counter(md);font-family:var(--mono);font-size:12px;color:var(--acc);margin-bottom:22px}
+.mod h3{font-size:21px;letter-spacing:-.025em}
+.mod-sub{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.mod p:not(.mod-sub){color:var(--ink-2);font-size:15.5px;line-height:1.58}
+.mod .btn{align-self:flex-start;margin-top:auto}
+@media (max-width:980px){.mods-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.mods-ledger{grid-template-columns:1fr}}
+/* comparison */
+.cmp-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--rule);background:var(--paper)}
+.cmp{width:100%;border-collapse:collapse;min-width:720px;font-size:15px}
+.cmp th,.cmp td{padding:18px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.cmp thead th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.cmp tbody th{font-weight:600;width:19%}
+.cmp td{color:var(--ink-2)}
+.cmp .us{background:var(--night);color:var(--on-night);font-weight:500}
+.cmp thead .us{color:var(--acc-bright)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp tbody tr:not(:last-child) .us{border-bottom-color:var(--night-rule)}
+@media (max-width:760px){
+  .cmp{min-width:0}
+  .cmp thead{display:none}
+  .cmp tr{display:block;border-bottom:1px solid var(--rule);padding:10px 0}
+  .cmp tr:last-child{border-bottom:0}
+  .cmp tbody th,.cmp td{display:block;width:auto;border:0;padding:8px 18px}
+  .cmp tbody th{padding-top:12px;font-size:16px}
+  .cmp td::before{content:attr(data-h);display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+  .cmp td.us{border-radius:12px;margin:6px 14px 10px;padding:12px 14px}
+  .cmp td.us::before{color:var(--acc-bright)}
+}
+/* fit: framework chips + extras */
+.fw{border:0;padding:0;margin:0 0 20px}
+.fw .legend{display:block;margin-bottom:10px}
+.fw-grid{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--rule-2);border-radius:999px;font-size:14.5px;font-weight:600;cursor:pointer;background:var(--paper);min-height:42px}
+.chip input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+.chip:has(input:checked){border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
+.check-row + .check-row{border-top:0;margin-top:-20px}
+.r-sub{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:8px 0 10px}
+.r-warn{font-size:14px;color:#7C2D12;background:var(--warn-soft);border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.refs span{display:block;white-space:nowrap;font-family:var(--mono);font-size:12px}
+.btn-on-dark{background:var(--acc-bright);color:var(--acc-bright-ink)}
+.btn-on-dark:hover{background:var(--acc-bright-h)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Whagons Food Safety home">
+      <Wordmark width={112} height={28} />
+      <span class="brand-label" data-i18n="brandLabel">Food Safety</span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#demo" data-i18n="navDemo">See it work</a>
+      <a href="#modules" data-i18n="navMods">6 compliance modules</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+    </nav>
+    <div class="bar-right">
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+      </div>
+      <a class="btn btn-bright btn-sm bar-cta" href="#fit" data-i18n="ctaFit">Check plant fit</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="pill-label" data-i18n="kicker">For food plants with 20 to 249 staff</p>
+      <h1 data-i18n="h1">Replace floor clipboards <span class="hl">with a 1-click audit pack.</span></h1>
+      <p class="sub" data-i18n="sub">Operators log checks on a shared tablet with a 4-digit PIN, in English or Spanish, even when Wi-Fi drops in cold rooms. A reading outside a critical limit opens a corrective action and holds the lot. Signed records cannot be overwritten, and QA signs off from a 7-day review queue.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-bright" href="#fit"><span data-i18n="ctaWalkShort">Request a walkthrough</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-dark-ghost" href="#demo" data-i18n="ctaDemo">See a deviation handled</a>
+      </div>
+      <p class="pilot"><span class="pilot-dot" aria-hidden="true"></span><span data-i18n="pilot">Founding plant pilot for independent plants, co-packers, and USDA FSIS facilities with 20 to 249 staff. The offline forms, tasks, training, and export engine underneath it already run in Whagons today.</span></p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="app app-board kiosk">
+        <div class="ab-top"><span class="logo"></span><span class="ttl" data-i18n="haT">Line 2 · Shared tablet</span><span class="meta" data-i18n="haM">Raw poultry pack</span></div>
+        <div class="k-op"><span class="av" style="background:#7C3AED">MM</span><div><b>Maria M.</b><small data-i18n="haOp">Line lead · signed in with PIN</small></div><span class="st st-ok ok" data-i18n="haSync">Offline ready</span></div>
+        <div class="k-read">
+          <div class="lbl"><b data-i18n="haCcp">CCP-2 · Internal cook temperature</b><small>LOT-2026-1218-B · Probe T-04</small></div>
+          <div class="num tnum"><b>158.4 °F</b><small data-i18n="haLim">Critical limit ≥ 165.0 °F<br>6.6 °F below · lot held</small></div>
+        </div>
+        <ul class="ab-rows tnum">
+          <li><span class="tm">05:30</span><div><b data-i18n="haS1">Pre-op sanitation</b><small data-i18n="haS1m">Swab and visual cleared</small></div><span class="st st-ok" data-i18n="haPass">Pass</span></li>
+          <li><span class="tm">05:45</span><div><b data-i18n="haS2">Allergen verification</b><small data-i18n="haS2m">No changeover needed</small></div><span class="st st-ok" data-i18n="haPass">Pass</span></li>
+          <li class="alert"><span class="tm">06:42</span><div><b data-i18n="haS3">CCP-2 cook temp (v1)</b><small data-i18n="haS3m">158.4 °F · locked</small></div><span class="st st-bad" data-i18n="haDev">Deviation</span></li>
+          <li><span class="tm">08:00</span><div><b data-i18n="haS4">CCP-1 metal detector</b><small>Fe 1.5 · Non-Fe 2.0 · SS 2.5 mm</small></div><span class="st st-idle" data-i18n="haSched">Scheduled</span></li>
+        </ul>
+      </div>
+      <div class="score"><small data-i18n="haScT">Records locked this week</small><b class="tnum">142<i data-i18n="haScI">audit-ready</i></b><div class="sbar"><i></i></div></div>
+      <div class="toast"><span class="ic">!</span><div><b data-i18n="haToT">Lot on hold · CAPA #412 opened</b><small data-i18n="haToM">LOT-2026-1218-B · 480 cases blocked</small><span class="go" data-i18n="haToB">Routed to Elena C. (QA) →</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-cream" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-i18n="demoEye">Interactive example</p><h2 id="demo-h" data-i18n="demoH">Follow one failed cook temperature from the line to release</h2></div>
+      <p data-i18n="demoP">Click through four steps on a fictional plant. The people, lots and readings are made up; the controls are how the founding pilot works.</p>
+    </div>
+    <div class="demo">
+      <div>
+        <div class="stage">
+          <div class="app screen">
+            <div class="sc-top"><span class="crumb"><span data-i18n="crumbA">Valley Fresh Foods</span> › <b data-i18n="crumbB">Line 2 · Raw poultry</b></span><span class="clock tnum" id="d-clock">06:42 AM</span></div>
+            <div class="sc-body">
+              <aside class="sites"><h4 data-i18n="sitesLabel">Lines today</h4><ul id="d-sites"></ul></aside>
+              <div class="panel" id="d-panel" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-foot"><span data-i18n="illusFoot">Illustrative example · fictional plant</span><span id="d-count" class="tnum">01 / 04</span></div>
+      </div>
+      <div>
+        <ol class="steps" id="d-steps">
+          <li><button type="button" data-go="1"><span class="n">01</span><b data-i18n="st1">Reading logged on the line</b><span class="d" data-i18n="st1d">Operators sign in with a 4-digit PIN on a shared tablet, even offline in cold rooms.</span></button></li>
+          <li><button type="button" data-go="2"><span class="n">02</span><b data-i18n="st2">Lot held automatically</b><span class="d" data-i18n="st2d">A reading outside the critical limit locks the record, holds the lot and opens a corrective action.</span></button></li>
+          <li><button type="button" data-go="3"><span class="n">03</span><b data-i18n="st3">Re-cook, history kept</b><span class="d" data-i18n="st3d">The fix is saved as a new version. The failed reading stays visible to QA and auditors.</span></button></li>
+          <li><button type="button" data-go="4"><span class="n">04</span><b data-i18n="st4">Two-person release</b><span class="d" data-i18n="st4d">Someone other than the operator signs the release, and the whole trail goes into the audit pack.</span></button></li>
+        </ol>
+        <p class="demo-note" data-i18n="demoNote">Switch to ES at the top to run it in Spanish. Floor crews see the same tablet screens in their language.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec sec-cream" id="modules" aria-labelledby="mod-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-i18n="modEye">What the pilot includes</p><h2 id="mod-h" data-i18n="modH">Six compliance modules, from floor check to auditor pack</h2></div>
+      <p data-i18n="modP">Each module replaces a paper binder or manual verification step your QA team manages today.</p>
+    </div>
+    <div class="mods-ledger">
+      <article class="mod">
+        <h3 data-i18n="m1h">Shared-tablet floor kiosk</h3>
+        <p class="mod-sub" data-i18n="m1s">PIN · offline · EN/ES</p>
+        <p data-i18n="m1p">Operators switch with a 4-digit PIN on the line tablet. Every entry stamps the exact event time and worker name, working offline in cold and washdown rooms without worker email addresses.</p>
+      </article>
+      <article class="mod">
+        <h3 data-i18n="m2h">Live CCP limits &amp; auto-CAPA</h3>
+        <p class="mod-sub" data-i18n="m2s">Pre-op · temp/pH · metal · allergen · receiving</p>
+        <p data-i18n="m2p">Configure numeric min and max limits on every check. A reading outside the critical limit opens a corrective action immediately and prompts a lot hold.</p>
+      </article>
+      <article class="mod">
+        <h3 data-i18n="m3h">Append-only records &amp; amendments</h3>
+        <p class="mod-sub">21 CFR 117.305 · 9 CFR 417.5</p>
+        <p data-i18n="m3p">Signed floor checks stay permanently locked. An amendment preserves the original value alongside the new value, reason, worker, and timestamp.</p>
+      </article>
+      <article class="mod">
+        <h3 data-i18n="m4h">QA / PCQI 7-day review queue</h3>
+        <p class="mod-sub" data-i18n="m4s">Single sign-off inbox · 7-day SLA</p>
+        <p data-i18n="m4p">Every unsigned record sits in one queue with a live 7-working-day countdown: amber at day 5 and overdue at day 7. Verify one record or a full shift batch at once.</p>
+      </article>
+      <article class="mod">
+        <h3 data-i18n="m5h">Lot hold &amp; two-person release</h3>
+        <p class="mod-sub" data-i18n="m5s">Running → On hold → Pending QA → Released</p>
+        <p data-i18n="m5p">Track every lot across production and QA verification. The operator who logged a floor check is blocked from releasing that same lot for shipment.</p>
+      </article>
+      <article class="mod">
+        <h3 data-i18n="m6h">1-click audit pack (.zip)</h3>
+        <p class="mod-sub">SQF Ed 10 · BRCGS · FDA · FSIS</p>
+        <p data-i18n="m6p">Daily logs, closed CAPAs, SOP acknowledgments, GMP and allergen training, and thermometer and metal-detector calibration status filtered by date, line, or lot.</p>
+        <button class="btn btn-ghost btn-sm" type="button" data-open-pack data-i18n="m6btn">Preview a sample audit pack</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="compare" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-i18n="cmpEye">Compared</p><h2 id="cmp-h" data-i18n="cmpH">Binders, enterprise suites, or software sized for your plant</h2></div>
+      <p data-i18n="cmpP">Mid-sized food plants face the same regulatory recordkeeping rules as mega-plants without the budget or IT team for a six-figure implementation.</p>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <caption class="sr-only" data-i18n="cmpCap">Comparison of paper binders, enterprise suites and Whagons Food Safety</caption>
+        <thead><tr><th scope="col"><span class="sr-only" data-i18n="cmpTopic">Topic</span></th><th scope="col" data-i18n="cP">Paper clipboards &amp; binders</th><th scope="col" data-i18n="cE">Enterprise suites ($50k+/yr)</th><th scope="col" class="us" data-i18n="cW">Whagons Food Safety</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="r1">Setup time</th><td data-i18n="r1p">Already on the floor, though every new form is built by hand</td><td data-i18n="r1e">Often a multi-month IT implementation project</td><td class="us" data-i18n="r1w">Starter pack for your framework so you can test Line 1 in days</td></tr>
+          <tr><th scope="row" data-i18n="r2">Floor operator login</th><td data-i18n="r2p">Handwritten initials on a sheet</td><td data-i18n="r2e">Usually named user accounts with corporate email</td><td class="us" data-i18n="r2w">4-digit PIN on a shared line tablet</td></tr>
+          <tr><th scope="row" data-i18n="r3">Cold and washdown rooms</th><td data-i18n="r3p">Works offline, though sheets get wet, smudged, or lost</td><td data-i18n="r3e">Depends on the vendor and facility Wi-Fi coverage</td><td class="us" data-i18n="r3w">Saves locally offline on the tablet and syncs when Wi-Fi returns</td></tr>
+          <tr><th scope="row" data-i18n="r4">Pre-audit preparation</th><td data-i18n="r4p">Days spent pulling, copying, and checking binders</td><td data-i18n="r4e">Reports available once custom configuration finishes</td><td class="us" data-i18n="r4w">1-click .zip pack filtered by date, line, or lot</td></tr>
+          <tr><th scope="row" data-i18n="r5">Pricing model</th><td data-i18n="r5p">Paper, binders, and QA staff hours</td><td data-i18n="r5e">Annual contract often paired with implementation fees</td><td class="us" data-i18n="r5w">Flat <span data-cfg="pilotPrice">$399</span>/month per plant with no operator seat fees</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-cream" id="pricing" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-i18n="prEye">Pricing</p><h2 id="pr-h" data-i18n="prH">One flat monthly price per plant regardless of shift count</h2></div>
+      <p data-i18n="prP">Every operator on the floor uses the shared line tablets with a PIN, so adding a second shift or seasonal workers never raises your invoice.</p>
+    </div>
+    <div class="plans">
+      <article class="plan feat">
+        <div class="plan-bar"><span data-i18n="p1barA">Founding plant pilot</span><span data-i18n="p1barB">1 facility · up to 4 lines</span></div>
+        <div class="plan-body">
+          <h3 data-i18n="p1h">Single-Plant Founding Pilot</h3>
+          <p class="who" data-i18n="p1who">One facility, up to <span data-cfg="maxLines">4</span> production lines</p>
+          <div class="price"><b class="tnum" data-cfg="pilotPrice">$399</b><span data-i18n="perPlant">/month per plant</span></div>
+          <p class="limits" data-i18n="p1lim">Unlimited shared-tablet floor operators</p>
+          <ul class="ticks">
+            <li data-i18n="p1a">All 6 compliance modules included</li>
+            <li data-i18n="p1b">QA / PCQI 7-day review queue</li>
+            <li data-i18n="p1c">Lot hold and two-person pre-shipment release</li>
+            <li data-i18n="p1d">1-click SQF Ed 10 / BRCGS / FDA / FSIS audit pack</li>
+            <li data-i18n="p1e">Starter pack for your framework and guided bilingual onboarding</li>
+          </ul>
+          <a class="btn btn-primary" href="#fit" data-i18n="ctaWalk">Request a founding plant walkthrough</a>
+        </div>
+      </article>
+      <article class="plan">
+        <div class="plan-bar"><span data-i18n="p2barA">Multi-line / multi-site</span><span data-i18n="p2barB">5+ lines or multiple plants</span></div>
+        <div class="plan-body">
+          <h3 data-i18n="p2h">Multi-Line / Multi-Site</h3>
+          <p class="who" data-i18n="p2who"><span data-cfg="customFromLines">5</span>+ lines or more than one facility</p>
+          <div class="price"><b class="price-text" data-i18n="p2price">Custom quote</b></div>
+          <p class="limits" data-i18n="p2lim">Typically <span data-cfg="customRange">$600–$800</span>/month per plant</p>
+          <ul class="ticks">
+            <li data-i18n="p2a">Everything included in the founding pilot</li>
+            <li data-i18n="p2b">Lines and check schedules configured to match your plant floor</li>
+            <li data-i18n="p2c">Unified QA review queue across facilities</li>
+          </ul>
+          <a class="btn btn-ghost" href="#fit" data-i18n="ctaFit">Check plant fit</a>
+        </div>
+      </article>
+    </div>
+    <div class="terms">
+      <div>
+        <h3 data-i18n="tH">Terms</h3>
+        <ul>
+          <li data-i18n="t1">No $20,000 implementation or onboarding fee</li>
+          <li data-i18n="t2">No per-floor-worker seat charges</li>
+          <li data-i18n="t3">Month to month throughout the founding pilot</li>
+          <li data-i18n="t4">Full first-month refund if Line 1 and the QA review workflow are not running cleanly</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="xH">Not included</h3>
+        <ul>
+          <li data-i18n="x1">ERP and accounting modules</li>
+          <li data-i18n="x2">Automated PLC or SCADA sensor wiring; readings are entered by hand or verified from calibrated instruments today</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fit" aria-labelledby="fit-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-i18n="fitEye">Plant check</p><h2 id="fit-h" data-i18n="fitH">Check plant fit and audit scope</h2></div>
+      <p data-i18n="fitP">Enter your facility's line count, headcount, and audit frameworks to see your tier and starter pack scope, then prepare a pre-filled email to Gabriel. No payment is taken on this page.</p>
+    </div>
+    <div class="fit">
+      <form class="fit-panel" id="fit-form" novalidate>
+        <div class="row2">
+          <div class="field">
+            <label for="f-lines" data-i18n="fLines">Production lines</label>
+            <input id="f-lines" type="number" inputmode="numeric" min="1" max="99" step="1" aria-describedby="f-lines-h">
+            <span class="hint" id="f-lines-h" data-i18n="fLinesH">Lines with their own checks</span>
+          </div>
+          <div class="field">
+            <label for="f-heads" data-i18n="fHeads">Plant headcount</label>
+            <input id="f-heads" type="number" inputmode="numeric" min="1" max="9999" step="1" aria-describedby="f-heads-h">
+            <span class="hint" id="f-heads-h" data-i18n="fHeadsH">All staff at this facility</span>
+          </div>
+        </div>
+        <fieldset class="fw">
+          <legend class="legend" data-i18n="fFw">Audit frameworks</legend>
+          <div class="fw-grid">
+            <label class="chip"><input type="checkbox" id="fw-sqf" value="sqf"><span>SQF Edition 10</span></label>
+            <label class="chip"><input type="checkbox" id="fw-brc" value="brc"><span>BRCGS</span></label>
+            <label class="chip"><input type="checkbox" id="fw-primus" value="primus"><span>PrimusGFS</span></label>
+            <label class="chip"><input type="checkbox" id="fw-fsis" value="fsis"><span data-i18n="fwFsis">USDA FSIS (meat/poultry)</span></label>
+            <label class="chip"><input type="checkbox" id="fw-fda" value="fda"><span>FDA 21 CFR 117</span></label>
+          </div>
+        </fieldset>
+        <label class="check-row" for="f-multi">
+          <input id="f-multi" type="checkbox">
+          <span><b data-i18n="fMulti">We operate more than one facility</b><span data-i18n="fMultiH">Multi-site operations receive a custom per-plant quote</span></span>
+        </label>
+        <label class="check-row" for="f-bi">
+          <input id="f-bi" type="checkbox" checked>
+          <span><b data-i18n="fBi">Our floor crew works in English and Spanish</b><span data-i18n="fBiH">Kiosk forms and SOPs configured in both languages</span></span>
+        </label>
+        <div class="optional">
+          <span class="legend" data-i18n="fOpt">Optional details to pre-fill the email</span>
+          <div class="row2">
+            <div class="field"><label for="f-company" data-i18n="fCompany">Plant or company</label><input id="f-company" type="text" autocomplete="organization"></div>
+            <div class="field"><label for="f-name" data-i18n="fName">Your name and role</label><input id="f-name" type="text" autocomplete="name"></div>
+          </div>
+        </div>
+        <p class="err" id="fit-err" role="alert"></p>
+      </form>
+      <div class="result-panel" id="fit-result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-cream" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-i18n="faqEye">FAQ</p><h2 id="faq-h" data-i18n="faqH">Questions QA managers ask us</h2></div></div>
+    <div class="faq">
+      <details><summary data-i18n="q1">Do floor workers need company email addresses or personal phones?</summary><div class="a" data-i18n="a1">Floor operators use shared tablets mounted on the line and switch sessions with a 4-digit PIN in English or Spanish, without personal phones or company email accounts.</div></details>
+      <details><summary data-i18n="q2">What happens when Wi-Fi drops in cold storage or washdown areas?</summary><div class="a" data-i18n="a2">Checks save locally on the tablet with the exact event timestamp and synchronize automatically once the wireless connection returns.</div></details>
+      <details><summary data-i18n="q3">Can an operator quietly overwrite a failed temperature reading?</summary><div class="a" data-i18n="a3">Signed records are append-only and cannot be overwritten. Any amendment stores the original reading beside the revised value, along with the reason, operator name, and timestamp.</div></details>
+      <details><summary data-i18n="q4">How does two-person pre-shipment release work?</summary><div class="a" data-i18n="a4">Whagons blocks the person who logged a lot's floor check from signing off as the QA releaser, requiring a second authorized person to co-sign and release the lot.</div></details>
+      <details><summary data-i18n="q5">How long does plant setup take?</summary><div class="a" data-i18n="a5">We seed a starter pack mapped to your audit framework (SQF Ed 10, BRCGS, FDA 21 CFR 117, or USDA FSIS) so your QA team can test Line 1 within days instead of running a 6-month IT rollout.</div></details>
+      <details><summary data-i18n="q6">What is outside the scope of Whagons Food Safety?</summary><div class="a" data-i18n="a6">ERP, accounting, and automated PLC or SCADA sensor wiring are not included. Today readings are entered on the line tablet or verified with calibrated probes and detectors.</div></details>
+      <details><summary data-i18n="q7">Is this already running in other facilities?</summary><div class="a" data-i18n="a7">The underlying Whagons platform (offline forms, scheduling, tasks and CAPAs, SOP acknowledgments, training, calibration tracking, and exports) is active today. The dedicated food-safety module is rolling out to founding plant pilots, and we review exact readiness for your framework before you start.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="close-band" aria-labelledby="final-h">
+  <div class="wrap close-inner">
+    <div>
+      <h2 id="final-h" data-i18n="finalH">See your own Line 1 in a founding plant walkthrough</h2>
+      <p data-i18n="finalP">Questions go straight to Gabriel Malek, the founder.</p>
+    </div>
+    <div class="close-ctas">
+      <a class="btn btn-bright" href="#fit"><span data-i18n="ctaWalkShort">Request a walkthrough</span> <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-dark-ghost" href="mailto:gabriel@whagonsfood.com" data-cfg-href="mail"><span data-i18n="emailUs">Email</span> <span data-cfg="email">gabriel@whagonsfood.com</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr">2026</span> Whagons · <span data-i18n="footProduct">Whagons Food Safety</span></span>
+    <nav aria-label="Footer">
+      <a href="https://whagons.com/en/privacy" data-i18n-attr="href:privacyHref" data-i18n="privacy">Privacy</a>
+      <a href="https://whagons.com/en/terms" data-i18n-attr="href:termsHref" data-i18n="terms">Terms</a>
+      <a href="mailto:gabriel@whagonsfood.com" data-cfg-href="mail" data-cfg="email">gabriel@whagonsfood.com</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Sample audit pack preview -->
+<dialog id="dlg-pack" aria-labelledby="pk-title">
+  <div class="dlg-head">
+    <h2 id="pk-title" data-i18n="pkTitle">Sample audit pack preview</h2>
+    <button class="x no-print" type="button" data-close aria-label="Close" data-i18n-attr="aria-label:close">×</button>
+  </div>
+  <div class="dlg-body rep">
+    <p class="illus"><strong data-i18n="illusTag">Illustrative example</strong>&nbsp;<span data-i18n="illusPk">Fictional plant, lot, and people. This shows how the 1-click .zip export is organized.</span></p>
+    <div class="rep-head">
+      <div>
+        <span class="brand"><Wordmark width={100} height={25} /><span class="brand-label" data-i18n="brandLabel">Food Safety</span></span>
+        <h3 data-i18n="pkLot">Lot #26-0418 · Line 2 Kettle Cook</h3>
+      </div>
+      <div class="meta tnum"><span data-i18n="pkPlant">Example Foods Co., Plant 1</span><br><span data-i18n="pkRange">Filter: lot 26-0418 · Apr 18, 2026</span><br>AP-2026-0418-02</div>
+    </div>
+    <div class="kv">
+      <div><dl><dt data-i18n="kStatus">Lot status</dt><dd><span class="badge b-ok" data-i18n="released">Released</span></dd></dl></div>
+      <div><dl><dt data-i18n="kFw">Mapped to</dt><dd>SQF Ed 10 · 21 CFR 117 · 9 CFR 417</dd></dl></div>
+      <div><dl><dt data-i18n="kLogged">Floor check logged by</dt><dd data-i18n="kLoggedV">Rosa M., operator (PIN)</dd></dl></div>
+      <div><dl><dt data-i18n="kRel">Released by</dt><dd data-i18n="kRelV">Dana K., QA / PCQI</dd></dl></div>
+    </div>
+    <h4 data-i18n="pkMap">Contents and mapping</h4>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th data-i18n="thSec">Section</th><th data-i18n="thHas">What it contains</th><th data-i18n="thMap">Maps to</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="s1">01 Pre-op sanitation</td><td data-i18n="s1c">Pre-op inspection for Line 2, passed 6:10 AM</td><td class="refs"><span>9 CFR 416</span><span>21 CFR 117.135</span></td></tr>
+        <tr><td data-i18n="s2">02 CCP log + amendment trail</td><td data-i18n="s2c">Cook temp 161°F (original, kept) → 168°F re-check, reason and time</td><td class="refs"><span>9 CFR 417.5</span><span>21 CFR 117.305</span></td></tr>
+        <tr><td data-i18n="s3">03 Corrective action</td><td data-i18n="s3c">CA-104 closed: re-cook verified, thermometer TH-07 checked</td><td class="refs"><span>9 CFR 417.3</span><span>21 CFR 117.150</span></td></tr>
+        <tr><td data-i18n="s4">04 Calibration status</td><td data-i18n="s4c">Thermometer TH-07 and metal detector MD-2 in date</td><td class="refs"><span>9 CFR 417.4</span><span>21 CFR 117.165</span></td></tr>
+        <tr><td data-i18n="s5">05 Records review + lot release</td><td data-i18n="s5c">QA review on day 1 of 7, two-person release signatures</td><td class="refs"><span>21 CFR 117.165</span><span>9 CFR 417.5(c)</span></td></tr>
+      </tbody>
+    </table></div>
+    <h4 data-i18n="pkZip">.zip manifest</h4>
+<div class="bundle">
+      <div class="bundle-head">
+        <span class="bundle-zip">ValleyFresh_Audit_Pack_LOT-2026-1218-B.zip</span>
+        <span class="bundle-badge" data-i18n="pkSha">SHA-256 manifest included</span>
+      </div>
+      <ul class="bundle-list">
+        <li class="bundle-row">
+          <span class="ftype ft-json">JSON</span>
+          <div>
+            <span class="bundle-file">manifest.json</span>
+            <span class="bundle-desc" data-i18n="pkF0">Export filter criteria (date range, line, lot), export timestamp, and SHA-256 checksums for every enclosed file.</span>
+          </div>
+        </li>
+        <li class="bundle-row">
+          <span class="ftype ft-pdf">PDF</span>
+          <div>
+            <span class="bundle-file">01-preop-sanitation-line2.pdf</span>
+            <span class="bundle-desc" data-i18n="pkF1">Signed pre-operational sanitation inspection, ATP swab readings, and line release timestamp (9 CFR 416 / 21 CFR 117.135).</span>
+          </div>
+        </li>
+        <li class="bundle-row">
+          <span class="ftype ft-csv">CSV</span>
+          <div>
+            <span class="bundle-file">02-ccp-logs-and-amendments.csv</span>
+            <span class="bundle-desc" data-i18n="pkF2">Append-only CCP readings with locked v1 original entry (158.4°F) alongside linked v2 corrective re-cook (167.2°F), operator PIN, and reason.</span>
+          </div>
+        </li>
+        <li class="bundle-row">
+          <span class="ftype ft-dir">FILES</span>
+          <div>
+            <span class="bundle-file">03-closed-capas/CAPA-412-and-photos/</span>
+            <span class="bundle-desc" data-i18n="pkF3">Auto-created corrective action record, root cause, verified re-cook evidence photos, and closure sign-off.</span>
+          </div>
+        </li>
+        <li class="bundle-row">
+          <span class="ftype ft-csv">CSV</span>
+          <div>
+            <span class="bundle-file">04-calibration-certificates.csv</span>
+            <span class="bundle-desc" data-i18n="pkF4">Active calibration status and certificates for thermometer probe T-04 and metal detector MD-01 on the date of production.</span>
+          </div>
+        </li>
+        <li class="bundle-row">
+          <span class="ftype ft-pdf">PDF</span>
+          <div>
+            <span class="bundle-file">05-qa-review-and-lot-release.pdf</span>
+            <span class="bundle-desc" data-i18n="pkF5">7-day QA/PCQI verification record and dual-signature pre-shipment release proving floor logger and QA releaser are different people.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <p style="font-size:13.5px;color:var(--ink-3);margin-top:16px" data-i18n="pkNote">This mapping serves as a starting point for your auditor conversation. Your PCQI or HACCP coordinator confirms it for your plant plan.</p>
+  </div>
+  <div class="dlg-foot no-print">
+    <button class="btn btn-ghost btn-sm" type="button" data-print data-i18n="print">Print</button>
+    <button class="btn btn-primary btn-sm" type="button" data-close data-i18n="close">Close</button>
+  </div>
+</dialog>
+
+<script is:inline>
+/* ==========================================================================
+   CONFIG: edit prices, limits and routing here. Everything on the page
+   (pricing cards, fit checker, emails) reads from this object.
+   ========================================================================== */
+const CONFIG = {
+  contactEmail: 'gabriel@whagonsfood.com',
+  founderName: 'Gabriel',
+  pilot: { price: 399 },
+  custom: { rangeLow: 600, rangeHigh: 800 },
+  limits: { maxLines: 4, minHeadcount: 20, maxHeadcount: 249 },
+  bookingUrl: '',
+  webhookUrl: '',
+  defaultLang: 'en'
+};
+</script>
+<script is:inline>
+(function () {
+  'use strict';
+
+  const ES = {
+    docTitle: 'Whagons Food Safety: registros de planta y paquete de auditoría SQF / FSIS en 1 clic',
+    docDesc: 'Tabletas compartidas con PIN y sin conexión, alertas de límites críticos con acción correctiva automática, retención de lotes, registros inalterables y paquete de auditoría SQF Ed 10 / BRCGS / FDA / FSIS en 1 clic. Para plantas de 20 a 249 personas.',
+    skip: 'Ir al contenido',
+    brandLabel: 'Food Safety',
+    navDemo: 'Diseño del producto',
+    scHeading: 'Vista previa de diseño de Whagons Food Safety',
+    vTab1: 'Centro de auditoría',
+    vTab2: 'Cola QA (7 días)',
+    vTab3: 'Retención y liberación',
+    vTab4: 'Kiosco de tableta',
+    scNote: 'Vista previa de diseño para el piloto fundador, con datos de una planta ficticia',
+    kicker: 'Para plantas de alimentos con 20 a 249 empleados',
+    pkSha: 'Manifiesto SHA-256 incluido',
+    pkF0: 'Filtros aplicados (fechas, línea, lote), fecha de exportación y sumas SHA-256 de cada archivo incluido.',
+    pkF1: 'Inspección de saneamiento preoperacional firmada, lecturas ATP y hora de liberación de línea (9 CFR 416 / 21 CFR 117.135).',
+    pkF2: 'Registros PCC de solo adición con entrada v1 bloqueada (158.4°F) junto a la enmienda v2 (167.2°F), PIN del operador y motivo.',
+    pkF3: 'Acción correctiva creada automáticamente, causa raíz, fotos de verificación de recocción y cierre firmado.',
+    pkF4: 'Estado de calibración vigente y certificados del termómetro T-04 y detector de metales MD-01 en la fecha de producción.',
+    pkF5: 'Revisión QA/PCQI dentro del plazo de 7 días y liberación con doble firma que demuestra separación entre piso y QA.',
+    navMods: '6 módulos de cumplimiento',
+    navPricing: 'Precios',
+    navFaq: 'Preguntas',
+    ctaFit: 'Ver si mi planta califica',
+    h1: 'Cambie los portapapeles del piso <span class="hl">por un paquete de auditoría en 1 clic.</span>',
+    sub: 'Los operadores registran sus revisiones en una tableta compartida con un PIN de 4 dígitos, en español o en inglés, incluso cuando se cae el Wi-Fi en cuartos fríos. Una lectura fuera del límite crítico abre una acción correctiva y retiene el lote. Los registros firmados no se sobrescriben y QA aprueba desde una cola de 7 días.',
+    ctaDemo: 'Probar el espacio en vivo',
+    ctaPricing: 'Ver precios por planta',
+    pilot: 'Piloto de plantas fundadoras para plantas independientes, maquiladoras y plantas USDA FSIS de 20 a 249 personas. Los formularios sin conexión, tareas, capacitación y exportaciones ya funcionan hoy en Whagons.',
+    wuiSpace: 'Planta 1 › Inocuidad ›',
+    demoTitle: 'Línea 2 · Marmita de cocción',
+    illusTag: 'Ejemplo ilustrativo',
+    tabLog: 'Bitácora',
+    tabCapa: 'CAPA (#CA-104)',
+    tabQa: 'Cola QA (7d)',
+    tabPack: 'Paquete',
+    colRec: 'REGISTRO / CONTROL',
+    colVal: 'ESTADO · VALOR',
+    gridFoot: 'Bitácora inalterable 21 CFR 117.305 · 9 CFR 417.5',
+    demoFoot: 'Planta, lote y personal ficticios. Recorra PIN, desviación PCC, enmienda, firma QA y paquete dentro de la vista real de Whagons.',
+    modH: 'Seis módulos de cumplimiento, del piso al paquete de auditoría',
+    modP: 'Cada módulo reemplaza una carpeta de papel o un paso manual de verificación que su equipo de QA hace hoy.',
+    m1h: 'Quiosco en tableta compartida',
+    m1s: 'PIN · sin conexión · EN/ES',
+    m1p: 'Los operadores cambian de sesión con un PIN de 4 dígitos en la tableta de la línea. Cada registro guarda la hora exacta y el nombre del operador, funcionando sin conexión en cuartos fríos y de lavado sin cuentas de correo.',
+    m2h: 'Límites de PCC en vivo y CAPA automática',
+    m2s: 'Preoperacional · temp/pH · metales · alérgenos · recepción',
+    m2p: 'Defina límites numéricos mínimos y máximos en cada revisión. Una lectura fuera del límite abre una acción correctiva al instante y sugiere retener el lote.',
+    m3h: 'Registros inalterables y enmiendas',
+    m3p: 'Las revisiones firmadas quedan bloqueadas de forma permanente. Una enmienda conserva el valor original junto al valor nuevo, motivo, operador y hora.',
+    m4h: 'Cola de revisión QA / PCQI de 7 días',
+    m4s: 'Una sola bandeja · plazo de 7 días',
+    m4p: 'Cada registro pendiente vive en una cola con cuenta regresiva de 7 días hábiles: ámbar al día 5 y vencido al día 7. Verifique uno por uno o un turno completo.',
+    m5h: 'Retención de lote y liberación por dos personas',
+    m5s: 'En proceso → Retenido → Pendiente QA → Liberado',
+    m5p: 'Siga cada lote entre producción y verificación de QA. Quien registró la revisión en piso queda bloqueado para liberar ese mismo lote.',
+    m6h: 'Paquete de auditoría en 1 clic (.zip)',
+    m6p: 'Registros diarios, CAPAs cerradas, acuses de SOP, capacitación en BPM y alérgenos, y calibración de termómetros y detectores de metales filtrados por fecha, línea o lote.',
+    m6btn: 'Ver un paquete de ejemplo',
+    cmpH: 'Carpetas, sistemas empresariales o software del tamaño de su planta',
+    cmpP: 'Las plantas medianas cumplen las mismas reglas de registros que las grandes plantas, sin el presupuesto ni el equipo de TI para una implementación de seis cifras.',
+    cmpCap: 'Comparación entre carpetas de papel, sistemas empresariales y Whagons Food Safety',
+    cmpTopic: 'Tema',
+    cP: 'Portapapeles y carpetas',
+    cE: 'Sistemas empresariales ($50k+/año)',
+    cW: 'Whagons Food Safety',
+    r1: 'Tiempo de arranque',
+    r1p: 'Ya existe en el piso, aunque cada formulario nuevo se arma a mano',
+    r1e: 'Con frecuencia es un proyecto de TI de varios meses',
+    r1w: 'Paquete inicial para su esquema para probar la Línea 1 en días',
+    r2: 'Acceso del operador',
+    r2p: 'Iniciales escritas a mano en una hoja',
+    r2e: 'Normalmente cuentas individuales con correo corporativo',
+    r2w: 'PIN de 4 dígitos en una tableta compartida',
+    r3: 'Cuartos fríos y de lavado',
+    r3p: 'Funciona sin red, aunque las hojas se mojan, se manchan o se pierden',
+    r3e: 'Depende del proveedor y de la cobertura Wi-Fi de la planta',
+    r3w: 'Guarda localmente sin conexión y sincroniza al volver el Wi-Fi',
+    r4: 'Preparación de auditoría',
+    r4p: 'Días buscando, copiando y revisando carpetas',
+    r4e: 'Reportes disponibles tras configurar todo a la medida',
+    r4w: 'Paquete .zip en 1 clic filtrado por fecha, línea o lote',
+    r5: 'Modelo de precio',
+    r5p: 'Papel, carpetas y horas del equipo de QA',
+    r5e: 'Contrato anual con frecuencia acompañado de cuota de arranque',
+    r5w: '<span data-cfg="pilotPrice">$399</span>/mes fijo por planta sin cobro por operador',
+    prH: 'Un precio mensual fijo por planta sin importar cuántos turnos opere',
+    prP: 'Todos los operadores de piso usan las tabletas compartidas con un PIN, así que sumar un segundo turno o personal temporal nunca sube su factura.',
+    p1barA: 'Piloto planta fundadora',
+    p1barB: '1 planta · hasta 4 líneas',
+    p1h: 'Piloto fundador de una planta',
+    p1who: 'Una instalación, hasta <span data-cfg="maxLines">4</span> líneas de producción',
+    perPlant: '/mes por planta',
+    p1lim: 'Operadores ilimitados en tabletas compartidas',
+    p1a: 'Los 6 módulos de cumplimiento incluidos',
+    p1b: 'Cola de revisión de QA / PCQI de 7 días',
+    p1c: 'Retención de lote y liberación por dos personas antes de embarque',
+    p1d: 'Paquete de auditoría SQF Ed 10 / BRCGS / FDA / FSIS en 1 clic',
+    p1e: 'Paquete inicial para su esquema y arranque guiado bilingüe',
+    ctaWalk: 'Pedir recorrido para planta fundadora',
+    p2barA: 'Varias líneas / plantas',
+    p2barB: '5+ líneas o más de una planta',
+    p2h: 'Varias líneas / varias plantas',
+    p2who: '<span data-cfg="customFromLines">5</span> o más líneas, o más de una instalación',
+    p2price: 'Cotización a la medida',
+    p2lim: 'Normalmente <span data-cfg="customRange">$600–$800</span>/mes por planta',
+    p2a: 'Todo lo incluido en el piloto fundador',
+    p2b: 'Líneas y frecuencias configuradas según su piso de producción',
+    p2c: 'Cola unificada de revisión de QA para todas las plantas',
+    tH: 'Condiciones',
+    t1: 'Sin cuota de implementación de $20,000',
+    t2: 'Sin cobros por usuario para trabajadores de piso',
+    t3: 'Mes a mes durante todo el piloto fundador',
+    t4: 'Reembolso completo del primer mes si la Línea 1 y la revisión de QA no quedan operando bien',
+    xH: 'No incluye',
+    x1: 'Módulos de ERP y contabilidad',
+    x2: 'Cableado automático de sensores PLC o SCADA; hoy las lecturas se capturan en tableta o con instrumentos calibrados',
+    fitH: 'Verifique si su planta califica y qué cubre la auditoría',
+    fitP: 'Escriba cuántas líneas y personal tiene y seleccione sus esquemas de auditoría para ver su nivel y el alcance inicial antes de escribirle a Gabriel. Aquí no se cobra nada.',
+    fLines: 'Líneas de producción',
+    fLinesH: 'Líneas con revisiones propias',
+    fHeads: 'Personal de la planta',
+    fHeadsH: 'Todo el personal de esta instalación',
+    fFw: 'Esquemas de auditoría',
+    fwFsis: 'USDA FSIS (carne/aves)',
+    fMulti: 'Operamos más de una instalación',
+    fMultiH: 'Empresas con varias plantas reciben cotización fija por planta',
+    fBi: 'Nuestro personal de piso trabaja en español y en inglés',
+    fBiH: 'Formularios del quiosco y SOP configurados en los dos idiomas',
+    fOpt: 'Datos opcionales para llenar el correo por usted',
+    fCompany: 'Planta o empresa',
+    fName: 'Su nombre y puesto',
+    faqH: 'Lo que nos preguntan los gerentes de calidad',
+    q1: '¿Los operadores de piso necesitan correo corporativo o teléfono personal?',
+    a1: 'Los operadores usan tabletas compartidas montadas en la línea y cambian de sesión con un PIN de 4 dígitos en español o en inglés, sin teléfonos personales ni correos corporativos.',
+    q2: '¿Qué pasa cuando se cae el Wi-Fi en cuartos fríos o áreas de lavado?',
+    a2: 'Las revisiones se guardan localmente en la tableta con la hora exacta del evento y se sincronizan solas en cuanto vuelve la conexión.',
+    q3: '¿Un operador puede sobrescribir en silencio una temperatura que falló?',
+    a3: 'Los registros firmados solo admiten anexos y no se pueden sobrescribir. Toda enmienda conserva el valor original junto al valor corregido, con motivo, operador y hora.',
+    q4: '¿Cómo funciona la liberación antes de embarque por dos personas?',
+    a4: 'Whagons impide que quien registró la revisión de piso de un lote firme también como liberador de QA, exigiendo una segunda persona autorizada.',
+    q5: '¿Cuánto tiempo toma la configuración de la planta?',
+    a5: 'Cargamos un paquete inicial alineado a su esquema (SQF Ed 10, BRCGS, FDA 21 CFR 117 o USDA FSIS) para probar la Línea 1 en días en lugar de un proyecto de TI de 6 meses.',
+    q6: '¿Qué queda fuera del alcance de Whagons Food Safety?',
+    a6: 'ERP, contabilidad y cableado automático de sensores PLC o SCADA no están incluidos. Hoy las lecturas se capturan en la tableta de la línea o se verifican con sondas y detectores calibrados.',
+    q7: '¿Esto ya funciona en otras instalaciones?',
+    a7: 'La plataforma base de Whagons (formularios sin conexión, programación, tareas y CAPAs, acuses de SOP, capacitación, calibración y exportaciones) opera hoy. El módulo dedicado de inocuidad alimentaria se está desplegando con plantas fundadoras piloto y revisamos qué está listo para su esquema antes de comenzar.',
+    finalH: 'Vea su propia Línea 1 en un recorrido para planta fundadora',
+    finalP: 'Las preguntas le llegan directo a Gabriel Malek, el fundador.',
+    ctaWalkShort: 'Pedir un recorrido',
+    emailUs: 'Escribir a',
+    footProduct: 'Whagons Food Safety',
+    privacy: 'Privacidad',
+    terms: 'Términos',
+    privacyHref: 'https://whagons.com/es/privacy',
+    termsHref: 'https://whagons.com/es/terms',
+    pkTitle: 'Vista previa de un paquete de auditoría',
+    close: 'Cerrar',
+    illusPk: 'Planta, lote y personas ficticios. Muestra cómo se organiza la exportación .zip en 1 clic.',
+    pkLot: 'Lote #26-0418 · Línea 2, marmita de cocción',
+    pkPlant: 'Example Foods Co., Planta 1',
+    pkRange: 'Filtro: lote 26-0418 · 18 abr 2026',
+    kStatus: 'Estado del lote',
+    released: 'Liberado',
+    kFw: 'Referencias',
+    kLogged: 'Revisión de piso registrada por',
+    kLoggedV: 'Rosa M., operadora (PIN)',
+    kRel: 'Liberado por',
+    kRelV: 'Dana K., QA / PCQI',
+    pkMap: 'Contenido y referencias',
+    thSec: 'Sección',
+    thHas: 'Qué contiene',
+    thMap: 'Referencia',
+    s1: '01 Saneamiento preoperacional',
+    s1c: 'Inspección preoperacional de la Línea 2, aprobada a las 6:10 AM',
+    s2: '02 Registro de PCC + historial de enmiendas',
+    s2c: 'Temp. de cocción 161°F (original, conservada) → recheque a 168°F, con motivo y hora',
+    s3: '03 Acción correctiva',
+    s3c: 'CA-104 cerrada: recocción verificada, termómetro TH-07 revisado',
+    s4: '04 Estado de calibración',
+    s4c: 'Termómetro TH-07 y detector de metales MD-2 vigentes',
+    s5: '05 Revisión de registros + liberación',
+    s5c: 'Revisión de QA en el día 1 de 7, firmas de liberación de dos personas',
+    pkZip: 'Manifiesto del .zip',
+    pkTree: 'Example_Foods_Paquete_Auditoria_Lote-26-0418.zip\n├── <span class="d">01_Saneamiento_Preop/</span>\n│   └── preop_linea2_2026-04-18.pdf\n├── <span class="d">02_Registro_PCC/</span>\n│   ├── pcc1_temp_coccion_lote-26-0418.pdf\n│   └── historial_enmiendas.csv      <span class="c"># valores originales + enmendados</span>\n├── <span class="d">03_Acciones_Correctivas/</span>\n│   └── CA-104_cerrada.pdf\n├── <span class="d">04_Calibracion/</span>\n│   └── estado_calibracion.csv       <span class="c"># TH-07, MD-2</span>\n├── <span class="d">05_Liberacion_Lote/</span>\n│   └── liberacion_doble_firma.pdf\n└── manifiesto.csv',
+    pkNote: 'Esta correspondencia sirve como punto de partida con su auditor. Su PCQI o coordinador HACCP la confirma para su plan.',
+    print: 'Imprimir',
+    restart: 'Reiniciar demo'
+  };
+
+  Object.assign(ES, {
+    navDemo: 'Véalo funcionar', kicker: 'Para plantas de alimentos con 20 a 249 empleados',
+    ctaDemo: 'Ver cómo se maneja una desviación',
+    haT: 'Línea 2 · Tableta compartida', haM: 'Empaque de pollo crudo', haOp: 'Líder de línea · entró con PIN', haSync: 'Lista sin conexión',
+    haCcp: 'PCC-2 · Temperatura interna de cocción', haLim: 'Límite crítico ≥ 165.0 °F<br>6.6 °F abajo · lote retenido',
+    haS1: 'Sanitización preoperacional', haS1m: 'Hisopo y visual aprobados', haS2: 'Verificación de alérgenos', haS2m: 'Sin cambio de producto',
+    haS3: 'PCC-2 temp. de cocción (v1)', haS3m: '158.4 °F · bloqueado', haS4: 'PCC-1 detector de metales',
+    haPass: 'Aprobado', haDev: 'Desviación', haSched: 'Programado',
+    haScT: 'Registros bloqueados esta semana', haScI: 'listos para auditoría',
+    haToT: 'Lote retenido · CAPA #412 abierta', haToM: 'LOT-2026-1218-B · 480 cajas bloqueadas', haToB: 'Enviado a Elena C. (QA) →',
+    demoEye: 'Ejemplo interactivo',
+    demoH: 'Siga una temperatura de cocción fallida desde la línea hasta la liberación',
+    demoP: 'Recorra cuatro pasos en una planta ficticia. Las personas, los lotes y las lecturas son inventados; los controles son como funciona el piloto fundador.',
+    crumbA: 'Valley Fresh Foods', crumbB: 'Línea 2 · Pollo crudo', sitesLabel: 'Líneas de hoy',
+    illusFoot: 'Ejemplo ilustrativo · planta ficticia',
+    st1: 'Lectura registrada en la línea', st1d: 'Los operadores entran con un PIN de 4 dígitos en una tableta compartida, incluso sin conexión en cuartos fríos.',
+    st2: 'Lote retenido automáticamente', st2d: 'Una lectura fuera del límite crítico bloquea el registro, retiene el lote y abre una acción correctiva.',
+    st3: 'Recocción, con historial', st3d: 'La corrección se guarda como una nueva versión. La lectura fallida sigue visible para QA y los auditores.',
+    st4: 'Liberación por dos personas', st4d: 'Alguien distinto al operador firma la liberación, y todo el historial entra al paquete de auditoría.',
+    demoNote: 'Cambie a EN arriba para verlo en inglés. El personal de piso ve las mismas pantallas en su idioma.',
+    modEye: 'Qué incluye el piloto', cmpEye: 'Comparación', prEye: 'Precios', fitEye: 'Revise su planta', faqEye: 'Preguntas frecuentes',
+  });
+  const T = {
+    en: {
+      step: 'Step {n} of 4',
+      offline: 'Offline · saved on tablet', synced: 'Synced',
+      lot: 'Lot', stRun: 'Running', stPend: 'Pending QA', stHold: 'On hold', stRel: 'Released',
+      t1: '10:41 AM · Shared floor tablet',
+      h1pin: 'Who is logging? Enter your 4-digit PIN.',
+      p1pin: 'Each floor operator taps a 4-digit PIN on the line tablet so every reading is stamped with their name without email login.',
+      a1pin: 'Sign in as Rosa M. (PIN)',
+      padLabel: 'PIN keypad',
+      h1r: 'CCP 1 · Cook temperature',
+      p1r: 'Signed in as Rosa M., operator. Probe reading for the current kettle batch:',
+      lim: 'Critical limit', limV: '≥ 165°F',
+      a1r: 'Log reading (161°F)',
+      t2: '10:42 AM · Critical limit breach',
+      h2: 'Cook temperature fell below 165°F and held the lot',
+      breach: '161°F is 4°F below the critical limit of 165°F.',
+      e1: 'Original reading locked · record R-2207 · Rosa M., 10:42 AM',
+      e2: 'Corrective action CA-104 opened: re-cook batch to ≥ 165°F and verify thermometer TH-07',
+      e3: 'Lot #26-0418 placed ON HOLD',
+      a2: 'Log re-cook & amendment (168°F)',
+      t2b: '11:05 AM · Amendment recorded',
+      h2b: 'Both readings stay on the immutable record',
+      thV: 'Ver.', thVal: 'Value', thWho: 'Who / when', thWhy: 'Reason',
+      v1why: 'Original reading, permanently preserved.',
+      v2why: 'Re-cooked per CA-104. TH-07 checked against reference thermometer.',
+      a2b: 'Send to QA review',
+      t3: '11:20 AM · QA / PCQI review queue',
+      h3: 'Review and release Lot #26-0418',
+      sla: 'Day 1 of 7 working days', slaR: 'Review due within 7 working days',
+      sepNo: 'Rosa M. logged this floor check and cannot release the lot.', sepNoB: 'Blocked',
+      sepYes: 'Signing as Dana K., QA / PCQI', sepYesB: 'Two-person rule met',
+      a3: 'Co-sign & release lot',
+      t4: '11:22 AM · Lot released',
+      h4: 'Lot #26-0418 is released and audit-ready',
+      p4: 'The audit pack holds the pre-op sanitation check, both cook readings, closed CAPA CA-104, calibration status, and dual release signatures.',
+      a4: 'Open audit pack again', restart: 'Restart demo',
+      fitEmpty: 'Enter your production lines and plant headcount to see your tier and starter pack scope.',
+      fitErr: 'Enter whole numbers: 1 to 99 lines and 1 to 9,999 people.',
+      yourTier: 'Suggested tier',
+      tierPilot: 'Single-Plant Founding Pilot', tierCustom: 'Custom multi-line / multi-site quote',
+      perPlant: '/month per plant',
+      customPrice: 'Typically {lo}–{hi}/month per plant',
+      whyPilot: '{lines} line(s) at one facility fits the single-plant founding pilot (up to {max} lines).',
+      whyLines: '{lines} lines exceeds the {max}-line pilot scope, so Gabriel will quote a flat monthly price per plant.',
+      whyMulti: 'Operations with more than one facility receive a custom flat quote per plant.',
+      warnBig: '{heads} people is above our usual 20 to 249 range. Gabriel will confirm fit with your team.',
+      warnSmall: '{heads} people is below our usual 20 to 249 range. It still works; ask Gabriel whether the pilot fits your volume.',
+      seeds: 'Starter pack configuration',
+      noFw: 'Select your audit frameworks on the left to preview what the starter pack seeds.',
+      base: ['Pre-op sanitation and CCP monitoring forms with numeric limits', 'Thermometer and metal-detector calibration schedule', 'Lot hold and two-person release workflow'],
+      fw: {
+        sqf: ['SQF Ed 10: verification, CAPA, and product release records'],
+        brc: ['BRCGS: HACCP monitoring logs, allergen changeover checks, lot traceability'],
+        primus: ['PrimusGFS: GMP and pre-op inspection checklists, receiving logs'],
+        fsis: ['USDA FSIS: HACCP CCP records (9 CFR 417), SSOP pre-op records (9 CFR 416), pre-shipment review'],
+        fda: ['FDA 21 CFR 117: preventive control monitoring, corrective actions, 7-working-day records review']
+      },
+      bi: 'Kiosk forms and SOP acknowledgments in English and Spanish',
+      mail: 'Open pre-filled email draft', copy: 'Copy inquiry text', copied: 'Copied. Paste it into an email to {email}.',
+      copyFail: 'Could not copy automatically. Select the text in the email draft instead.',
+      book: 'Book a walkthrough', send: 'Send inquiry', sending: 'Sending…', sent: 'Sent. Gabriel will reply by email.', sendFail: 'Could not send. Use the email button instead.',
+      noPay: 'No payment is taken on this page. Gabriel replies personally by email.',
+      subj: 'Founding plant walkthrough: {lines} line(s), {heads} people',
+      body: 'Hi {founder},\n\nI checked plant fit on food.whagons.com and would like a founding plant walkthrough.\n\n- Production lines: {lines}\n- Plant headcount: {heads}\n- More than one facility: {multi}\n- Audit frameworks: {fw}\n- Bilingual floor crew (EN/ES): {bi}\n- Suggested tier: {tier}\n\nPlant / company: {company}\nName and role: {name}\nPhone:\nBest time to reach me:\n\nThanks',
+      none: 'Not sure yet', yes: 'Yes', no: 'No'
+    },
+    es: {
+      step: 'Paso {n} de 4',
+      offline: 'Sin conexión · guardado en tableta', synced: 'Sincronizado',
+      lot: 'Lote', stRun: 'En proceso', stPend: 'Pendiente QA', stHold: 'Retenido', stRel: 'Liberado',
+      t1: '10:41 AM · Tableta compartida del piso',
+      h1pin: '¿Quién registra? Escriba su PIN de 4 dígitos.',
+      p1pin: 'Cada operador ingresa su PIN de 4 dígitos en la tableta de la línea para que toda lectura quede firmada con su nombre sin cuentas de correo.',
+      a1pin: 'Entrar como Rosa M. (PIN)',
+      padLabel: 'Teclado del PIN',
+      h1r: 'PCC 1 · Temperatura de cocción',
+      p1r: 'Sesión de Rosa M., operadora. Lectura de sonda para el lote actual de la marmita:',
+      lim: 'Límite crítico', limV: '≥ 165°F',
+      a1r: 'Registrar lectura (161°F)',
+      t2: '10:42 AM · Desviación de límite crítico',
+      h2: 'La temperatura bajó de 165°F y el lote quedó retenido',
+      breach: '161°F está 4°F por debajo del límite crítico de 165°F.',
+      e1: 'Lectura original bloqueada · registro R-2207 · Rosa M., 10:42 AM',
+      e2: 'Acción correctiva CA-104 abierta: recocer a ≥ 165°F y verificar el termómetro TH-07',
+      e3: 'Lote #26-0418 marcado como RETENIDO',
+      a2: 'Registrar recocción y enmienda (168°F)',
+      t2b: '11:05 AM · Enmienda registrada',
+      h2b: 'Las dos lecturas quedan en el registro inalterable',
+      thV: 'Ver.', thVal: 'Valor', thWho: 'Quién / cuándo', thWhy: 'Motivo',
+      v1why: 'Lectura original conservada permanentemente.',
+      v2why: 'Recocido según CA-104. TH-07 verificado contra termómetro de referencia.',
+      a2b: 'Enviar a revisión de QA',
+      t3: '11:20 AM · Cola de revisión QA / PCQI',
+      h3: 'Revisar y liberar el lote #26-0418',
+      sla: 'Día 1 de 7 días hábiles', slaR: 'Revisión dentro de 7 días hábiles',
+      sepNo: 'Rosa M. registró esta revisión en piso y no puede liberar el lote.', sepNoB: 'Bloqueada',
+      sepYes: 'Firma: Dana K., QA / PCQI', sepYesB: 'Regla de dos personas cumplida',
+      a3: 'Firmar y liberar el lote',
+      t4: '11:22 AM · Lote liberado',
+      h4: 'El lote #26-0418 está liberado y listo para auditoría',
+      p4: 'El paquete reúne la revisión preoperacional, ambas temperaturas de cocción, la CAPA CA-104 cerrada, el estado de calibración y las firmas de liberación.',
+      a4: 'Abrir el paquete otra vez', restart: 'Reiniciar demo',
+      fitEmpty: 'Escriba cuántas líneas y personal tiene para ver su nivel y lo que configura el paquete inicial.',
+      fitErr: 'Escriba números enteros: de 1 a 99 líneas y de 1 a 9,999 personas.',
+      yourTier: 'Nivel sugerido',
+      tierPilot: 'Piloto fundador de una planta', tierCustom: 'Cotización a la medida (varias líneas / plantas)',
+      perPlant: '/mes por planta',
+      customPrice: 'Normalmente {lo}–{hi}/mes por planta',
+      whyPilot: '{lines} línea(s) en una instalación entra en el piloto fundador de una planta (hasta {max} líneas).',
+      whyLines: '{lines} líneas supera el límite de {max} líneas del piloto, así que Gabriel le cotizará un precio mensual fijo por planta.',
+      whyMulti: 'Con más de una instalación preparamos una cotización fija por planta.',
+      warnBig: '{heads} personas supera nuestro rango habitual de 20 a 249. Gabriel confirmará el ajuste con su equipo.',
+      warnSmall: '{heads} personas está por debajo de nuestro rango habitual de 20 a 249. Funciona igual; confirme con Gabriel si el piloto se ajusta a su volumen.',
+      seeds: 'Configuración del paquete inicial',
+      noFw: 'Seleccione sus esquemas de auditoría a la izquierda para ver qué incluye el paquete inicial.',
+      base: ['Formularios de saneamiento preoperacional y monitoreo de PCC con límites numéricos', 'Calendario de calibración de termómetros y detectores de metales', 'Flujo de retención de lote y liberación por dos personas'],
+      fw: {
+        sqf: ['SQF Ed 10: registros de verificación, CAPA y liberación de producto'],
+        brc: ['BRCGS: registros de monitoreo HACCP, cambios de alérgenos, trazabilidad por lote'],
+        primus: ['PrimusGFS: listas de BPM e inspección preoperacional, registros de recepción'],
+        fsis: ['USDA FSIS: registros de PCC HACCP (9 CFR 417), registros preoperacionales SSOP (9 CFR 416), revisión pre-embarque'],
+        fda: ['FDA 21 CFR 117: monitoreo de controles preventivos, acciones correctivas, revisión en 7 días hábiles']
+      },
+      bi: 'Formularios del quiosco y acuses de SOP en español y en inglés',
+      mail: 'Abrir correo ya redactado', copy: 'Copiar el texto', copied: 'Copiado. Péguelo en un correo para {email}.',
+      copyFail: 'No se pudo copiar automáticamente. Seleccione el texto en el borrador del correo.',
+      book: 'Agendar un recorrido', send: 'Enviar consulta', sending: 'Enviando…', sent: 'Enviado. Gabriel le responderá por correo.', sendFail: 'No se pudo enviar. Use el botón de correo.',
+      noPay: 'En esta página no se cobra nada. Gabriel responde personalmente por correo.',
+      subj: 'Recorrido para planta fundadora: {lines} línea(s), {heads} personas',
+      body: 'Hola {founder}:\n\nRevisé si mi planta califica en food.whagons.com y me gustaría un recorrido para planta fundadora.\n\n- Líneas de producción: {lines}\n- Personal de la planta: {heads}\n- Más de una instalación: {multi}\n- Esquemas de auditoría: {fw}\n- Personal de piso bilingüe (EN/ES): {bi}\n- Nivel sugerido: {tier}\n\nPlanta / empresa: {company}\nNombre y puesto: {name}\nTeléfono:\nMejor horario para contactarme:\n\nGracias',
+      none: 'Todavía no sé', yes: 'Sí', no: 'No'
+    }
+  };
+  Object.assign(T.en, {
+      step: 'Step {n} of 4',
+      l1: 'Line 1 · Ready-to-eat salads', l1m: 'Cleared · E. Chen', l3: 'Line 3 · Cold sauce fill', l3m: 'Pending QA · day 5 of 7', l4: 'Receiving dock A', l4m: 'Cleared · 36.2 °F',
+      l2: 'Line 2 · Raw poultry', l2m1: 'Logging CCP-2', l2m2: 'Lot on hold · CAPA #412', l2m3: 'Re-cook passed · in QA', l2m4: 'Released · two signatures',
+      t1: '06:42 AM · CCP-2 check due', h1: 'Log the cook temperature for LOT-2026-1218-B',
+      p1: 'Maria M. signed in on the Line 2 tablet with her PIN. The probe reads 158.4 °F. The critical limit is 165.0 °F held for 15 seconds.',
+      m1: 'Operator', m1v: 'Maria M. · PIN', m2: 'Probe', m2v: 'T-04 · calibrated', m3: 'Critical limit', m4: 'Connection', m4v: 'Offline · saves locally',
+      a1: 'Save reading',
+      t2: '06:42 AM · Critical limit missed', h2: 'Lot on hold, corrective action opened',
+      p2: 'The reading is saved and locked as version 1. LOT-2026-1218-B (480 cases) cannot ship, and CAPA #412 goes to Elena C., QA / PCQI.',
+      k1: 'CCP-2 · 158.4 °F, 6.6 °F below the limit', k1m: 'Version 1 locked · cannot be overwritten', k2: 'LOT-2026-1218-B placed on hold', k3: 'CAPA #412 created and routed to QA', k4: 'Saved with PIN and timestamp, synced when Wi-Fi returned',
+      a2: 'Log the re-cook',
+      t3: '07:08 AM · Re-cook logged', h3: 'Version 2 passes. Version 1 stays on record.',
+      p3: 'The amendment stores the original value, the new value, the reason and who made it. Nobody can edit the failed reading away.',
+      v1: 'v1 · original · 06:42', v1m: 'Locked', v2: 'v2 · re-cook 8 min · 07:08', v2m: 'Reason and CAPA linked',
+      a3: 'Send to QA review',
+      t4: '07:31 AM · Lot released', h4: 'QA signed. The lot can ship.',
+      p4: 'Maria logged the check, so the system blocks her from releasing the lot. Elena C. reviews it on day 1 of 7, closes CAPA #412 and signs.',
+      r1: 'Floor check', r1v: 'Maria M. · 06:42 / 07:08', r2: 'QA release', r2v: 'Elena C. · PCQI · 07:31', r3: 'Lot', r3v: 'Released · 480 cases',
+      a4: 'Open the sample audit pack', restart: 'Start over',
+  });
+  Object.assign(T.es, {
+      step: 'Paso {n} de 4',
+      l1: 'Línea 1 · Ensaladas listas', l1m: 'Aprobada · E. Chen', l3: 'Línea 3 · Llenado de salsa fría', l3m: 'Pendiente de QA · día 5 de 7', l4: 'Andén de recepción A', l4m: 'Aprobado · 36.2 °F',
+      l2: 'Línea 2 · Pollo crudo', l2m1: 'Registrando PCC-2', l2m2: 'Lote retenido · CAPA #412', l2m3: 'Recocción aprobada · en QA', l2m4: 'Liberado · dos firmas',
+      t1: '06:42 AM · Toca revisar el PCC-2', h1: 'Registre la temperatura de cocción del LOT-2026-1218-B',
+      p1: 'Maria M. entró en la tableta de la línea 2 con su PIN. La sonda marca 158.4 °F. El límite crítico es 165.0 °F sostenido 15 segundos.',
+      m1: 'Operadora', m1v: 'Maria M. · PIN', m2: 'Sonda', m2v: 'T-04 · calibrada', m3: 'Límite crítico', m4: 'Conexión', m4v: 'Sin conexión · guarda local',
+      a1: 'Guardar lectura',
+      t2: '06:42 AM · No se alcanzó el límite crítico', h2: 'Lote retenido y acción correctiva abierta',
+      p2: 'La lectura se guarda y se bloquea como versión 1. El LOT-2026-1218-B (480 cajas) no puede embarcarse y la CAPA #412 va a Elena C., QA / PCQI.',
+      k1: 'PCC-2 · 158.4 °F, 6.6 °F bajo el límite', k1m: 'Versión 1 bloqueada · no se puede sobrescribir', k2: 'LOT-2026-1218-B retenido', k3: 'CAPA #412 creada y enviada a QA', k4: 'Guardado con PIN y hora, sincronizado al volver el Wi-Fi',
+      a2: 'Registrar la recocción',
+      t3: '07:08 AM · Recocción registrada', h3: 'La versión 2 aprueba. La versión 1 queda en el registro.',
+      p3: 'La enmienda guarda el valor original, el nuevo, el motivo y quién la hizo. Nadie puede borrar la lectura fallida.',
+      v1: 'v1 · original · 06:42', v1m: 'Bloqueada', v2: 'v2 · recocción 8 min · 07:08', v2m: 'Motivo y CAPA vinculados',
+      a3: 'Enviar a revisión de QA',
+      t4: '07:31 AM · Lote liberado', h4: 'QA firmó. El lote puede embarcarse.',
+      p4: 'Maria registró la revisión, así que el sistema no le deja liberar el lote. Elena C. lo revisa el día 1 de 7, cierra la CAPA #412 y firma.',
+      r1: 'Revisión de piso', r1v: 'Maria M. · 06:42 / 07:08', r2: 'Liberación de QA', r2v: 'Elena C. · PCQI · 07:31', r3: 'Lote', r3v: 'Liberado · 480 cajas',
+      a4: 'Abrir el paquete de auditoría de muestra', restart: 'Empezar de nuevo',
+  });
+
+  const FW_NAMES = { sqf: 'SQF Edition 10', brc: 'BRCGS', primus: 'PrimusGFS', fsis: 'USDA FSIS', fda: 'FDA 21 CFR 117' };
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const EN = {};
+  let lang = 'en';
+  const t = (k, vars) => {
+    let v = (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : T.en[k];
+    if (typeof v === 'string' && vars) v = v.replace(/\{(\w+)\}/g, (m, n) => (vars[n] !== undefined ? vars[n] : m));
+    return v;
+  };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = (n) => '$' + Number(n).toLocaleString('en-US');
+
+  function fillConfig() {
+    const map = {
+      pilotPrice: money(CONFIG.pilot.price),
+      maxLines: CONFIG.limits.maxLines,
+      customFromLines: CONFIG.limits.maxLines + 1,
+      customRange: money(CONFIG.custom.rangeLow) + '–' + money(CONFIG.custom.rangeHigh),
+      email: CONFIG.contactEmail
+    };
+    $$('[data-cfg]').forEach((el) => { if (map[el.dataset.cfg] !== undefined) el.textContent = map[el.dataset.cfg]; });
+    $$('[data-cfg-href="mail"]').forEach((el) => { el.href = 'mailto:' + CONFIG.contactEmail; });
+  }
+
+  function applyLang(next, persist) {
+    lang = next === 'es' ? 'es' : 'en';
+    document.documentElement.lang = lang;
+    $$('[data-i18n]').forEach((el) => {
+      const k = el.dataset.i18n;
+      if (!(k in EN)) EN[k] = el.innerHTML;
+      el.innerHTML = lang === 'es' && ES[k] !== undefined ? ES[k] : EN[k];
+    });
+    $$('[data-i18n-attr]').forEach((el) => {
+      el.dataset.i18nAttr.split(';').forEach((pair) => {
+        const [attr, k] = pair.split(':');
+        const store = 'attr:' + k;
+        if (!(store in EN)) EN[store] = el.getAttribute(attr);
+        el.setAttribute(attr, lang === 'es' && ES[k] !== undefined ? ES[k] : EN[store]);
+      });
+    });
+    if (!('docTitle' in EN)) { EN.docTitle = document.title; EN.docDesc = $('meta[name=description]').content; }
+    document.title = lang === 'es' ? ES.docTitle : EN.docTitle;
+    $('meta[name=description]').content = lang === 'es' ? ES.docDesc : EN.docDesc;
+    $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    $$('[data-k-lang]').forEach((b) => b.classList.toggle('on', b.dataset.kLang === lang));
+    const heads = $$('.cmp thead th').map((th) => th.textContent.trim());
+    $$('.cmp tbody tr').forEach((tr) => $$('td', tr).forEach((td, i) => td.setAttribute('data-h', heads[i + 1] || '')));
+    fillConfig();
+    renderDemo(false);
+    renderFit();
+    if (persist) {
+      try { localStorage.setItem('wf-lang', lang); } catch (e) {}
+      try {
+        const u = new URL(location.href);
+        if (lang === 'es') u.searchParams.set('lang', 'es'); else u.searchParams.delete('lang');
+        history.replaceState(null, '', u);
+      } catch (e) {}
+    }
+  }
+
+  let lastFocus = null;
+  let skipRestore = false;
+  function openDialog(dlg) {
+    lastFocus = document.activeElement;
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    const first = $('[data-close]', dlg);
+    if (first) first.focus();
+  }
+  $$('dialog').forEach((dlg) => {
+    dlg.addEventListener('close', () => {
+      if (!skipRestore && lastFocus && document.contains(lastFocus)) lastFocus.focus();
+      else if (!skipRestore) { const hh = $('#d-panel h3'); if (hh) hh.focus(); }
+      skipRestore = false;
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    $$('[data-close]', dlg).forEach((b) => b.addEventListener('click', () => dlg.close()));
+    $$('[data-print]', dlg).forEach((b) => b.addEventListener('click', () => window.print()));
+  });
+  const dlgPack = $('#dlg-pack');
+  $$('[data-open-pack]').forEach((b) => b.addEventListener('click', () => openDialog(dlgPack)));
+  /* ---------- 4-step food safety demo ---------- */
+  let step = 1;
+  function siteRow(name, meta, cls, on) {
+    return '<li class="' + cls + (on ? ' on' : '') + '"><i></i><div><b>' + esc(name) + '</b><small>' + esc(meta) + '</small></div></li>';
+  }
+  function renderDemo(focus) {
+    const l2 = [null, ['acc', t('l2m1')], ['bad', t('l2m2')], ['warn', t('l2m3')], ['ok', t('l2m4')]][step];
+    $('#d-sites').innerHTML = siteRow(t('l1'), t('l1m'), 'ok') + siteRow(t('l2'), l2[1], l2[0], true) + siteRow(t('l3'), t('l3m'), 'warn') + siteRow(t('l4'), t('l4m'), 'ok');
+    $('#d-clock').textContent = ['', '06:42 AM', '06:42 AM', '07:08 AM', '07:31 AM'][step];
+    const sr = '<span class="sr-only">' + esc(t('step', { n: step })) + '. </span>';
+    let h = '';
+    if (step === 1) {
+      h = '<p class="p-time acc tnum">' + sr + esc(t('t1')) + '</p><h3 tabindex="-1">' + esc(t('h1')) + '</h3><p>' + esc(t('p1')) + '</p>' +
+        '<div class="read tnum"><b>158.4 °F</b><small>' + esc(t('m3')) + ' ≥ 165.0 °F</small></div>' +
+        '<div class="mgrid"><div><small>' + esc(t('m1')) + '</small><b>' + esc(t('m1v')) + '</b></div><div><small>' + esc(t('m2')) + '</small><b>' + esc(t('m2v')) + '</b></div></div>' +
+        '<div class="acts"><button type="button" class="abtn" data-act="next">' + esc(t('a1')) + ' →</button></div>';
+    } else if (step === 2) {
+      const ok = (txt) => '<li><span class="ck">✓</span><div>' + esc(txt) + '</div></li>';
+      h = '<p class="p-time tnum">' + sr + esc(t('t2')) + '</p><h3 tabindex="-1">' + esc(t('h2')) + '</h3><p>' + esc(t('p2')) + '</p>' +
+        '<ul class="checks"><li class="fail"><span class="ck">!</span><div>' + esc(t('k1')) + '<small>' + esc(t('k1m')) + '</small></div></li>' + ok(t('k2')) + ok(t('k3')) + ok(t('k4')) + '</ul>' +
+        '<div class="acts"><button type="button" class="abtn" data-act="next">' + esc(t('a2')) + ' →</button></div>';
+    } else if (step === 3) {
+      h = '<p class="p-time okc tnum">' + sr + esc(t('t3')) + '</p><h3 tabindex="-1">' + esc(t('h3')) + '</h3><p>' + esc(t('p3')) + '</p>' +
+        '<div class="trail tnum"><div><small>' + esc(t('v1')) + '</small><b>158.4 °F</b><small>' + esc(t('v1m')) + '</small></div><div class="v2"><small>' + esc(t('v2')) + '</small><b>167.2 °F</b><small>' + esc(t('v2m')) + '</small></div></div>' +
+        '<div class="acts"><button type="button" class="abtn" data-act="next">' + esc(t('a3')) + ' →</button></div>';
+    } else {
+      h = '<p class="p-time okc tnum">' + sr + esc(t('t4')) + '</p><h3 tabindex="-1">' + esc(t('h4')) + '</h3><p>' + esc(t('p4')) + '</p>' +
+        '<div class="mini-rep tnum"><div class="row"><span>' + esc(t('r1')) + '</span><b>' + esc(t('r1v')) + '</b></div><div class="row"><span>' + esc(t('r2')) + '</span><b>' + esc(t('r2v')) + '</b></div><div class="row"><span>' + esc(t('r3')) + '</span><b>' + esc(t('r3v')) + '</b></div></div>' +
+        '<div class="acts"><button type="button" class="abtn" data-act="pack">' + esc(t('a4')) + '</button><button type="button" class="abtn sec2" data-act="restart">' + esc(t('restart')) + '</button></div>';
+    }
+    const panel = $('#d-panel');
+    panel.innerHTML = h;
+    $('#d-count').textContent = '0' + step + ' / 04';
+    $$('#d-steps button').forEach((b) => {
+      const n = Number(b.dataset.go);
+      if (n === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      b.classList.toggle('done', n < step);
+    });
+    if (focus) { const hh = $('h3', panel); if (hh) hh.focus({ preventScroll: true }); }
+  }
+  $('#d-panel').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'next') { step = Math.min(step + 1, 4); renderDemo(true); }
+    else if (act === 'pack') { openDialog(dlgPack); }
+    else if (act === 'restart') { step = 1; renderDemo(true); }
+  });
+  $$('#d-steps button').forEach((b) => b.addEventListener('click', () => { step = Number(b.dataset.go); renderDemo(false); }));
+
+  /* ---------- Plant fit checker ---------- */
+  const fLines = $('#f-lines'), fHeads = $('#f-heads'), fMulti = $('#f-multi'), fBi = $('#f-bi'), fCompany = $('#f-company'), fName = $('#f-name');
+  const fwBoxes = $$('.fw input[type=checkbox]');
+  function readInt(input, max) {
+    const raw = input.value.trim();
+    if (raw === '') return null;
+    const n = Number(raw);
+    return Number.isInteger(n) && n >= 1 && n <= max ? n : NaN;
+  }
+  function evaluate() {
+    const lines = readInt(fLines, 99), heads = readInt(fHeads, 9999);
+    fLines.setAttribute('aria-invalid', String(Number.isNaN(lines)));
+    fHeads.setAttribute('aria-invalid', String(Number.isNaN(heads)));
+    if (Number.isNaN(lines) || Number.isNaN(heads)) return { state: 'error' };
+    if (lines === null || heads === null) return { state: 'empty' };
+    const multi = fMulti.checked;
+    const fw = fwBoxes.filter((b) => b.checked).map((b) => b.value);
+    const custom = multi || lines > CONFIG.limits.maxLines;
+    return { state: 'ok', lines, heads, multi, fw, bi: fBi.checked, tier: custom ? 'custom' : 'pilot' };
+  }
+  function tierText(r) {
+    return r.tier === 'custom' ? t('tierCustom') : t('tierPilot') + ' (' + money(CONFIG.pilot.price) + t('perPlant') + ')';
+  }
+  function inquiry(r) {
+    const subject = t('subj', { lines: r.lines, heads: r.heads });
+    const body = t('body', {
+      founder: CONFIG.founderName, lines: r.lines, heads: r.heads, multi: r.multi ? t('yes') : t('no'),
+      fw: r.fw.length ? r.fw.map((k) => FW_NAMES[k]).join(', ') : t('none'), bi: r.bi ? t('yes') : t('no'),
+      tier: tierText(r), company: fCompany.value.trim(), name: fName.value.trim()
+    });
+    return { subject, body };
+  }
+  function renderFit() {
+    const out = $('#fit-result');
+    const r = evaluate();
+    $('#fit-err').textContent = r.state === 'error' ? t('fitErr') : '';
+    if (r.state !== 'ok') {
+      out.className = 'result-panel';
+      out.innerHTML = '<h3>' + esc(t('yourTier')) + '</h3><p class="r-empty">' + esc(t('fitEmpty')) + '</p>';
+      return;
+    }
+    const max = CONFIG.limits.maxLines;
+    const why = r.tier === 'pilot' ? t('whyPilot', { lines: r.lines, max }) : (r.multi ? t('whyMulti') : t('whyLines', { lines: r.lines, max }));
+    const price = r.tier === 'pilot'
+      ? '<b class="tnum" style="font-size:22px;color:var(--ink)">' + money(CONFIG.pilot.price) + '</b>' + esc(t('perPlant'))
+      : esc(t('customPrice', { lo: money(CONFIG.custom.rangeLow), hi: money(CONFIG.custom.rangeHigh) }));
+    let warn = '';
+    if (r.heads > CONFIG.limits.maxHeadcount) warn = t('warnBig', { heads: r.heads });
+    else if (r.heads < CONFIG.limits.minHeadcount) warn = t('warnSmall', { heads: r.heads });
+    let items = [];
+    if (r.fw.length) {
+      items = t('base').slice();
+      r.fw.forEach((k) => { items = items.concat(t('fw')[k]); });
+      if (r.bi) items.push(t('bi'));
+    }
+    const list = r.fw.length
+      ? '<p class="r-sub">' + esc(t('seeds')) + '</p><ul class="ticks">' + items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+      : '<p class="r-why">' + esc(t('noFw')) + '</p>';
+    const q = inquiry(r);
+    const mailto = 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent(q.subject) + '&body=' + encodeURIComponent(q.body.replace(/\n/g, '\r\n'));
+    let actions = '<a class="btn btn-primary" href="' + esc(mailto) + '">' + esc(t('mail')) + '</a>' +
+      '<button class="btn btn-ghost" type="button" id="copy-inq">' + esc(t('copy')) + '</button>';
+    if (CONFIG.bookingUrl) actions += '<a class="btn btn-ghost" href="' + esc(CONFIG.bookingUrl) + '" target="_blank" rel="noopener">' + esc(t('book')) + '</a>';
+    if (CONFIG.webhookUrl) actions += '<button class="btn btn-ghost" type="button" id="send-inq">' + esc(t('send')) + '</button>';
+    out.className = 'result-panel' + (r.tier === 'custom' ? ' r-custom' : '');
+    out.innerHTML = '<h3>' + esc(r.tier === 'custom' ? t('tierCustom') : t('tierPilot')) + '</h3><p class="r-price">' + price + '</p>' +
+      '<p class="r-why">' + esc(why) + '</p>' + (warn ? '<p class="r-warn">' + esc(warn) + '</p>' : '') + list +
+      '<div class="r-actions">' + actions + '</div><p class="copied" id="copy-msg" role="status"></p><p class="r-note">' + esc(t('noPay')) + '</p>';
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  $('#fit-result').addEventListener('click', async (e) => {
+    const r = evaluate();
+    if (r.state !== 'ok') return;
+    const q = inquiry(r);
+    const msg = $('#copy-msg');
+    if (e.target.closest('#copy-inq')) {
+      const ok = await copyText('To: ' + CONFIG.contactEmail + '\nSubject: ' + q.subject + '\n\n' + q.body);
+      msg.textContent = ok ? t('copied', { email: CONFIG.contactEmail }) : t('copyFail');
+    } else if (e.target.closest('#send-inq')) {
+      const btn = e.target.closest('#send-inq');
+      btn.disabled = true; msg.textContent = t('sending');
+      try {
+        const res = await fetch(CONFIG.webhookUrl, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product: 'whagons-food-safety', lang, lines: r.lines, headcount: r.heads, multiSite: r.multi, frameworks: r.fw, bilingual: r.bi, tier: r.tier, company: fCompany.value.trim(), name: fName.value.trim(), subject: q.subject, message: q.body })
+        });
+        msg.textContent = res.ok ? t('sent') : t('sendFail');
+      } catch (err) { msg.textContent = t('sendFail'); }
+      btn.disabled = false;
+    }
+  });
+  $('#fit-form').addEventListener('input', renderFit);
+  $('#fit-form').addEventListener('change', renderFit);
+  $('#fit-form').addEventListener('submit', (e) => e.preventDefault());
+
+  $$('.lang button').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
+  $('#yr').textContent = String(new Date().getFullYear());
+  let initial = CONFIG.defaultLang || 'en';
+  try { const st = localStorage.getItem('wf-lang'); if (st) initial = st; } catch (e) {}
+  try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') initial = q; } catch (e) {}
+  applyLang(initial, false);
+})();
+</script>
+</body>
+</html>
