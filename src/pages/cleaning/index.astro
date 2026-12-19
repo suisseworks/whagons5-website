@@ -3,6 +3,7 @@
 // (outreach domain whagonscleaning.com forwards here). Self-contained: inline
 // CSS and vanilla JS, no site header/footer, no trackers. Prices, limits and
 // contact routing live in the CONFIG object at the top of the first <script>.
+// Product screenshots live in public/verticals/.
 import Wordmark from '../../components/verticals/Wordmark.astro';
 ---
 <!doctype html>
@@ -16,294 +17,410 @@ import Wordmark from '../../components/verticals/Wordmark.astro';
 <meta property="og:url" content="https://cleaning.whagons.com/">
 <meta property="og:title" content="Whagons Cleaning: did someone cover the shift, and can you prove it?">
 <meta property="og:description" content="Shift check-ins, backup dispatch, inspections, client service reports and California AB 1978 / AB 547 records in one bilingual workspace. From $99/month per company.">
-<meta name="theme-color" content="#F7F5F1">
+<meta name="theme-color" content="#0B1320">
 <link rel="canonical" href="https://cleaning.whagons.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3Cpath fill='%23fff' d='M20 41c-3 0-6-1-8-3l-6-6c3-3 7-3 10 0l2 2c2 2 4 2 6 0l10-10c3-3 7-3 10 0L30 38c-3 2-6 3-10 3Z'/%3E%3Cpath fill='%23ffd9cc' d='M37 41c-3 0-6-1-8-3l-2-2 5-4 2 1c1 2 4 2 5 0l10-9c3-3 7-3 10 0L45 38c-2 2-5 3-8 3Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1320'/%3E%3Cpath fill='%23D2320C' d='M20 41c-3 0-6-1-8-3l-6-6c3-3 7-3 10 0l2 2c2 2 4 2 6 0l10-10c3-3 7-3 10 0L30 38c-3 2-6 3-10 3Z'/%3E%3Cpath fill='%232DD4BF' d='M37 41c-3 0-6-1-8-3l-2-2 5-4 2 1c1 2 4 2 5 0l10-9c3-3 7-3 10 0L45 38c-2 2-5 3-8 3Z'/%3E%3C/svg%3E">
 <style is:inline>
 :root{
-  --bg:#F7F5F1; --surface:#FFFFFF; --surface-2:#F1EDE6; --ink:#14171F; --ink-2:#464D5B; --ink-3:#5F6676;
-  --line:#E2DCD2; --line-2:#D3CBBE; --brand:#D2320C;
-  --accent:#0F766E; --accent-ink:#0B5C56; --accent-soft:#E3F2EF;
-  --amber:#B45309; --amber-soft:#FEF3C7; --amber-line:#F3D58A;
-  --ok:#15803D; --ok-soft:#E6F4EA; --bad:#B91C1C; --bad-soft:#FDECEC;
-  --radius:16px; --radius-sm:10px;
-  --shadow:0 1px 2px rgba(20,23,31,.05),0 10px 30px rgba(20,23,31,.06);
-  --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --night:#0B1320; --night-2:#0E1726; --night-surf:#131E30; --night-row:#18263D;
+  --night-line:#263752; --night-line-2:#354B6E;
+  --night-ink:#F8FAFC; --night-ink-2:#CBD5E1; --night-ink-3:#94A3B8;
+  --night-warn-bg:#2B1F0E; --night-warn-ink:#FCD34D; --night-warn-sub:#FDE68A;
+  --teal-bright:#2DD4BF; --teal-bright-h:#5EEAD4; --teal-bright-ink:#04201C;
+  --teal-on-dark:#5EEAD4;
+
+  --white:#FFFFFF; --mist:#F4F7FA; --mist-2:#EBF0F6;
+  --line:#D5DFEA; --line-2:#B8C6D8;
+  --ink:#0B1320; --ink-2:#334155; --ink-3:#475569;
+  --brand:#D2320C;
+  --teal:#0B5D56; --teal-h:#084742; --teal-soft:#DFF5F2; --teal-ink:#07423D;
+  --ok:#0F5132; --ok-soft:#E3F5EC;
+  --warn:#7C2D12; --warn-soft:#FEF3C7; --warn-line:#E6BE6C;
+  --bad:#991B1B; --bad-soft:#FEE2E2;
+
+  --radius:12px; --radius-sm:8px;
+  --font-display:"Avenir Next","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{
+  margin:0;background:var(--white);color:var(--ink);
+  font-family:var(--font);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  caret-color:var(--teal);
+}
+::selection{background:var(--teal-soft);color:var(--ink)}
 img,svg{display:block;max-width:100%}
-a{color:var(--accent-ink)}
-h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
-p{margin:0}
+a{color:var(--teal-ink);text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.14;letter-spacing:-.022em;margin:0;text-wrap:balance}
+p,li{margin:0;text-wrap:pretty}
 button,input{font:inherit;color:inherit}
 .tnum{font-variant-numeric:tabular-nums}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.wrap-wide{max-width:1340px;margin:0 auto;padding:0 24px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+.skip{position:absolute;left:16px;top:-64px;background:var(--night);color:var(--night-ink);padding:12px 16px;border-radius:var(--radius-sm);z-index:100;text-decoration:none;font-weight:700}
 .skip:focus{top:12px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid transparent;font-weight:650;font-size:15px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;white-space:nowrap}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent-ink)}
-.btn-ghost{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--ink-3)}
-.btn-sm{min-height:38px;padding:7px 14px;font-size:14px}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-@media (max-width:560px){.btn{white-space:normal;text-align:center}.hero-ctas .btn{flex:1 1 100%;min-width:0;flex-wrap:wrap;column-gap:5px;row-gap:0}}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:12px 20px;border-radius:var(--radius-sm);
+  border:1px solid transparent;font-weight:700;font-size:15px;line-height:1.2;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background-color .18s cubic-bezier(.16,1,.3,1),border-color .18s cubic-bezier(.16,1,.3,1),color .18s cubic-bezier(.16,1,.3,1);
+}
+.btn-primary{background:var(--teal);color:var(--white)}
+.btn-primary:hover{background:var(--teal-h)}
+.btn-bright{background:var(--teal-bright);color:var(--teal-bright-ink)}
+.btn-bright:hover{background:var(--teal-bright-h)}
+.btn-ghost{background:var(--white);border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{background:var(--mist);border-color:var(--ink-3)}
+.btn-dark-ghost{background:var(--night-surf);border-color:var(--night-line-2);color:var(--night-ink)}
+.btn-dark-ghost:hover{background:var(--night-row);border-color:var(--teal-on-dark)}
+.btn-sm{min-height:40px;padding:9px 16px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+@media (max-width:560px){
+  .btn{white-space:normal;text-align:center}
+  .hero-ctas .btn,.close-ctas .btn{flex:1 1 100%;min-width:0}
+}
 
 /* Header */
-.site-header{position:sticky;top:0;z-index:40;background:rgba(247,245,241,.92);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:16px;min-height:64px}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
-.brand svg{width:112px;height:28px}
-.brand-label{font-weight:700;font-size:15px;padding-left:10px;border-left:1px solid var(--line-2);color:var(--accent-ink);letter-spacing:-.01em}
-.nav{display:flex;gap:22px;margin-left:auto;font-size:14.5px}
-.nav a{color:var(--ink-2);text-decoration:none;font-weight:550}
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:var(--white);border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:20px;min-height:66px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex-shrink:0}
+.brand svg{width:116px;height:29px}
+.brand-label{
+  font-family:var(--font-display);font-weight:700;font-size:15px;
+  padding-left:12px;border-left:1px solid var(--line-2);color:var(--teal-ink);
+}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.nav a{color:var(--ink-2);text-decoration:none;font-weight:600;padding:8px 0}
 .nav a:hover{color:var(--ink)}
-.bar-right{display:flex;align-items:center;gap:10px}
-.lang{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;background:var(--surface)}
-.lang button{border:0;background:none;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink-3);min-width:38px;min-height:32px}
-.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.bar-right{display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;background:var(--mist)}
+.lang button{
+  border:0;background:transparent;padding:6px 12px;border-radius:999px;
+  font-size:13px;font-weight:700;cursor:pointer;color:var(--ink-2);min-width:40px;min-height:34px;
+}
+.lang button[aria-pressed="true"]{background:var(--night);color:var(--white)}
 @media (max-width:940px){.nav{display:none}.bar-right{margin-left:auto}}
-@media (max-width:520px){.bar-cta{display:none}.brand svg{width:96px;height:24px}.brand-label{font-size:14px}}
+@media (max-width:520px){.bar-cta{display:none}.brand svg{width:98px;height:24px}.brand-label{font-size:14px}}
 
-/* Hero */
-.hero{padding:56px 0 64px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:start}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:18px}
-.kicker::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--brand)}
-.hero h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.035em;margin-bottom:20px;max-width:14ch}
-.hero .sub{font-size:18px;color:var(--ink-2);max-width:52ch;margin-bottom:28px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);padding-top:20px;margin:0;list-style:none;padding-left:0}
-.facts li{padding-right:16px}
-.facts strong{display:block;font-size:15px}
-.facts span{font-size:13.5px;color:var(--ink-3)}
-@media (max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero h1{max-width:18ch}}
-@media (max-width:560px){.hero{padding:36px 0 48px}.facts{grid-template-columns:1fr;gap:12px}.hero .sub{font-size:16.5px}}
+/* Hero: Night-Shift Operations Band */
+.hero{background:var(--night);color:var(--night-ink);padding:52px 0 64px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:36px 48px;align-items:end;margin-bottom:36px}
+.hero h1{font-size:clamp(34px,4vw,52px);letter-spacing:-.03em;color:var(--night-ink);max-width:16ch}
+.hero .sub{font-size:17px;line-height:1.62;color:var(--night-ink-2);max-width:54ch;margin-bottom:22px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
+  border-top:1px solid var(--night-line);padding:18px 0 0;margin:0 0 36px;list-style:none;
+}
+.facts strong{display:block;font-size:15px;color:var(--night-ink);margin-bottom:2px}
+.facts span{font-size:13.5px;color:var(--night-ink-3);line-height:1.45;display:block}
+@media (max-width:980px){.hero-top{grid-template-columns:1fr;gap:20px}.hero h1{max-width:20ch}}
+@media (max-width:600px){.hero{padding:36px 0 48px}.facts{grid-template-columns:1fr;gap:12px}}
 
-/* Demo */
-.demo{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
-.demo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface-2);flex-wrap:wrap}
-.demo-title{font-weight:700;font-size:14px}
-.demo-title small{display:block;font-weight:500;color:var(--ink-3);font-size:12.5px}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px dashed var(--line-2);color:var(--ink-3);background:var(--surface)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:14px 18px 0;margin:0;list-style:none}
-.steps li{height:4px;border-radius:4px;background:var(--line)}
-.steps li.done{background:var(--accent)}
-.steps li.now{background:linear-gradient(90deg,var(--accent) 50%,var(--line) 50%)}
-.demo-body{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:0}
-.sites{list-style:none;margin:0;padding:12px 10px 16px 18px;border-right:1px solid var(--line)}
-.sites li{display:flex;align-items:flex-start;gap:10px;padding:10px 8px;border-radius:10px;font-size:13.5px}
-.sites li + li{border-top:1px solid #F0EBE3}
-.sites .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px;background:var(--line-2)}
-.sites .ok .dot{background:var(--ok)}
-.sites .warn{background:var(--amber-soft)}
-.sites .warn .dot{background:var(--amber);box-shadow:0 0 0 4px rgba(180,83,9,.18)}
-.sites .site-name{font-weight:650;display:block;line-height:1.25}
-.sites .site-meta{display:block;color:var(--ink-3);font-size:12.5px}
-.sites .site-main{flex:1;min-width:0}
-.sites .site-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.sites .site-time{font-size:12px;color:var(--ink-3);white-space:nowrap}
-.sites .warn .site-time{color:var(--amber);font-weight:700}
-.panel{padding:18px 20px 20px;min-height:360px;display:flex;flex-direction:column}
-.p-time{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--amber);margin-bottom:6px}
-.p-time.okc{color:var(--ok)}
-.p-time.acc{color:var(--accent-ink)}
-.panel h3{font-size:19px;margin-bottom:8px}
-.panel p{font-size:14.5px;color:var(--ink-2)}
-.cands{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
-.cand{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}
-.cand.pick{border-color:var(--accent);background:var(--accent-soft)}
-.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:var(--surface-2);flex-shrink:0}
-.cand.pick .avatar{background:var(--accent);color:#fff}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+/* Real Whagons Lite Product Showcase */
+.showcase{
+  background:var(--night-surf);border:1px solid var(--night-line-2);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.44);
+}
+.sc-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:12px 18px;background:var(--night-2);border-bottom:1px solid var(--night-line);
+}
+.sc-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.sc-tab{
+  border:1px solid transparent;background:transparent;color:var(--night-ink-2);
+  padding:8px 14px;border-radius:var(--radius-sm);font-size:13.5px;font-weight:700;
+  cursor:pointer;min-height:38px;transition:background-color .15s,color .15s,border-color .15s;
+}
+.sc-tab:hover{background:var(--night-row);color:var(--night-ink)}
+.sc-tab[aria-selected="true"]{background:var(--teal-bright);color:var(--teal-bright-ink);border-color:var(--teal-bright)}
+.sc-note{font-size:12.5px;font-weight:600;color:var(--night-ink-3)}
+.sc-stage{
+  position:relative;background:#0D1524;padding:16px;
+}
+.sc-frame{
+  display:block;width:100%;height:auto;
+  border-radius:8px;border:1px solid var(--night-line);background:#FFFFFF;
+}
+.sc-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:14px 18px;background:var(--night-2);border-top:1px solid var(--night-line);
+}
+.sc-cap{font-size:14px;line-height:1.5;color:var(--night-ink-2);max-width:72ch}
+.sc-cap strong{color:var(--night-ink);margin-right:6px}
+.sc-actions{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:640px){.sc-stage{padding:10px}.sc-bar,.sc-foot{padding:12px}}
+
+/* Clean Alabaster Document Bundle Viewer (Replaces ASCII tree) */
+.bundle{border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;background:var(--white)}
+.bundle-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;background:var(--mist);border-bottom:1px solid var(--line);
+}
+.bundle-zip{font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--ink);word-break:break-all}
+.bundle-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;
+  background:var(--ok-soft);color:var(--ok);font-size:12px;font-weight:700;white-space:nowrap;
+}
+.bundle-list{list-style:none;margin:0;padding:0}
+.bundle-row{
+  display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;
+  padding:12px 16px;border-bottom:1px solid var(--line);
+}
+.bundle-row:last-child{border-bottom:0}
+.ftype{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.03em;
+  padding:4px 6px;border-radius:5px;text-transform:uppercase;
+}
+.ft-csv{background:var(--teal-soft);color:var(--teal-ink)}
+.ft-json{background:var(--mist-2);color:var(--ink-2)}
+.ft-dir{background:var(--warn-soft);color:var(--warn)}
+.bundle-file{font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--ink);word-break:break-word;display:block}
+.bundle-desc{font-size:13.5px;color:var(--ink-2);line-height:1.48;margin-top:2px;display:block}
+.bundle-perm{
+  margin-top:14px;padding:12px 14px;border-radius:var(--radius-sm);
+  background:var(--mist);border:1px solid var(--line);font-size:13.5px;color:var(--ink-2);line-height:1.5;
+}
+
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:6px;white-space:nowrap}
 .b-ok{background:var(--ok-soft);color:var(--ok)}
-.b-no{background:var(--surface-2);color:var(--ink-3)}
-.b-warn{background:var(--amber-soft);color:var(--amber)}
-.b-bad{background:var(--bad-soft);color:var(--bad)}
-.cand .badge{margin-left:auto}
-.checks{list-style:none;padding:0;margin:14px 0 0;font-size:13.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.checks li{display:flex;gap:10px;align-items:center;padding:8px 12px}
-.checks li + li{border-top:1px solid #F0EBE3}
-.checks .mark{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0;color:#fff;background:var(--ok)}
-.checks .fail .mark{background:var(--bad)}
-.checks .fix{background:#FBFAF7;color:var(--ink-2);padding-left:40px;font-size:13px}
-.scores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.score{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.score b{display:block;font-size:22px;letter-spacing:-.02em}
-.score span{font-size:12.5px;color:var(--ink-3)}
-.facts-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.facts-mini div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
-.facts-mini b{display:block;font-size:15px}
-.p-actions{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px}
-.demo-foot{padding:10px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);background:#FBFAF7}
-@media (max-width:640px){.demo-body{grid-template-columns:1fr}.sites{border-right:0;border-bottom:1px solid var(--line);padding:8px 10px}.panel{min-height:0}}
-
 /* Sections */
 section{scroll-margin-top:72px}
-.sec{padding:80px 0;border-top:1px solid var(--line)}
-.sec-head{max-width:720px;margin-bottom:36px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:12px}
-.sec h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.03em;margin-bottom:14px}
-.sec-head p{color:var(--ink-2);font-size:17px}
-@media (max-width:560px){.sec{padding:56px 0}}
+.sec{padding:84px 0}
+.sec-mist{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:68ch;margin-bottom:44px}
+.sec h2{font-size:clamp(28px,3.1vw,38px);letter-spacing:-.025em;margin-top:0;margin-bottom:14px}
+.sec-head p{color:var(--ink-2);font-size:17px;line-height:1.62;max-width:64ch}
+@media (max-width:560px){.sec{padding:56px 0}.sec-head{margin-bottom:32px}}
 
-/* Compliance */
-.ca-wrap{background:var(--ink);color:#EEF0F3;border-radius:24px;padding:36px;position:relative;overflow:hidden}
-.ca-wrap .eyebrow{color:#7DD3C7}
-.ca-wrap h2{color:#fff}
-.ca-wrap .sec-head p{color:#C3C8D1}
-.ca-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.ca-card{background:#1D212B;border:1px solid #2C3240;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.ca-card .num{font-family:var(--mono);font-size:12px;color:#9AA2B1}
-.ca-card h3{font-size:16px;color:#fff;letter-spacing:-.01em}
-.ca-card p{font-size:13.5px;color:#C3C8D1}
-.ca-stat{margin-top:auto;padding-top:12px;border-top:1px solid #2C3240}
-.ca-stat b{display:block;font-size:22px;color:#fff;letter-spacing:-.02em}
-.ca-stat span{font-size:12.5px;color:#9AA2B1}
-.meter{height:6px;border-radius:6px;background:#2C3240;margin-top:8px;overflow:hidden}
-.meter i{display:block;height:100%;background:#5EC4B6;border-radius:6px}
-.meter.amber i{background:#F5B94A}
-.ca-foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:24px}
-.ca-foot .note{font-size:14px;color:#C3C8D1;max-width:60ch}
-.ca-foot .btn-primary{background:#5EC4B6;color:#0B1F1D}
-.ca-foot .btn-primary:hover{background:#7DD3C7}
-.ca-legal{margin-top:14px;font-size:12.5px;color:#9AA2B1}
-.ca-wrap .tag{background:transparent;border-color:#3A4150;color:#9AA2B1}
-@media (max-width:980px){.ca-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.ca-wrap{padding:24px 18px;border-radius:18px}.ca-grid{grid-template-columns:1fr}}
+/* Guided Setup: Ruled Horizontal Timeline (NO cards) */
+.setup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;list-style:none;padding:0;margin:0}
+.setup li{border-top:2px solid var(--ink);padding-top:22px}
+.setup h3{font-size:22px;margin-top:0;margin-bottom:10px;color:var(--ink)}
+.setup p{color:var(--ink-2);font-size:16px;line-height:1.6;max-width:38ch}
+.setup .step-meta{margin-top:14px;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--teal-ink)}
+@media (max-width:860px){.setup{grid-template-columns:1fr;gap:28px}}
 
-/* Setup */
-.setup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}
-.setup li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.setup li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;margin-bottom:16px}
-.setup h3{font-size:18px;margin-bottom:8px}
-.setup p{color:var(--ink-2);font-size:15px}
-@media (max-width:860px){.setup{grid-template-columns:1fr}}
+/* California AB 1978 Full-Bleed Dark Band (4-col hairline ledger, ZERO nested cards) */
+.ca-band{background:var(--night-2);color:var(--night-ink);padding:88px 0}
+.ca-band h2{color:var(--night-ink)}
+.ca-band .sec-head p{color:var(--night-ink-2)}
+.ca-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--night-line);border-bottom:1px solid var(--night-line);
+}
+.ca-item{
+  padding:28px 24px 28px 0;display:flex;flex-direction:column;gap:10px;
+  border-right:1px solid var(--night-line);
+}
+.ca-item:not(:first-child){padding-left:24px}
+.ca-item:last-child{border-right:0;padding-right:0}
+.ca-item h3{font-size:19px;color:var(--night-ink);line-height:1.25;margin-top:4px;margin-bottom:4px}
+.ca-item p{font-size:15px;line-height:1.58;color:var(--night-ink-2)}
+.ca-stat{margin-top:auto;padding-top:18px}
+.ca-stat b{display:block;font-family:var(--font-display);font-size:28px;color:var(--night-ink);letter-spacing:-.02em;line-height:1.1}
+.ca-stat span{display:block;font-size:13px;color:var(--night-ink-3);margin-top:4px}
+.meter{height:6px;border-radius:3px;background:var(--night-line);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal-bright);border-radius:3px}
+.meter.amber i{background:var(--night-warn-ink)}
+.ca-foot{
+  display:flex;flex-wrap:wrap;gap:20px;align-items:center;
+  justify-content:space-between;margin-top:32px;
+}
+.ca-note{font-size:15px;color:var(--night-ink-2);max-width:60ch;line-height:1.55}
+.ca-legal{margin-top:14px;font-size:13px;color:var(--night-ink-3);max-width:66ch}
+@media (max-width:980px){
+  .ca-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ca-item{padding:24px;border-bottom:1px solid var(--night-line)}
+  .ca-item:nth-child(even){border-right:0}
+  .ca-item:nth-last-child(-n+2){border-bottom:0}
+}
+@media (max-width:600px){
+  .ca-band{padding:56px 0}
+  .ca-grid{grid-template-columns:1fr}
+  .ca-item,.ca-item:not(:first-child){padding:22px 0;border-right:0;border-bottom:1px solid var(--night-line)}
+  .ca-item:last-child{border-bottom:0}
+}
 
 /* Pricing */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
-.plan.feat{border:2px solid var(--accent);box-shadow:var(--shadow)}
-.plan-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:6px;flex-wrap:wrap}
-.plan h3{font-size:20px}
-.plan .who{color:var(--ink-3);font-size:14.5px;margin-bottom:18px}
-.price{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
-.price b{font-size:46px;letter-spacing:-.04em;line-height:1}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.plan{
+  background:var(--white);border:1px solid var(--line-2);
+  border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+}
+.plan-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:12px 28px;font-family:var(--mono);font-size:12.5px;font-weight:700;
+  border-bottom:1px solid var(--line);background:var(--mist-2);color:var(--ink-2);
+}
+.plan.feat{border-color:var(--teal)}
+.plan.feat .plan-bar{background:var(--night);color:var(--teal-on-dark);border-bottom-color:var(--night-line)}
+.plan.feat .plan-bar span:last-child{color:var(--night-ink-2);font-family:var(--font);font-weight:600}
+.plan-body{padding:28px;display:flex;flex-direction:column;flex:1}
+.plan-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.plan h3{font-size:23px;color:var(--ink)}
+.plan .who{color:var(--ink-3);font-size:15px;margin-bottom:20px}
+.price{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.price b{font-family:var(--font-display);font-size:48px;letter-spacing:-.035em;line-height:1;color:var(--ink)}
 .price span{color:var(--ink-3);font-size:15px}
-.plan .limits{font-size:14px;color:var(--ink-2);margin-bottom:18px}
-.ticks{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:9px;font-size:15px}
-.ticks li{display:flex;gap:10px}
-.ticks li::before{content:"";width:16px;height:16px;flex-shrink:0;margin-top:4px;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.9' fill='none' stroke='%230B5C56' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan .limits{font-size:14.5px;font-weight:600;color:var(--ink-2);margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.ticks{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:11px;font-size:15.5px;color:var(--ink-2)}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks li::before{
+  content:"";width:18px;height:18px;flex-shrink:0;margin-top:3px;border-radius:50%;
+  background:var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.9' fill='none' stroke='%2307423D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;
+}
 .plan .btn{margin-top:auto;align-self:flex-start}
-.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
-.terms > div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.terms h3{font-size:15px;margin-bottom:10px}
-.terms ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px;display:grid;gap:6px}
+
+.terms{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;
+  margin-top:32px;padding-top:28px;border-top:1px solid var(--line-2);
+}
+.terms h3{font-size:18px;margin-top:0;margin-bottom:12px;color:var(--ink)}
+.terms ul{margin:0;padding-left:20px;color:var(--ink-2);font-size:15px;display:grid;gap:8px}
 @media (max-width:860px){.plans,.terms{grid-template-columns:1fr}}
 
-/* Fit checker */
-.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
-.field{display:grid;gap:6px;margin-bottom:16px}
-.field label,.legend{font-weight:650;font-size:14.5px}
-.field .hint{font-size:13px;color:var(--ink-3)}
-.field input[type=number],.field input[type=text]{width:100%;min-height:46px;border:1px solid var(--line-2);border-radius:12px;padding:10px 14px;background:#fff;font-size:16px}
-.field input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(15,118,110,.2)}
+/* Team Fit Checker */
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.fit-panel{background:var(--mist);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.result-panel{background:var(--white);border:1px solid var(--line-2);border-radius:var(--radius);padding:28px;position:sticky;top:84px}
+.field{display:grid;gap:6px;margin-bottom:18px}
+.field label,.legend{font-weight:700;font-size:15px;color:var(--ink)}
+.field .hint{font-size:13.5px;color:var(--ink-3)}
+.field input[type=number],.field input[type=text]{
+  width:100%;min-height:46px;border:1px solid var(--line-2);border-radius:var(--radius-sm);
+  padding:11px 14px;background:var(--white);font-size:16px;color:var(--ink);
+}
+.field input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(11,93,86,.18)}
 .field input[aria-invalid="true"]{border-color:var(--bad)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.check{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line-2);border-radius:12px;cursor:pointer;margin-bottom:16px;background:#fff}
-.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex-shrink:0}
-.check b{display:block;font-size:14.5px}
-.check span{font-size:13px;color:var(--ink-3)}
-.optional{border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
-.optional .legend{display:block;margin-bottom:10px;color:var(--ink-2)}
-.err{color:var(--bad);font-size:13.5px;font-weight:600;min-height:1em}
-.result{position:sticky;top:84px}
-.result .r-label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);margin-bottom:8px}
-.result h3{font-size:24px;margin-bottom:4px}
-.result .r-price{font-size:15px;color:var(--ink-2);margin-bottom:14px}
-.result .r-why{font-size:14.5px;color:var(--ink-2);margin-bottom:16px}
-.result .ticks{font-size:14.5px;margin-bottom:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check-row{
+  display:flex;gap:12px;align-items:flex-start;padding:16px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  cursor:pointer;margin-bottom:18px;
+}
+.check-row input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);flex-shrink:0}
+.check-row b{display:block;font-size:15px;color:var(--ink)}
+.check-row span{display:block;font-size:13.5px;color:var(--ink-3);margin-top:2px}
+.optional .legend{display:block;margin-bottom:12px;color:var(--ink-2)}
+.err{color:var(--bad);font-size:14px;font-weight:700;min-height:1.2em}
+.result-panel h3{font-size:26px;margin-top:0;margin-bottom:6px;color:var(--ink)}
+.result-panel .r-price{font-size:16px;color:var(--ink-2);margin-bottom:14px}
+.result-panel .r-why{font-size:15px;color:var(--ink-2);margin-bottom:18px;max-width:52ch}
+.result-panel .ticks{font-size:15px;margin-bottom:22px}
 .r-actions{display:flex;flex-wrap:wrap;gap:10px}
-.r-note{font-size:13px;color:var(--ink-3);margin-top:14px}
-.r-empty{color:var(--ink-3);font-size:15px}
-.r-custom h3{color:var(--amber)}
-.copied{font-size:13px;color:var(--ok);font-weight:650;min-height:1.2em;margin-top:8px}
-@media (max-width:860px){.fit{grid-template-columns:1fr}.result{position:static}}
-@media (max-width:420px){.row2{grid-template-columns:1fr}}
+.r-note{font-size:13.5px;color:var(--ink-3);margin-top:14px}
+.r-empty{color:var(--ink-2);font-size:16px}
+.r-custom h3{color:var(--warn)}
+.copied{font-size:14px;color:var(--ok);font-weight:700;min-height:1.3em;margin-top:10px}
+@media (max-width:860px){.fit{grid-template-columns:1fr}.result-panel{position:static}}
+@media (max-width:440px){.row2{grid-template-columns:1fr}}
 
-/* FAQ */
-.faq{max-width:820px}
-.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
-.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:650;font-size:16.5px;position:relative}
+/* FAQ: Single Ruled List Container (NO stacked separate boxes) */
+.faq{max-width:860px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:8px 24px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  cursor:pointer;list-style:none;padding:18px 40px 18px 0;
+  font-weight:700;font-size:17px;color:var(--ink);position:relative;
+}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq summary::after{
+  content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;
+  border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);
+  transform:translateY(-70%) rotate(45deg);transition:transform .2s cubic-bezier(.16,1,.3,1);
+}
 .faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-.faq .a{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px}
-.faq .a .btn{margin-top:12px}
+.faq .a{padding:0 0 20px;color:var(--ink-2);font-size:16px;line-height:1.62;max-width:64ch}
+.faq .a .btn{margin-top:14px}
 
-/* Final + footer */
-.final{background:var(--accent);color:#fff;border-radius:24px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-.final h2{font-size:clamp(24px,3vw,32px);color:#fff;max-width:24ch}
-.final p{color:#D5EEEA;margin-top:8px}
-.final .btn-ghost{border-color:transparent}
-@media (max-width:560px){.final{padding:28px 20px}}
-footer{padding:40px 0 48px;font-size:14px;color:var(--ink-3)}
-.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+/* Founder Close & Footer */
+.close-band{background:var(--night);color:var(--night-ink);padding:64px 0}
+.close-inner{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.close-band h2{font-size:clamp(26px,3vw,34px);color:var(--night-ink);max-width:24ch;margin-bottom:8px}
+.close-band p{color:var(--night-ink-2);font-size:16px}
+.close-ctas{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:32px 0 40px;font-size:14px;color:var(--ink-3);background:var(--white);border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 .foot a{color:var(--ink-2)}
-.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 
 /* Dialogs */
-dialog{border:0;padding:0;border-radius:20px;max-width:min(720px,calc(100vw - 24px));width:100%;max-height:calc(100vh - 32px);box-shadow:0 30px 80px rgba(20,23,31,.35);color:var(--ink);background:var(--surface)}
-dialog::backdrop{background:rgba(20,23,31,.55)}
-.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
-.dlg-head h2{font-size:18px}
-.dlg-body{padding:20px}
-.dlg-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line);background:#FBFAF7;position:sticky;bottom:0}
-.x{border:1px solid var(--line-2);background:var(--surface);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:20px;line-height:1;flex-shrink:0}
+dialog{
+  border:1px solid var(--line-2);padding:0;border-radius:var(--radius);
+  max-width:min(740px,calc(100vw - 24px));width:100%;max-height:calc(100vh - 32px);
+  box-shadow:0 28px 72px rgba(0,0,0,.32);color:var(--ink);background:var(--white);
+}
+dialog::backdrop{background:rgba(11,19,32,.62)}
+.dlg-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px 24px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--white);z-index:1;
+}
+.dlg-head h2{font-size:20px}
+.dlg-body{padding:24px}
+.dlg-foot{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;
+  padding:16px 24px;border-top:1px solid var(--line);background:var(--mist);
+  position:sticky;bottom:0;
+}
+.x{border:1px solid var(--line-2);background:var(--white);width:40px;height:40px;border-radius:999px;cursor:pointer;font-size:20px;line-height:1;flex-shrink:0;color:var(--ink)}
+.illus{
+  display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);
+  border:1px solid var(--warn-line);color:var(--warn);
+  border-radius:var(--radius-sm);padding:12px 14px;font-size:14px;margin-bottom:20px;
+}
 .illus strong{white-space:nowrap}
-.illus{display:flex;gap:10px;align-items:flex-start;background:var(--amber-soft);border:1px solid var(--amber-line);color:#7A3A06;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:18px}
-.rep-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.rep-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .rep-head .brand svg{width:100px;height:25px}
-.rep-head h3{font-size:22px;margin-top:10px}
+.rep-head h3{font-size:22px;margin-top:12px}
 .rep-head .meta{text-align:right;font-size:13.5px;color:var(--ink-3)}
-.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
-.kv div{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}
+.kv div{padding:12px 14px;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv div:nth-last-child(-n+2){border-bottom:0}
 .kv div:nth-child(odd){border-right:1px solid var(--line)}
-.kv dt{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
-.kv dd{margin:2px 0 0;font-weight:600}
+.kv dt{font-size:12px;color:var(--ink-3);font-weight:700}
+.kv dd{margin:3px 0 0;font-weight:700;color:var(--ink)}
 .kv dl{margin:0}
-.rep h4{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);margin:20px 0 10px}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl th{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.rep h4{font-size:15px;color:var(--ink);margin:24px 0 10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:12.5px;color:var(--ink-3);font-weight:700}
 .tbl td:last-child,.tbl th:last-child{text-align:right}
-.tree{font-family:var(--mono);font-size:13px;line-height:1.75;background:var(--ink);color:#E7EAF0;border-radius:12px;padding:16px 18px;overflow-x:auto;white-space:pre;margin:0}
-.tree .d{color:#7DD3C7}
-.tree .c{color:#8A93A3}
 .tbl-wrap{overflow-x:auto}
-@media (max-width:560px){.kv{grid-template-columns:1fr}.kv div:nth-child(odd){border-right:0}.rep-head .meta{text-align:left}.dlg-body{padding:16px}}
+@media (max-width:560px){
+  .kv{grid-template-columns:1fr}
+  .kv div:nth-child(odd){border-right:0}
+  .kv div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .kv div:last-child{border-bottom:0}
+  .rep-head .meta{text-align:left}
+  .dlg-body{padding:18px}
+}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.panel > *{animation:rise .25s ease both}
+@keyframes rise{from{transform:translateY(3px)}to{transform:none}}
+.panel > *{animation:rise .18s cubic-bezier(.16,1,.3,1) both}
 
 @media print{
   body > :not(dialog[open]){display:none!important}
   body{background:#fff}
-  dialog[open]{position:static;display:block;max-width:none;width:auto;max-height:none;box-shadow:none;border-radius:0;overflow:visible}
+  dialog[open]{position:static;display:block;max-width:none;width:auto;max-height:none;box-shadow:none;border:0;border-radius:0;overflow:visible}
   dialog::backdrop{display:none}
   .dlg-head,.dlg-foot{position:static}
   .no-print{display:none!important}
-  .tree{background:#fff;color:#000;border:1px solid #ccc}
-  .tree .d,.tree .c{color:#000}
 }
 </style>
 </head>
@@ -313,12 +430,12 @@ dialog::backdrop{background:rgba(20,23,31,.55)}
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Whagons Cleaning home">
-      <Wordmark />
+      <Wordmark width={116} height={29} />
       <span class="brand-label" data-i18n="brandLabel">Cleaning</span>
     </a>
     <nav class="nav" aria-label="Page sections">
-      <a href="#demo" data-i18n="navDemo">Interactive demo</a>
-      <a href="#compliance" data-i18n="navCa">AB 1978 compliance</a>
+      <a href="#demo" data-i18n="navDemo">Product screens</a>
+      <a href="#compliance" data-i18n="navCa">CA AB 1978</a>
       <a href="#pricing" data-i18n="navPricing">Pricing</a>
       <a href="#faq" data-i18n="navFaq">FAQ</a>
     </nav>
@@ -334,76 +451,47 @@ dialog::backdrop{background:rgba(20,23,31,.55)}
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="kicker" data-i18n="kicker">Commercial cleaning operations &amp; CA AB 1978 compliance</p>
-      <h1 data-i18n="h1">Did someone cover the shift, and can you prove it?</h1>
-      <p class="sub" data-i18n="sub">Whagons Cleaning shows you a missed check-in the moment it happens. Send a cleared backup, confirm they arrived, run the supervisor inspection, and send the client a clean service report. California contractors also get a 1-click DLSE audit packet. Your crew uses it in English or Spanish.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="#demo" data-i18n="ctaDemo">Try the interactive demo</a>
-        <a class="btn btn-ghost" href="#pricing" data-i18n="ctaPricing">See pricing</a>
-      </div>
-      <ul class="facts">
-        <li><strong data-i18n="f1a">5 to 40 cleaners</strong><span data-i18n="f1b">2 to 15+ recurring sites</span></li>
-        <li><strong data-i18n="f2a">English &amp; Spanish</strong><span data-i18n="f2b">On your crew's own phones</span></li>
-        <li><strong data-i18n="f3a">Flat monthly price</strong><span data-i18n="f3b">No setup fee, no annual contract</span></li>
-      </ul>
-    </div>
-
-    <div class="demo" id="demo" aria-labelledby="demo-title">
-      <div class="demo-top">
-        <div class="demo-title" id="demo-title"><span data-i18n="demoTitle">Tonight's routes</span><small data-i18n="demoSub">Supervisor view · Tuesday evening shift</small></div>
-        <span class="tag" data-i18n="illusTag">Illustrative example</span>
-      </div>
-      <ol class="steps" id="steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
-      <div class="demo-body">
-        <ul class="sites" id="sites" aria-label="Sites tonight"></ul>
-        <div class="panel" id="panel" aria-live="polite"></div>
-      </div>
-      <p class="demo-foot" data-i18n="demoFoot">Fictional company, sites and people. Click through the 4 steps to see how a missed shift is handled.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="compliance" aria-labelledby="ca-h">
   <div class="wrap">
-    <div class="ca-wrap">
-      <div class="sec-head">
-        <p class="eyebrow" data-i18n="caEyebrow">California AB 1978 / AB 547</p>
-        <h2 id="ca-h" data-i18n="caH">Be ready for a DLSE request on any given day</h2>
-        <p data-i18n="caP">The Property Service Workers Protection Act asks janitorial employers to keep four kinds of records current. Whagons tracks each one as your crew works and puts them in one export.</p>
+    <div class="hero-top">
+      <div>
+        <h1 data-i18n="h1">Did someone cover the shift, and can you prove it?</h1>
       </div>
-      <div class="ca-grid">
-        <article class="ca-card">
-          <span class="num">01</span>
-          <h3 data-i18n="ca1h">DLSE registration &amp; renewal</h3>
-          <p data-i18n="ca1p">Annual janitorial registration on file, with reminders well before the renewal date.</p>
-          <div class="ca-stat"><b class="tnum" data-i18n="ca1s">47 days</b><span data-i18n="ca1t">until renewal (example)</span><div class="meter amber"><i style="width:13%"></i></div></div>
-        </article>
-        <article class="ca-card">
-          <span class="num">02</span>
-          <h3 data-i18n="ca2h">AB 547 harassment training</h3>
-          <p data-i18n="ca2p">Biennial in-person training for supervisors and staff, tracked per person, with the next due date.</p>
-          <div class="ca-stat"><b class="tnum">11/11</b><span data-i18n="ca2t">active staff current (example)</span><div class="meter"><i style="width:100%"></i></div></div>
-        </article>
-        <article class="ca-card">
-          <span class="num">03</span>
-          <h3 data-i18n="ca3h">DFEH-185 pamphlet acknowledgments</h3>
-          <p data-i18n="ca3p">Each worker signs for the harassment pamphlet in English or Spanish on their phone.</p>
-          <div class="ca-stat"><b class="tnum">11/11</b><span data-i18n="ca3t">signed · 4 EN, 7 ES (example)</span><div class="meter"><i style="width:100%"></i></div></div>
-        </article>
-        <article class="ca-card">
-          <span class="num">04</span>
-          <h3 data-i18n="ca4h">3-year time &amp; meal-break records</h3>
-          <p data-i18n="ca4p">Daily check-in, check-out and meal-break times kept for at least 3 years, with an edit history.</p>
-          <div class="ca-stat"><b class="tnum" data-i18n="ca4s">3 years</b><span data-i18n="ca4t">retained and exportable</span><div class="meter"><i style="width:100%"></i></div></div>
-        </article>
+      <div>
+        <p class="sub" data-i18n="sub">Whagons Cleaning alerts your supervisor the moment a cleaner misses check-in. Assign a cleared backup, confirm arrival on site, run the inspection, and send the client a verified service report. California contractors also export a 1-click DLSE audit packet. Your crew uses it in English or Spanish.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-bright" href="#fit" data-i18n="ctaFit">Check team fit</a>
+          <a class="btn btn-dark-ghost" href="#pricing" data-i18n="ctaPricing">See flat pricing</a>
+        </div>
       </div>
-      <div class="ca-foot">
-        <p class="note" data-i18n="caNote">Operating outside California? Use the same shift-coverage, inspection and client-report workspace without the CA module.</p>
-        <button class="btn btn-primary" type="button" id="open-packet" data-i18n="caBtn">Preview DLSE audit packet contents</button>
+    </div>
+
+    <ul class="facts">
+      <li><strong data-i18n="f1a">5 to 40 cleaners</strong><span data-i18n="f1b">2 to 15+ recurring client sites</span></li>
+      <li><strong data-i18n="f2a">English &amp; Spanish</strong><span data-i18n="f2b">Runs on your crew's own phones</span></li>
+      <li><strong data-i18n="f3a">Flat monthly price</strong><span data-i18n="f3b">Month to month with no setup fee</span></li>
+    </ul>
+
+    <div class="showcase" id="demo" aria-labelledby="sc-heading">
+      <h2 id="sc-heading" class="sr-only" data-i18n="scHeading">Actual Whagons Cleaning product screens</h2>
+      <div class="sc-bar">
+        <div class="sc-tabs" role="tablist" aria-label="Product screens">
+          <button class="sc-tab" type="button" role="tab" data-view="workspace" aria-selected="true" data-i18n="vTab1">Shift Workspace</button>
+          <button class="sc-tab" type="button" role="tab" data-view="missed" aria-selected="false" data-i18n="vTab2">Missed-Shift Dispatch</button>
+          <button class="sc-tab" type="button" role="tab" data-view="ab1978" aria-selected="false" data-i18n="vTab3">CA AB 1978 Dashboard</button>
+          <button class="sc-tab" type="button" role="tab" data-view="clockin" aria-selected="false" data-i18n="vTab4">QR Clock-In &amp; Breaks</button>
+        </div>
+        <span class="sc-note" data-i18n="scNote">Actual Whagons Lite interface · fictional company data</span>
       </div>
-      <p class="ca-legal" data-i18n="caLegal">Whagons keeps the records and reminders. It does not give legal advice or file anything with the DLSE for you.</p>
+      <div class="sc-stage">
+        <img id="sc-img" class="sc-frame" src="/verticals/cleaning-workspace.webp" width="1360" height="840" alt="Whagons Lite shift workspace showing evening commercial cleaning routes and CA AB 1978 tasks">
+      </div>
+      <div class="sc-foot">
+        <p class="sc-cap" id="sc-cap"><strong>Shift Workspace:</strong> Real Whagons Lite NewUI grid with active evening routes, assigned cleaners, client building spots, and priority bars.</p>
+        <div class="sc-actions">
+          <button class="btn btn-dark-ghost btn-sm" type="button" data-open-report data-i18n="openSampleRep">Sample service report</button>
+          <button class="btn btn-dark-ghost btn-sm" type="button" data-open-packet data-i18n="openDlseBtn">DLSE audit packet</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -411,72 +499,126 @@ dialog::backdrop{background:rgba(20,23,31,.55)}
 <section class="sec" id="setup" aria-labelledby="setup-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow" data-i18n="suEyebrow">Guided setup</p>
-      <h2 id="setup-h" data-i18n="suH">Start with one site. No mandatory onboarding calls.</h2>
-      <p data-i18n="suP">Setup happens inside the app, in English or Spanish. If you want a call, you can book one, but you do not need it to get started.</p>
+      <h2 id="setup-h" data-i18n="suH">Start with one site and add the rest when ready</h2>
+      <p data-i18n="suP">Guided setup runs inside the app in English or Spanish without mandatory onboarding calls. You can book a call if you want one, or start directly on your own schedule.</p>
     </div>
     <ol class="setup">
-      <li><h3 data-i18n="su1h">Set up your first site</h3><p data-i18n="su1p">Add one client site, its task checklist, and a 3-person test crew: a cleaner, a backup and a supervisor.</p></li>
-      <li><h3 data-i18n="su2h">Run one shift</h3><p data-i18n="su2p">Run a real or practice shift. Short in-app walkthroughs in English and Spanish show each person what to tap.</p></li>
-      <li><h3 data-i18n="su3h">Add the rest of your routes</h3><p data-i18n="su3p">When your supervisor is comfortable, add your remaining sites and crew. Nothing changes for the client until you send the first report.</p></li>
+      <li>
+        <h3 data-i18n="su1h">Configure your first site</h3>
+        <p data-i18n="su1p">Add one client building, its task checklist, and a 3-person test crew: a cleaner, a cleared backup, and a supervisor.</p>
+        <p class="step-meta" data-i18n="su1m">Step 1 · Single building</p>
+      </li>
+      <li>
+        <h3 data-i18n="su2h">Run one evening shift</h3>
+        <p data-i18n="su2p">Run a real or practice shift. Short in-app walkthroughs in English and Spanish show each worker what to tap on arrival and departure.</p>
+        <p class="step-meta" data-i18n="su2m">Step 2 · Live or practice run</p>
+      </li>
+      <li>
+        <h3 data-i18n="su3h">Bring over your routes</h3>
+        <p data-i18n="su3p">Once your supervisor is comfortable, add your remaining buildings and crew. Nothing changes for your clients until you send the first service report.</p>
+        <p class="step-meta" data-i18n="su3m">Step 3 · Full schedule</p>
+      </li>
     </ol>
   </div>
 </section>
 
-<section class="sec" id="pricing" aria-labelledby="pr-h">
+<section class="ca-band" id="compliance" aria-labelledby="ca-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow" data-i18n="prEyebrow">Pricing</p>
-      <h2 id="pr-h" data-i18n="prH">One flat price per company</h2>
-      <p data-i18n="prP">You pay per company, not per cleaner. Adding a person to the crew does not change your bill.</p>
+      <h2 id="ca-h" data-i18n="caH">California AB 1978 and AB 547 records, ready for any DLSE request</h2>
+      <p data-i18n="caP">The Property Service Workers Protection Act requires janitorial employers to keep four record sets current. Whagons logs each one as your crew works and bundles them into a single export.</p>
+    </div>
+    <div class="ca-grid">
+      <article class="ca-item">
+        <h3 data-i18n="ca1h">DLSE registration &amp; renewal</h3>
+        <p data-i18n="ca1p">Annual janitorial registration stored on file, with advance reminders before the renewal date arrives.</p>
+        <div class="ca-stat"><b class="tnum" data-i18n="ca1s">47 days</b><span data-i18n="ca1t">until renewal (example)</span><div class="meter amber"><i style="width:16%"></i></div></div>
+      </article>
+      <article class="ca-item">
+        <h3 data-i18n="ca2h">AB 547 harassment training</h3>
+        <p data-i18n="ca2p">Biennial in-person training for supervisors and cleaners tracked per person alongside their next due date.</p>
+        <div class="ca-stat"><b class="tnum">11 / 11</b><span data-i18n="ca2t">active staff current (example)</span><div class="meter"><i style="width:100%"></i></div></div>
+      </article>
+      <article class="ca-item">
+        <h3 data-i18n="ca3h">CRD-185 (formerly DFEH-185) acknowledgments</h3>
+        <p data-i18n="ca3p">Each worker signs receipt of the harassment prevention pamphlet in English or Spanish directly on their phone.</p>
+        <div class="ca-stat"><b class="tnum">11 / 11</b><span data-i18n="ca3t">signed · 4 EN, 7 ES (example)</span><div class="meter"><i style="width:100%"></i></div></div>
+      </article>
+      <article class="ca-item">
+        <h3 data-i18n="ca4h">3-year time &amp; meal-break logs</h3>
+        <p data-i18n="ca4p">Daily check-in, check-out, and meal-break timestamps retained for at least 3 years with a complete edit history.</p>
+        <div class="ca-stat"><b class="tnum" data-i18n="ca4s">3 years</b><span data-i18n="ca4t">retained and exportable</span><div class="meter"><i style="width:100%"></i></div></div>
+      </article>
+    </div>
+    <div class="ca-foot">
+      <div>
+        <p class="ca-note" data-i18n="caNote">Operating outside California? Use the same shift-coverage, inspection, and client-report workspace on the Core plan without the CA module.</p>
+        <p class="ca-legal" data-i18n="caLegal">Whagons keeps the records and reminders. It does not provide legal advice or file anything directly with the DLSE on your behalf.</p>
+      </div>
+      <button class="btn btn-bright" type="button" id="open-packet" data-i18n="caBtn">Preview DLSE audit packet contents</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-mist" id="pricing" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="pr-h" data-i18n="prH">One flat monthly price per company</h2>
+      <p data-i18n="prP">You pay per company rather than per cleaner, so adding staff to a route never changes your invoice.</p>
     </div>
     <div class="plans">
       <article class="plan">
-        <div class="plan-top"><h3 data-i18n="p1h">Core Cleaning</h3></div>
-        <p class="who" data-i18n="p1who">For multi-site crews in any state</p>
-        <div class="price"><b class="tnum" data-cfg="corePrice">$99</b><span data-i18n="perMonth">/month per company</span></div>
-        <p class="limits" data-i18n="limits">Up to <span data-cfg="maxSites">15</span> sites and <span data-cfg="maxUsers">30</span> users</p>
-        <ul class="ticks">
-          <li data-i18n="p1a">Shift check-ins and missed-shift alerts</li>
-          <li data-i18n="p1b">Backup assignment limited to cleared staff</li>
-          <li data-i18n="p1c">Supervisor inspections with rework tasks</li>
-          <li data-i18n="p1d">Client service reports</li>
-          <li data-i18n="p1e">Guided setup in English and Spanish</li>
-        </ul>
-        <a class="btn btn-ghost" href="#fit" data-i18n="ctaFit">Check team fit</a>
+        <div class="plan-bar"><span data-i18n="p1barA">Core operations</span><span data-i18n="p1barB">Any US state</span></div>
+        <div class="plan-body">
+          <div class="plan-top"><h3 data-i18n="p1h">Core Cleaning</h3></div>
+          <p class="who" data-i18n="p1who">For multi-site commercial crews in any state</p>
+          <div class="price"><b class="tnum" data-cfg="corePrice">$99</b><span data-i18n="perMonth">/month per company</span></div>
+          <p class="limits" data-i18n="limits">Up to <span data-cfg="maxSites">15</span> sites and <span data-cfg="maxUsers">30</span> users</p>
+          <ul class="ticks">
+            <li data-i18n="p1a">Shift check-ins and missed-shift alerts</li>
+            <li data-i18n="p1b">Backup assignment limited to cleared staff</li>
+            <li data-i18n="p1c">Supervisor inspections with rework tasks</li>
+            <li data-i18n="p1d">Client service reports with both scores kept</li>
+            <li data-i18n="p1e">Guided setup in English and Spanish</li>
+          </ul>
+          <a class="btn btn-ghost" href="#fit" data-i18n="ctaFit">Check team fit</a>
+        </div>
       </article>
       <article class="plan feat">
-        <div class="plan-top"><h3 data-i18n="p2h">California Compliance</h3><span class="badge b-ok" data-i18n="p2badge">For CA contractors</span></div>
-        <p class="who" data-i18n="p2who">Everything in Core, plus AB 1978 / AB 547 records</p>
-        <div class="price"><b class="tnum" data-cfg="caPrice">$149</b><span data-i18n="perMonth">/month per company</span></div>
-        <p class="limits" data-i18n="limits">Up to <span data-cfg="maxSites">15</span> sites and <span data-cfg="maxUsers">30</span> users</p>
-        <ul class="ticks">
-          <li data-i18n="p2a">DLSE registration and renewal tracker</li>
-          <li data-i18n="p2b">AB 547 training coverage per person</li>
-          <li data-i18n="p2c">DFEH-185 pamphlet acknowledgments (EN/ES)</li>
-          <li data-i18n="p2d">3-year time and meal-break records</li>
-          <li data-i18n="p2e">1-click DLSE audit packet (.zip)</li>
-        </ul>
-        <a class="btn btn-primary" href="#fit" data-i18n="ctaFit">Check team fit</a>
+        <div class="plan-bar"><span data-i18n="p2barA">California compliance</span><span data-i18n="p2barB">Includes AB 1978 / AB 547</span></div>
+        <div class="plan-body">
+          <div class="plan-top"><h3 data-i18n="p2h">California Compliance</h3><span class="badge b-ok" data-i18n="p2badge">For CA contractors</span></div>
+          <p class="who" data-i18n="p2who">Everything in Core, plus AB 1978 / AB 547 records</p>
+          <div class="price"><b class="tnum" data-cfg="caPrice">$149</b><span data-i18n="perMonth">/month per company</span></div>
+          <p class="limits" data-i18n="limits">Up to <span data-cfg="maxSites">15</span> sites and <span data-cfg="maxUsers">30</span> users</p>
+          <ul class="ticks">
+            <li data-i18n="p2a">DLSE registration and renewal tracker</li>
+            <li data-i18n="p2b">AB 547 training coverage per person</li>
+            <li data-i18n="p2c">CRD-185 (formerly DFEH-185) acknowledgments (EN/ES)</li>
+            <li data-i18n="p2d">3-year time and meal-break records</li>
+            <li data-i18n="p2e">1-click DLSE audit packet (.zip)</li>
+          </ul>
+          <a class="btn btn-primary" href="#fit" data-i18n="ctaFit">Check team fit</a>
+        </div>
       </article>
     </div>
     <div class="terms">
       <div>
         <h3 data-i18n="tH">Terms</h3>
         <ul>
-          <li data-i18n="t1">No setup fee</li>
-          <li data-i18n="t2">Month to month, no annual contract</li>
-          <li data-i18n="t3">No per-cleaner charges or overage fees</li>
-          <li data-i18n="t4">Full first-month refund if we cannot get your first site working</li>
-          <li data-i18n="t5">More than <span data-cfg="maxSites">15</span> sites or <span data-cfg="maxUsers">30</span> users: custom quote</li>
+          <li data-i18n="t1">No setup fee or implementation charge</li>
+          <li data-i18n="t2">Month to month with no annual contract</li>
+          <li data-i18n="t3">No per-cleaner fees or overage surcharges</li>
+          <li data-i18n="t4">Full first-month refund if we cannot get your first site running cleanly</li>
+          <li data-i18n="t5">More than <span data-cfg="maxSites">15</span> sites or <span data-cfg="maxUsers">30</span> users: flat custom quote</li>
         </ul>
       </div>
       <div>
         <h3 data-i18n="xH">Not included</h3>
         <ul>
           <li data-i18n="x1">Payroll processing</li>
-          <li data-i18n="x2">Staffing or finding cleaners for you</li>
-          <li data-i18n="x3">Importing your historical records from other systems</li>
+          <li data-i18n="x2">Recruiting or staffing replacement cleaners for you</li>
+          <li data-i18n="x3">Importing historical records from legacy systems</li>
         </ul>
       </div>
     </div>
@@ -486,17 +628,16 @@ dialog::backdrop{background:rgba(20,23,31,.55)}
 <section class="sec" id="fit" aria-labelledby="fit-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow" data-i18n="fitEyebrow">Team fit</p>
       <h2 id="fit-h" data-i18n="fitH">Check which plan fits your team</h2>
-      <p data-i18n="fitP">Enter your numbers to see your plan. Then send Gabriel a pre-filled email. No payment is taken on this page.</p>
+      <p data-i18n="fitP">Enter your active sites and crew count to see your monthly plan and prepare a pre-filled email to Gabriel. No payment is taken on this page.</p>
     </div>
     <div class="fit">
-      <form class="card" id="fit-form" novalidate>
+      <form class="fit-panel" id="fit-form" novalidate>
         <div class="row2">
           <div class="field">
             <label for="f-sites" data-i18n="fSites">Active client sites</label>
             <input id="f-sites" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="6" aria-describedby="f-sites-h">
-            <span class="hint" id="f-sites-h" data-i18n="fSitesH">Recurring sites you clean</span>
+            <span class="hint" id="f-sites-h" data-i18n="fSitesH">Recurring buildings you clean</span>
           </div>
           <div class="field">
             <label for="f-users" data-i18n="fUsers">People who need access</label>
@@ -504,12 +645,12 @@ dialog::backdrop{background:rgba(20,23,31,.55)}
             <span class="hint" id="f-users-h" data-i18n="fUsersH">Cleaners plus supervisors</span>
           </div>
         </div>
-        <label class="check" for="f-ca">
+        <label class="check-row" for="f-ca">
           <input id="f-ca" type="checkbox">
-          <span><b data-i18n="fCa">We operate in California and need AB 1978 compliance</b><span data-i18n="fCaH">Adds the DLSE tracker and audit packet</span></span>
+          <span><b data-i18n="fCa">We operate in California and need AB 1978 compliance</b><span data-i18n="fCaH">Adds the DLSE renewal tracker, AB 547, CRD-185, and audit packet</span></span>
         </label>
         <div class="optional">
-          <span class="legend" data-i18n="fOpt">Optional, to fill in the email for you</span>
+          <span class="legend" data-i18n="fOpt">Optional details to pre-fill the email</span>
           <div class="row2">
             <div class="field"><label for="f-company" data-i18n="fCompany">Company</label><input id="f-company" type="text" autocomplete="organization"></div>
             <div class="field"><label for="f-name" data-i18n="fName">Your name</label><input id="f-name" type="text" autocomplete="name"></div>
@@ -517,39 +658,36 @@ dialog::backdrop{background:rgba(20,23,31,.55)}
         </div>
         <p class="err" id="fit-err" role="alert"></p>
       </form>
-      <div class="card result" id="fit-result" aria-live="polite"></div>
+      <div class="result-panel" id="fit-result" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="faq" aria-labelledby="faq-h">
+<section class="sec sec-mist" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow" data-i18n="faqEyebrow">Straight answers</p>
-      <h2 id="faq-h" data-i18n="faqH">Questions owners ask us</h2>
+      <h2 id="faq-h" data-i18n="faqH">Questions cleaning owners ask us</h2>
     </div>
     <div class="faq">
-      <details><summary data-i18n="q1">Who finds the replacement cleaner?</summary><div class="a" data-i18n="a1">Your supervisor does. Whagons detects the missed check-in, shows only the people already cleared for that site, and confirms when the backup actually checks in on site.</div></details>
-      <details><summary data-i18n="q2">Does my crew need company emails or training?</summary><div class="a" data-i18n="a2">No. Cleaners use their own phones, in Spanish or English. Short guided walkthroughs in the app show them what to tap on their first shift.</div></details>
-      <details><summary data-i18n="q3">What does the client actually see?</summary><div class="a"><span data-i18n="a3">A service report with verified arrival and departure times, the tasks completed, and the inspection result, including any rework and the reinspection score.</span><br><button class="btn btn-ghost btn-sm" type="button" data-open-report data-i18n="a3btn">Open a sample report</button></div></details>
-      <details><summary data-i18n="q4">What is included, and what is not?</summary><div class="a" data-i18n="a4">Included: shift check-ins, backup assignment, inspections, rework tasks, client reports and, on the California plan, the AB 1978 / AB 547 records and audit packet. Not included: payroll, staffing, or a forced annual contract.</div></details>
-      <details><summary data-i18n="q5">How do cancellation and refunds work?</summary><div class="a" data-i18n="a5">You pay month to month and can cancel any time. If we cannot get your first site working for your workflow, we refund the full first month.</div></details>
-      <details><summary data-i18n="q6">We are not in California. Is this still useful?</summary><div class="a" data-i18n="a6">Yes. The Core plan covers shift coverage, inspections and client reports for crews in any state. The California module is only added if you need it.</div></details>
+      <details><summary data-i18n="q1">Who finds the replacement cleaner when someone misses check-in?</summary><div class="a" data-i18n="a1">Your supervisor assigns the replacement. Whagons detects the missed check-in, filters the roster to people already cleared for that site, and verifies when the backup checks in on location.</div></details>
+      <details><summary data-i18n="q2">Does my crew need company email addresses or formal training?</summary><div class="a" data-i18n="a2">Cleaners use their own phones in Spanish or English without needing company email accounts. Short guided walkthroughs inside the app show each person what to tap on their first shift.</div></details>
+      <details><summary data-i18n="q3">What does the client actually see on the service report?</summary><div class="a"><span data-i18n="a3">A clean service report with verified arrival and departure times, completed tasks, and the inspection record, including any corrective rework and the reinspection score.</span><br><button class="btn btn-ghost btn-sm" type="button" data-open-report data-i18n="a3btn">Open a sample report</button></div></details>
+      <details><summary data-i18n="q4">What is included, and what is outside scope?</summary><div class="a" data-i18n="a4">Included: shift check-ins, cleared backup assignment, inspections, rework tasks, client reports, and on the California plan, AB 1978 / AB 547 records plus the DLSE audit packet. Outside scope: payroll processing, recruiting cleaners, and annual lock-in contracts.</div></details>
+      <details><summary data-i18n="q5">How do cancellation and refunds work?</summary><div class="a" data-i18n="a5">Billing runs month to month and you can cancel any time. If we cannot get your first site running cleanly for your workflow, we refund the full first month.</div></details>
+      <details><summary data-i18n="q6">We operate outside California. Is Whagons still useful for us?</summary><div class="a" data-i18n="a6">Yes. The Core Cleaning plan covers missed-shift dispatch, supervisor inspections, and client service reports for crews in any state, without paying for California compliance modules you do not need.</div></details>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="final-h">
-  <div class="wrap">
-    <div class="final">
-      <div>
-        <h2 id="final-h" data-i18n="finalH">See if it fits your routes in two minutes</h2>
-        <p data-i18n="finalP">Questions go straight to Gabriel Malek, the founder.</p>
-      </div>
-      <div class="hero-ctas" style="margin:0">
-        <a class="btn btn-ghost" href="#fit" data-i18n="ctaFit">Check team fit</a>
-        <a class="btn btn-ghost" id="final-mail" href="mailto:gabriel@whagonscleaning.com" data-cfg-href="mail"><span data-i18n="emailUs">Email</span> <span data-cfg="email">gabriel@whagonscleaning.com</span></a>
-      </div>
+<section class="close-band" aria-labelledby="final-h">
+  <div class="wrap close-inner">
+    <div>
+      <h2 id="final-h" data-i18n="finalH">See if Whagons fits your routes in two minutes</h2>
+      <p data-i18n="finalP">Questions go straight to Gabriel Malek, the founder.</p>
+    </div>
+    <div class="close-ctas">
+      <a class="btn btn-bright" href="#fit" data-i18n="ctaFit">Check team fit</a>
+      <a class="btn btn-dark-ghost" id="final-mail" href="mailto:gabriel@whagonscleaning.com" data-cfg-href="mail"><span data-i18n="emailUs">Email</span> <span data-cfg="email">gabriel@whagonscleaning.com</span></a>
     </div>
   </div>
 </section>
@@ -573,7 +711,7 @@ dialog::backdrop{background:rgba(20,23,31,.55)}
     <button class="x no-print" type="button" data-close aria-label="Close" data-i18n-attr="aria-label:close">×</button>
   </div>
   <div class="dlg-body rep">
-    <p class="illus"><strong data-i18n="illusTag">Illustrative example</strong>&nbsp;<span data-i18n="illusRep">Fictional company, site and people. This is the layout your clients receive.</span></p>
+    <p class="illus"><strong data-i18n="illusTag">Illustrative example</strong>&nbsp;<span data-i18n="illusRep">Fictional company, site, and people. This shows the report layout your clients receive.</span></p>
     <div class="rep-head">
       <div>
         <span class="brand"><Wordmark width={100} height={25} /><span class="brand-label" data-i18n="brandLabel">Cleaning</span></span>
@@ -599,12 +737,11 @@ dialog::backdrop{background:rgba(20,23,31,.55)}
       </tbody>
     </table></div>
     <h4 data-i18n="repTasks">Tasks completed</h4>
-    <p style="font-size:14px;color:var(--ink-2)" data-i18n="repTaskList">Lobby and teller area floors · Restrooms cleaned and restocked · Trash and recycling removed · Break room counters and sink · Glass doors and partitions · Offices vacuumed · Kitchen floor mopped · Supply closet locked · ATM vestibule · Entry mats · Desk surfaces dusted · Alarm set on exit</p>
-    <p style="font-size:13px;color:var(--ink-3);margin-top:16px" data-i18n="repNote">Both inspection scores are kept on the report. Corrections never replace the first result.</p>
+    <p style="font-size:14.5px;color:var(--ink-2)" data-i18n="repTaskList">Lobby and teller area floors · Restrooms cleaned and restocked · Trash and recycling removed · Break room counters and sink · Glass doors and partitions · Offices vacuumed · Kitchen floor mopped · Supply closet locked · ATM vestibule · Entry mats · Desk surfaces dusted · Alarm set on exit</p>
+    <p style="font-size:13.5px;color:var(--ink-3);margin-top:16px" data-i18n="repNote">Both inspection scores are preserved on the report. Corrections never overwrite the original score.</p>
   </div>
   <div class="dlg-foot no-print">
     <button class="btn btn-ghost btn-sm" type="button" data-print data-i18n="print">Print</button>
-    <button class="btn btn-ghost btn-sm" type="button" data-restart data-i18n="restart">Restart demo</button>
     <button class="btn btn-primary btn-sm" type="button" data-close data-i18n="close">Close</button>
   </div>
 </dialog>
@@ -616,22 +753,66 @@ dialog::backdrop{background:rgba(20,23,31,.55)}
     <button class="x no-print" type="button" data-close aria-label="Close" data-i18n-attr="aria-label:close">×</button>
   </div>
   <div class="dlg-body">
-    <p class="illus"><strong data-i18n="illusTag">Illustrative example</strong>&nbsp;<span data-i18n="illusPk">Fictional company. File names show what the 1-click .zip export contains.</span></p>
-    <p style="font-size:14.5px;color:var(--ink-2);margin-bottom:14px" data-i18n="pkP">One click builds this folder from the records your team already keeps in Whagons. Filter by date range before exporting.</p>
-<pre class="tree" data-i18n="pkTree">Example_Janitorial_DLSE_Packet_2026-12-18.zip
-├── <span class="d">01_Registration/</span>
-│   ├── registration_summary.pdf      <span class="c"># number, dates, owner info</span>
-│   ├── dlse_registration_copy.pdf
-│   └── renewal_history.csv
-├── <span class="d">02_AB547_Training/</span>
-│   ├── training_log.csv              <span class="c"># person, date, language, trainer</span>
-│   └── <span class="d">certificates/</span>                 <span class="c"># 11 files</span>
-├── <span class="d">03_Pamphlet_Acknowledgments/</span>
-│   └── dfeh185_ack_log.csv           <span class="c"># person, EN/ES, signed at</span>
-├── <span class="d">04_Timekeeping/</span>
-│   ├── time_and_meal_breaks.csv      <span class="c"># daily, 3-year window</span>
-│   └── edit_history.csv              <span class="c"># who changed what, when</span>
-└── manifest.csv</pre>
+    <p class="illus"><strong data-i18n="illusTag">Illustrative example</strong>&nbsp;<span data-i18n="illusPk">Fictional company. Exact files generated by Whagons' shipped 1-click DLSE export.</span></p>
+    <p style="font-size:15px;color:var(--ink-2);margin-bottom:16px" data-i18n="pkP">One click builds this .zip archive directly from the records your crew logs in Whagons, with a SHA-256 manifest verifying every file.</p>
+    <div class="bundle">
+      <div class="bundle-head">
+        <span class="bundle-zip">ca-dlse-audit-packet-2026-12-18.zip</span>
+        <span class="bundle-badge" data-i18n="pkSha">SHA-256 manifest included</span>
+      </div>
+      <ul class="bundle-list">
+        <li class="bundle-row">
+          <span class="ftype ft-json">JSON</span>
+          <div>
+            <span class="bundle-file">manifest.json</span>
+            <span class="bundle-desc" data-i18n="pkF0">Export timestamp, 3-year retention cutoff, file byte sizes, and SHA-256 checksums for every exported CSV and uploaded certificate.</span>
+          </div>
+        </li>
+        <li class="bundle-row">
+          <span class="ftype ft-csv">CSV</span>
+          <div>
+            <span class="bundle-file">01-dlse-registration.csv &amp; .json</span>
+            <span class="bundle-desc" data-i18n="pkF1">DLSE registration number, DBA legal entity, workers' comp carrier and policy number, branch locations, and annual renewal date.</span>
+          </div>
+        </li>
+        <li class="bundle-row">
+          <span class="ftype ft-csv">CSV</span>
+          <div>
+            <span class="bundle-file">02-employee-roster-3yr.csv</span>
+            <span class="bundle-desc" data-i18n="pkF2">3-year active and separated employee roster with hire dates, work locations, and employment status history.</span>
+          </div>
+        </li>
+        <li class="bundle-row">
+          <span class="ftype ft-csv">CSV</span>
+          <div>
+            <span class="bundle-file">03-daily-time-logs-3yr.csv</span>
+            <span class="bundle-desc" data-i18n="pkF3">Daily shift clock-in and clock-out timestamps, unpaid 30-minute meal breaks, paid 10-minute rest breaks, and 5-hour meal alerts.</span>
+          </div>
+        </li>
+        <li class="bundle-row">
+          <span class="ftype ft-csv">CSV</span>
+          <div>
+            <span class="bundle-file">04-ab547-harassment-training.csv</span>
+            <span class="bundle-desc" data-i18n="pkF4">Biennial 2-hour AB 547 in-person sessions per worker with trainer name, DLSE peer-trainer org ID, language, and certificate expiration.</span>
+          </div>
+        </li>
+        <li class="bundle-row">
+          <span class="ftype ft-csv">CSV</span>
+          <div>
+            <span class="bundle-file">05-dfeh185-pamphlet-acks.csv</span>
+            <span class="bundle-desc" data-i18n="pkF5">Timestamped CRD-185 (formerly DFEH-185) sexual harassment pamphlet receipts signed in English or Spanish on workers' phones.</span>
+          </div>
+        </li>
+        <li class="bundle-row">
+          <span class="ftype ft-dir">FILES</span>
+          <div>
+            <span class="bundle-file">files/ &amp; 06-harassment-incident-index.csv</span>
+            <span class="bundle-desc" data-i18n="pkF6">Uploaded DLSE registration PDFs and training sign-in sheets. The confidential incident log exports only for authorized HR managers (redacted otherwise).</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <p class="bundle-perm" data-i18n="pkPerm">Permission-gated: export requires both CA Compliance access and export rights. Confidential harassment incident records stay redacted unless the requester also holds HR Manager permissions.</p>
   </div>
   <div class="dlg-foot no-print">
     <button class="btn btn-ghost btn-sm" type="button" data-print data-i18n="print">Print</button>
@@ -645,15 +826,15 @@ dialog::backdrop{background:rgba(20,23,31,.55)}
    (pricing cards, fit checker, emails) reads from this object.
    ========================================================================== */
 const CONFIG = {
-  contactEmail: 'gabriel@whagonscleaning.com', // where inquiries go
-  founderName: 'Gabriel',                      // used in the email greeting
+  contactEmail: 'gabriel@whagonscleaning.com',
+  founderName: 'Gabriel',
   plans: {
-    core:       { price: 99 },                 // Core Cleaning, USD per month per company
-    california: { price: 149 }                 // California Compliance, USD per month per company
+    core:       { price: 99 },
+    california: { price: 149 }
   },
-  limits: { maxSites: 15, maxUsers: 30 },      // above either limit: custom quote
-  bookingUrl: '',  // optional, e.g. 'https://cal.com/...' (shows a "Book a call" button)
-  webhookUrl: '',  // optional form POST endpoint; when set, shows a "Send inquiry" button (JSON body)
+  limits: { maxSites: 15, maxUsers: 30 },
+  bookingUrl: '',
+  webhookUrl: '',
   defaultLang: 'en'
 };
 </script>
@@ -661,119 +842,145 @@ const CONFIG = {
 (function () {
   'use strict';
 
-  /* ---------- Spanish copy for static elements (English lives in the HTML) ---------- */
   const ES = {
     docTitle: 'Whagons Cleaning: cobertura de turnos, inspecciones y cumplimiento de la AB 1978',
     docDesc: 'Registro de llegada, envío de reemplazos, inspecciones, reportes de servicio para clientes y paquete de auditoría del DLSE en 1 clic para empresas de limpieza comercial. En inglés y español. Precio mensual fijo.',
     skip: 'Ir al contenido',
     brandLabel: 'Cleaning',
-    navDemo: 'Demo interactiva',
-    navCa: 'Cumplimiento AB 1978',
+    navDemo: 'Pantallas reales',
+    scHeading: 'Pantallas reales de Whagons Cleaning',
+    vTab1: 'Espacio de turnos',
+    vTab2: 'Alerta de falta',
+    vTab3: 'Panel AB 1978 CA',
+    vTab4: 'Reloj QR y descansos',
+    scNote: 'Interfaz real de Whagons Lite · datos de empresa ficticia',
+    openSampleRep: 'Reporte de servicio de muestra',
+    openDlseBtn: 'Paquete DLSE',
+    pkSha: 'Manifiesto SHA-256 incluido',
+    pkF0: 'Fecha de exportación, corte de retención de 3 años, tamaño de archivos y sumas SHA-256 de cada CSV y certificado cargado.',
+    pkF1: 'Número de registro DLSE, razón social, aseguradora de compensación laboral, póliza, sucursales y fecha de renovación anual.',
+    pkF2: 'Lista de empleados activos y pasados de 3 años con fechas de ingreso, sitios de trabajo e historial laboral.',
+    pkF3: 'Entradas y salidas diarias, descansos de comida de 30 minutos no pagados, descansos pagados de 10 minutos y alertas de 5 horas.',
+    pkF4: 'Sesiones presenciales bienales AB 547 por trabajador con instructor, ID de organización DLSE, idioma y vencimiento.',
+    pkF5: 'Acuses con fecha y hora del folleto CRD-185 (antes DFEH-185) firmados en inglés o español desde el teléfono del trabajador.',
+    pkF6: 'PDFs cargados del registro DLSE y hojas de asistencia. El índice confidencial de incidentes solo se exporta con permiso de Recursos Humanos.',
+    pkPerm: 'Controlado por permisos: la exportación requiere acceso de cumplimiento CA y permiso de exportación. Los incidentes confidenciales quedan redactados sin permiso de RR. HH.',
+    navCa: 'AB 1978 CA',
     navPricing: 'Precios',
     navFaq: 'Preguntas',
     ctaFit: 'Ver qué plan me queda',
-    kicker: 'Operación de limpieza comercial y cumplimiento de la AB 1978 en California',
     h1: '¿Alguien cubrió el turno? ¿Y lo puede comprobar?',
-    sub: 'Whagons Cleaning le avisa en cuanto alguien no registra su llegada. Mande un reemplazo autorizado, confirme que llegó, haga la inspección del supervisor y envíele al cliente un reporte de servicio limpio. Los contratistas de California también obtienen el paquete de auditoría del DLSE en 1 clic. Su equipo lo usa en español o en inglés.',
-    ctaDemo: 'Probar la demo interactiva',
-    ctaPricing: 'Ver precios',
+    sub: 'Whagons Cleaning le avisa a su supervisor en cuanto alguien no registra su llegada. Asigne un reemplazo autorizado, confirme su llegada en el sitio, haga la inspección y envíele al cliente un reporte de servicio verificado. Los contratistas de California también exportan el paquete del DLSE en 1 clic. Su equipo lo usa en español o en inglés.',
+    ctaDemo: 'Probar el espacio en vivo',
+    ctaPricing: 'Ver precios fijos',
     f1a: 'De 5 a 40 limpiadores',
     f1b: 'De 2 a más de 15 sitios fijos',
     f2a: 'Español e inglés',
-    f2b: 'En el celular de cada quien',
+    f2b: 'Funciona en el celular de cada quien',
     f3a: 'Precio mensual fijo',
-    f3b: 'Sin cuota de instalación ni contrato anual',
-    demoTitle: 'Las rutas de esta noche',
-    demoSub: 'Vista del supervisor · Turno del martes en la noche',
+    f3b: 'Mes a mes y sin cuota de instalación',
+    wuiSpace: 'Operación › Espacios ›',
+    wuiSearch: 'Buscar rutas…',
+    wuiSync: 'En vivo',
+    wuiCount: '4 turnos',
+    tabGrid: 'Tabla',
+    tabInsp: 'Inspecciones',
+    tabCa: 'AB 1978 CA',
+    colTask: 'TAREA / SITIO',
+    colStat: 'ESTADO · EQUIPO',
+    gridFoot: 'Mostrando 4 turnos · El borde izquierdo indica estado',
+    demoTitle: 'Turnos nocturnos',
     illusTag: 'Ejemplo ilustrativo',
-    demoFoot: 'Empresa, sitios y personas ficticios. Recorra los 4 pasos para ver cómo se resuelve un turno perdido.',
-    caEyebrow: 'California AB 1978 / AB 547',
-    caH: 'Esté listo cualquier día que el DLSE le pida sus registros',
-    caP: 'La Ley de Protección de Trabajadores de Servicios a Propiedades pide a los empleadores de limpieza mantener al día cuatro tipos de registros. Whagons los lleva conforme su equipo trabaja y los junta en una sola exportación.',
+    demoFoot: 'Empresa, sitios y personas ficticios. Recorra los cuatro pasos dentro de la vista real de Whagons.',
+    suH: 'Empiece con un sitio y agregue el resto cuando esté listo',
+    suP: 'La configuración guiada se hace dentro de la app en español o en inglés, sin llamadas obligatorias. Si quiere una llamada, la puede agendar, o empezar a su ritmo.',
+    su1h: 'Configure su primer sitio',
+    su1p: 'Agregue un edificio cliente, su lista de tareas y un equipo de prueba de 3 personas: un limpiador, un reemplazo autorizado y un supervisor.',
+    su1m: 'Paso 1 · Un solo edificio',
+    su2h: 'Haga un turno nocturno',
+    su2p: 'Haga un turno real o de práctica. Guías cortas dentro de la app en español y en inglés le muestran a cada persona qué tocar al llegar y al salir.',
+    su2m: 'Paso 2 · Turno real o práctica',
+    su3h: 'Traiga el resto de sus rutas',
+    su3p: 'Cuando su supervisor se sienta cómodo, agregue los demás edificios y al personal. Nada cambia para el cliente hasta que usted envíe el primer reporte.',
+    su3m: 'Paso 3 · Operación completa',
+    caH: 'Registros de California AB 1978 y AB 547 listos para cualquier revisión del DLSE',
+    caP: 'La Ley de Protección de Trabajadores de Servicios a Propiedades exige mantener al día cuatro tipos de registros. Whagons los lleva conforme su equipo trabaja y los reúne en una sola exportación.',
     ca1h: 'Registro ante el DLSE y renovación',
-    ca1p: 'Su registro anual de limpieza archivado, con recordatorios mucho antes de la fecha de renovación.',
+    ca1p: 'Su registro anual de limpieza archivado, con recordatorios anticipados antes de la fecha de renovación.',
     ca1s: '47 días',
     ca1t: 'para la renovación (ejemplo)',
     ca2h: 'Capacitación AB 547 contra el acoso',
-    ca2p: 'Capacitación presencial cada dos años para supervisores y personal, por persona y con la siguiente fecha límite.',
+    ca2p: 'Capacitación presencial cada dos años para supervisores y limpiadores, por persona y con la siguiente fecha límite.',
     ca2t: 'empleados activos al día (ejemplo)',
-    ca3h: 'Acuse del folleto DFEH-185',
-    ca3p: 'Cada trabajador firma de recibido el folleto sobre acoso, en español o en inglés, desde su celular.',
+    ca3h: 'Acuses del folleto CRD-185 (antes DFEH-185)',
+    ca3p: 'Cada trabajador firma de recibido el folleto sobre prevención del acoso en español o en inglés desde su celular.',
     ca3t: 'firmados · 4 EN, 7 ES (ejemplo)',
     ca4h: 'Registros de horas y comidas por 3 años',
-    ca4p: 'Entradas, salidas y descansos para comer de cada día, guardados al menos 3 años y con historial de cambios.',
+    ca4p: 'Entradas, salidas y descansos para comer guardados al menos 3 años con historial completo de cambios.',
     ca4s: '3 años',
     ca4t: 'guardados y listos para exportar',
-    caNote: '¿Opera fuera de California? Use el mismo espacio de cobertura de turnos, inspecciones y reportes para clientes, sin el módulo de California.',
-    caBtn: 'Ver el contenido del paquete de auditoría del DLSE',
-    caLegal: 'Whagons guarda los registros y los recordatorios. No da asesoría legal ni presenta nada ante el DLSE por usted.',
-    suEyebrow: 'Configuración guiada',
-    suH: 'Empiece con un sitio. Sin llamadas obligatorias.',
-    suP: 'La configuración se hace dentro de la app, en español o en inglés. Si quiere una llamada, la puede agendar, pero no la necesita para empezar.',
-    su1h: 'Configure su primer sitio',
-    su1p: 'Agregue un sitio de cliente, su lista de tareas y un equipo de prueba de 3 personas: un limpiador, un reemplazo y un supervisor.',
-    su2h: 'Haga un turno',
-    su2p: 'Haga un turno real o de práctica. Guías cortas dentro de la app, en español y en inglés, le muestran a cada quien qué tocar.',
-    su3h: 'Agregue el resto de sus rutas',
-    su3p: 'Cuando su supervisor se sienta cómodo, agregue los demás sitios y personas. Nada cambia para el cliente hasta que usted mande el primer reporte.',
-    prEyebrow: 'Precios',
-    prH: 'Un precio fijo por empresa',
-    prP: 'Paga por empresa, no por limpiador. Sumar a alguien al equipo no cambia su factura.',
+    caNote: '¿Opera fuera de California? Use el mismo espacio de cobertura de turnos, inspecciones y reportes para clientes en el plan Core sin el módulo de California.',
+    caBtn: 'Ver el contenido del paquete del DLSE',
+    caLegal: 'Whagons guarda los registros y recordatorios. No da asesoría legal ni presenta documentos directamente ante el DLSE por usted.',
+    prH: 'Un precio mensual fijo por empresa',
+    prP: 'Paga por empresa y no por limpiador, así que sumar personal a una ruta nunca cambia su factura.',
+    p1barA: 'Operación base',
+    p1barB: 'Cualquier estado de EE. UU.',
     p1h: 'Core Cleaning',
-    p1who: 'Para equipos con varios sitios en cualquier estado',
+    p1who: 'Para equipos comerciales con varios sitios en cualquier estado',
     perMonth: '/mes por empresa',
     limits: 'Hasta <span data-cfg="maxSites">15</span> sitios y <span data-cfg="maxUsers">30</span> usuarios',
     p1a: 'Registro de llegada y alertas de turno perdido',
-    p1b: 'Reemplazos solo entre personal autorizado para el sitio',
+    p1b: 'Reemplazos limitados al personal autorizado para el sitio',
     p1c: 'Inspecciones del supervisor con tareas de corrección',
-    p1d: 'Reportes de servicio para clientes',
+    p1d: 'Reportes de servicio para clientes conservando ambas calificaciones',
     p1e: 'Configuración guiada en español y en inglés',
+    p2barA: 'Cumplimiento California',
+    p2barB: 'Incluye AB 1978 / AB 547',
     p2h: 'California Compliance',
     p2badge: 'Para contratistas de CA',
     p2who: 'Todo lo de Core, más los registros de AB 1978 / AB 547',
     p2a: 'Control del registro y la renovación ante el DLSE',
     p2b: 'Cobertura de capacitación AB 547 por persona',
-    p2c: 'Acuses del folleto DFEH-185 (EN/ES)',
+    p2c: 'Acuses del folleto CRD-185 (antes DFEH-185) en EN/ES',
     p2d: 'Registros de horas y comidas por 3 años',
     p2e: 'Paquete de auditoría del DLSE en 1 clic (.zip)',
     tH: 'Condiciones',
-    t1: 'Sin cuota de instalación',
-    t2: 'Mes a mes, sin contrato anual',
-    t3: 'Sin cobros por limpiador ni cargos extra',
-    t4: 'Le devolvemos el primer mes completo si no logramos que su primer sitio funcione',
-    t5: 'Más de <span data-cfg="maxSites">15</span> sitios o <span data-cfg="maxUsers">30</span> usuarios: cotización a la medida',
+    t1: 'Sin cuota de instalación ni cargos de arranque',
+    t2: 'Mes a mes y sin contrato anual',
+    t3: 'Sin cobros por limpiador ni cargos por exceso',
+    t4: 'Reembolso completo del primer mes si su primer sitio no queda funcionando bien',
+    t5: 'Más de <span data-cfg="maxSites">15</span> sitios o <span data-cfg="maxUsers">30</span> usuarios: cotización fija a la medida',
     xH: 'No incluye',
     x1: 'Procesamiento de nómina',
-    x2: 'Agencia de personal ni búsqueda de limpiadores',
-    x3: 'Importar registros históricos de otros sistemas',
-    fitEyebrow: 'Su equipo',
+    x2: 'Reclutamiento o agencia de personal de limpieza',
+    x3: 'Importar registros históricos de sistemas anteriores',
     fitH: 'Vea qué plan le queda a su equipo',
-    fitP: 'Escriba sus números para ver su plan. Luego mándele a Gabriel un correo ya redactado. En esta página no se cobra nada.',
+    fitP: 'Escriba sus sitios activos y cuántas personas necesitan acceso para ver su plan mensual y preparar un correo para Gabriel. En esta página no se cobra nada.',
     fSites: 'Sitios de clientes activos',
-    fSitesH: 'Sitios fijos que limpian',
+    fSitesH: 'Edificios fijos que limpian',
     fUsers: 'Personas que necesitan acceso',
     fUsersH: 'Limpiadores más supervisores',
     fCa: 'Operamos en California y necesitamos cumplir con la AB 1978',
-    fCaH: 'Agrega el control del DLSE y el paquete de auditoría',
-    fOpt: 'Opcional, para llenar el correo por usted',
+    fCaH: 'Agrega el control del DLSE, AB 547, CRD-185 y el paquete de auditoría',
+    fOpt: 'Datos opcionales para llenar el correo por usted',
     fCompany: 'Empresa',
     fName: 'Su nombre',
-    faqEyebrow: 'Respuestas claras',
-    faqH: 'Lo que nos preguntan los dueños',
-    q1: '¿Quién consigue al limpiador de reemplazo?',
-    a1: 'Su supervisor. Whagons detecta que alguien no registró su llegada, muestra solo a las personas ya autorizadas para ese sitio y confirma cuando el reemplazo de verdad registra su llegada en el sitio.',
-    q2: '¿Mi equipo necesita correo de la empresa o capacitación?',
-    a2: 'No. Los limpiadores usan su propio celular, en español o en inglés. Guías cortas dentro de la app les muestran qué tocar en su primer turno.',
-    q3: '¿Qué ve el cliente?',
-    a3: 'Un reporte de servicio con horas de llegada y salida verificadas, las tareas hechas y el resultado de la inspección, incluida cualquier corrección y la calificación de la reinspección.',
+    faqH: 'Lo que nos preguntan los dueños de empresas de limpieza',
+    q1: '¿Quién consigue al limpiador de reemplazo cuando alguien falta?',
+    a1: 'Su supervisor asigna el reemplazo. Whagons detecta que falta el registro de llegada, filtra el equipo a las personas autorizadas para ese sitio y confirma cuando el reemplazo registra su llegada en el edificio.',
+    q2: '¿Mi equipo necesita correo de la empresa o capacitación formal?',
+    a2: 'Los limpiadores usan su propio celular en español o en inglés sin necesidad de correo corporativo. Guías cortas dentro de la app les muestran qué tocar en su primer turno.',
+    q3: '¿Qué ve el cliente en el reporte de servicio?',
+    a3: 'Un reporte claro con horas verificadas de llegada y salida, tareas terminadas y el resultado de la inspección, incluida cualquier corrección y la calificación de la reinspección.',
     a3btn: 'Ver un reporte de ejemplo',
-    q4: '¿Qué incluye y qué no?',
-    a4: 'Incluye: registro de llegada, asignación de reemplazos, inspecciones, tareas de corrección, reportes para clientes y, en el plan de California, los registros de AB 1978 / AB 547 y el paquete de auditoría. No incluye: nómina, agencia de personal ni contrato anual forzoso.',
+    q4: '¿Qué incluye y qué queda fuera?',
+    a4: 'Incluye: registro de llegada, asignación de reemplazos autorizados, inspecciones, correcciones, reportes para clientes y, en el plan de California, los registros de AB 1978 / AB 547 y el paquete del DLSE. Fuera de alcance: nómina, agencia de personal y contratos anuales forzosos.',
     q5: '¿Cómo funcionan la cancelación y los reembolsos?',
-    a5: 'Paga mes a mes y puede cancelar cuando quiera. Si no logramos que su primer sitio funcione con su forma de trabajar, le devolvemos el primer mes completo.',
-    q6: 'No estamos en California. ¿Nos sirve?',
-    a6: 'Sí. El plan Core cubre turnos, inspecciones y reportes para clientes en cualquier estado. El módulo de California solo se agrega si lo necesita.',
-    finalH: 'Vea en dos minutos si le sirve para sus rutas',
+    a5: 'El cobro es mes a mes y puede cancelar cuando quiera. Si no logramos que su primer sitio funcione bien con su operación, le devolvemos el primer mes completo.',
+    q6: 'Operamos fuera de California. ¿Whagons igual nos sirve?',
+    a6: 'Sí. El plan Core Cleaning cubre cobertura de turnos, inspecciones y reportes para clientes en cualquier estado, sin pagar módulos de California que no necesita.',
+    finalH: 'Vea en dos minutos si Whagons encaja con sus rutas',
     finalP: 'Las preguntas le llegan directo a Gabriel Malek, el fundador.',
     emailUs: 'Escribir a',
     footProduct: 'Whagons Cleaning',
@@ -786,7 +993,7 @@ const CONFIG = {
     illusRep: 'Empresa, sitio y personas ficticios. Así se ve el reporte que reciben sus clientes.',
     repSite: 'Sucursal Oakridge Bank · Sitio 3',
     repFor: 'Preparado para mantenimiento de Oakridge Bank',
-    repDate: 'Mar 15 dic 2026 · Turno de la tarde',
+    repDate: 'Mar 15 dic 2026 · Turno nocturno',
     kSched: 'Programado',
     kCleaner: 'Limpiador en el sitio',
     kCleanerV: 'Alex P. (reemplazo de Maria R.)',
@@ -807,16 +1014,15 @@ const CONFIG = {
     r3: 'Reinspección',
     repTasks: 'Tareas hechas',
     repTaskList: 'Pisos del lobby y área de cajas · Baños limpios y surtidos · Basura y reciclaje retirados · Barras y fregadero del comedor · Puertas de vidrio y divisiones · Oficinas aspiradas · Piso de la cocina trapeado · Cuarto de insumos cerrado · Vestíbulo del cajero · Tapetes de entrada · Escritorios sacudidos · Alarma activada al salir',
-    repNote: 'El reporte conserva las dos calificaciones. Una corrección nunca reemplaza el primer resultado.',
+    repNote: 'El reporte conserva las dos calificaciones. Una corrección nunca sobrescribe el primer resultado.',
     print: 'Imprimir',
     restart: 'Reiniciar demo',
     pkTitle: 'Contenido del paquete de auditoría del DLSE',
     illusPk: 'Empresa ficticia. Los nombres de archivo muestran lo que contiene la exportación .zip en 1 clic.',
     pkP: 'Con un clic se arma esta carpeta con los registros que su equipo ya lleva en Whagons. Filtre por fechas antes de exportar.',
-    pkTree: 'Ejemplo_Limpieza_Paquete_DLSE_2026-12-18.zip\n├── <span class="d">01_Registro/</span>\n│   ├── resumen_registro.pdf          <span class="c"># número, fechas, datos del dueño</span>\n│   ├── copia_registro_dlse.pdf\n│   └── historial_renovaciones.csv\n├── <span class="d">02_Capacitacion_AB547/</span>\n│   ├── registro_capacitacion.csv     <span class="c"># persona, fecha, idioma, instructor</span>\n│   └── <span class="d">certificados/</span>                 <span class="c"># 11 archivos</span>\n├── <span class="d">03_Acuses_Folleto/</span>\n│   └── acuses_dfeh185.csv            <span class="c"># persona, EN/ES, fecha de firma</span>\n├── <span class="d">04_Horas/</span>\n│   ├── horas_y_comidas.csv           <span class="c"># diario, ventana de 3 años</span>\n│   └── historial_cambios.csv         <span class="c"># quién cambió qué y cuándo</span>\n└── manifiesto.csv'
+    pkTree: 'Ejemplo_Limpieza_Paquete_DLSE_2026-12-18.zip\n├── <span class="d">01_Registro/</span>\n│   ├── resumen_registro.pdf          <span class="c"># número, fechas, datos del dueño</span>\n│   ├── copia_registro_dlse.pdf\n│   └── historial_renovaciones.csv\n├── <span class="d">02_Capacitacion_AB547/</span>\n│   ├── registro_capacitacion.csv     <span class="c"># persona, fecha, idioma, instructor</span>\n│   └── <span class="d">certificados/</span>                 <span class="c"># 11 archivos</span>\n├── <span class="d">03_Acuses_Folleto/</span>\n│   └── acuses_crd185.csv             <span class="c"># CRD-185 (antes DFEH-185), EN/ES, firma</span>\n├── <span class="d">04_Horas/</span>\n│   ├── horas_y_comidas.csv           <span class="c"># diario, ventana de 3 años</span>\n│   └── historial_cambios.csv         <span class="c"># quién cambió qué y cuándo</span>\n└── manifiesto.csv'
   };
 
-  /* ---------- Strings used by the demo and fit checker ---------- */
   const T = {
     en: {
       sitesLabel: 'Sites tonight',
@@ -829,42 +1035,41 @@ const CONFIG = {
       step: 'Step {n} of 4',
       t1: '7:16 PM · Missing check-in',
       h1: 'Site 3 has no check-in',
-      p1: 'Maria R. was due at Oakridge Bank Branch at 7:00 PM. Sixteen minutes later she has not checked in. Pick a backup from the staff cleared for this site.',
+      p1: 'Maria R. was due at Oakridge Bank Branch at 7:00 PM. Sixteen minutes later she has not checked in. Pick a backup from staff cleared for this building.',
       c1n: 'Alex P.', c1m: 'Bank badge and alarm code on file', c1b: 'Cleared',
       c2n: 'Jordan K.', c2m: 'No bank badge on file', c2b: 'Not cleared',
       a1: 'Assign backup (Alex)',
       t2: '7:24 PM · Backup arrived',
       h2: 'Alex checked in on site',
-      p2: "Alex's check-in matches the Oakridge Bank Branch location, so the shift is covered. Dana, the supervisor, gets a task to inspect before close.",
+      p2: "Alex's check-in matches the Oakridge Bank Branch geofence, so the shift is covered. Dana, the supervisor, receives an inspection task before close.",
       m1: 'Assigned', m1v: '7:17 PM', m2: 'Arrived', m2v: '7:24 PM',
       m3: 'Location', m3v: 'Verified on site', m4: 'Maria R.', m4v: 'Marked absent',
       a2: 'Complete inspection',
-      t3: '8:28 PM · Inspection and quick rework',
-      h3: 'One item failed. Fixed and rechecked.',
+      t3: '8:28 PM · Inspection and rework',
+      h3: 'Break room counters failed and passed reinspection',
       k1: 'Lobby and teller floors', k2: 'Restrooms cleaned and restocked', k3: 'Trash and recycling removed',
       k4: 'Break room counters', k4f: 'Rework sent to Alex · fixed 8:41 PM with photo',
       k5: 'Reinspection passed · 8:44 PM',
       sc1: 'First inspection', sc2: 'Reinspection',
       a3: 'Open client service report',
       t4: '9:12 PM · Shift closed',
-      h4: 'The client report is ready',
-      p4: 'The report keeps both inspection scores and the resolved rework item, so the client sees what happened and that it was fixed.',
+      h4: 'The client service report is ready',
+      p4: 'The report preserves both inspection scores alongside the resolved rework item, so the client sees what happened and confirms it was fixed.',
       a4: 'Open report again', restart: 'Restart demo',
-      // fit
-      fitEmpty: 'Enter your number of sites and people to see your plan.',
+      fitEmpty: 'Enter your active site count and team size to see your monthly plan.',
       fitErr: 'Enter whole numbers from 1 to 999 for sites and people.',
-      yourPlan: 'Your plan',
+      yourPlan: 'Recommended plan',
       planCore: 'Core Cleaning', planCa: 'California Compliance', planCustom: 'Custom quote',
       perMonth: '/month per company',
       customPrice: 'Above {s} sites or {u} users',
-      whyCore: '{sites} sites and {users} people fit within the {s}-site, {u}-user limit.',
-      whyCa: '{sites} sites and {users} people fit within the limit, and you need the California AB 1978 / AB 547 module.',
-      whyCustom: 'You entered {sites} sites and {users} people. Plans cover up to {s} sites and {u} users, so Gabriel will quote a flat monthly price for your size.',
-      incCore: ['Shift check-ins and missed-shift alerts', 'Backups limited to cleared staff', 'Inspections, rework tasks and client reports'],
-      incCa: ['Everything in Core Cleaning', 'DLSE registration, AB 547 training and DFEH-185 acknowledgments', '3-year time records and 1-click DLSE audit packet'],
-      incCustom: ['Same workspace as the standard plans', 'California module if you need it', 'One flat price for your whole company'],
+      whyCore: '{sites} sites and {users} people fit within the {s}-site, {u}-user flat monthly limit.',
+      whyCa: '{sites} sites and {users} people fit within the limit and include the California AB 1978 / AB 547 compliance module.',
+      whyCustom: 'You entered {sites} sites and {users} people. Standard plans cover up to {s} sites and {u} users, so Gabriel will quote a flat monthly company rate.',
+      incCore: ['Shift check-ins and missed-shift alerts', 'Backups limited to site-cleared staff', 'Inspections, rework tasks, and client reports'],
+      incCa: ['Everything in Core Cleaning', 'DLSE registration, AB 547 training, and CRD-185 (formerly DFEH-185) acknowledgments', '3-year time logs and 1-click DLSE audit packet'],
+      incCustom: ['Same bilingual workspace as standard plans', 'California compliance module if required', 'One flat monthly price for your whole company'],
       mail: 'Open pre-filled email draft', copy: 'Copy inquiry text', copied: 'Copied. Paste it into an email to {email}.',
-      copyFail: 'Could not copy. Select the text in the email draft instead.',
+      copyFail: 'Could not copy automatically. Select the text in the email draft instead.',
       book: 'Book a call', send: 'Send inquiry', sending: 'Sending…', sent: 'Sent. Gabriel will reply by email.', sendFail: 'Could not send. Use the email button instead.',
       noPay: 'No payment is taken on this page. Gabriel replies personally by email.',
       subj: 'Whagons Cleaning fit check: {sites} sites, {users} people{ca}',
@@ -883,18 +1088,18 @@ const CONFIG = {
       step: 'Paso {n} de 4',
       t1: '7:16 PM · Falta registro de llegada',
       h1: 'Nadie ha registrado llegada en el sitio 3',
-      p1: 'Maria R. debía llegar a la sucursal Oakridge Bank a las 7:00 PM. Dieciséis minutos después no ha registrado su llegada. Elija un reemplazo entre el personal autorizado para este sitio.',
+      p1: 'Maria R. debía llegar a la sucursal Oakridge Bank a las 7:00 PM. Dieciséis minutos después no ha registrado su llegada. Elija un reemplazo autorizado para este edificio.',
       c1n: 'Alex P.', c1m: 'Gafete del banco y código de alarma registrados', c1b: 'Autorizado',
       c2n: 'Jordan K.', c2m: 'Sin gafete del banco registrado', c2b: 'No autorizado',
       a1: 'Asignar reemplazo (Alex)',
       t2: '7:24 PM · Llegó el reemplazo',
       h2: 'Alex registró su llegada en el sitio',
-      p2: 'El registro de Alex coincide con la ubicación de la sucursal Oakridge Bank, así que el turno está cubierto. Dana, la supervisora, recibe una tarea para inspeccionar antes del cierre.',
+      p2: 'El registro de Alex coincide con la ubicación de Oakridge Bank, así que el turno queda cubierto. Dana, la supervisora, recibe una tarea para inspeccionar antes del cierre.',
       m1: 'Asignado', m1v: '7:17 PM', m2: 'Llegó', m2v: '7:24 PM',
       m3: 'Ubicación', m3v: 'Verificada en el sitio', m4: 'Maria R.', m4v: 'Marcada como ausente',
       a2: 'Hacer la inspección',
-      t3: '8:28 PM · Inspección y corrección rápida',
-      h3: 'Falló un punto. Se corrigió y se revisó otra vez.',
+      t3: '8:28 PM · Inspección y corrección',
+      h3: 'Las barras del comedor fallaron y pasaron la reinspección',
       k1: 'Pisos del lobby y cajas', k2: 'Baños limpios y surtidos', k3: 'Basura y reciclaje retirados',
       k4: 'Barras del comedor', k4f: 'Corrección enviada a Alex · lista a las 8:41 PM con foto',
       k5: 'Reinspección aprobada · 8:44 PM',
@@ -902,22 +1107,22 @@ const CONFIG = {
       a3: 'Abrir el reporte para el cliente',
       t4: '9:12 PM · Turno cerrado',
       h4: 'El reporte para el cliente está listo',
-      p4: 'El reporte conserva las dos calificaciones y la corrección resuelta, para que el cliente vea qué pasó y que se arregló.',
+      p4: 'El reporte conserva las dos calificaciones junto a la corrección resuelta, para que el cliente vea qué ocurrió y confirme que quedó arreglado.',
       a4: 'Abrir el reporte otra vez', restart: 'Reiniciar demo',
-      fitEmpty: 'Escriba cuántos sitios y personas tiene para ver su plan.',
+      fitEmpty: 'Escriba cuántos sitios activos y personas tiene para ver su plan mensual.',
       fitErr: 'Escriba números enteros del 1 al 999 para sitios y personas.',
-      yourPlan: 'Su plan',
+      yourPlan: 'Plan recomendado',
       planCore: 'Core Cleaning', planCa: 'California Compliance', planCustom: 'Cotización a la medida',
       perMonth: '/mes por empresa',
       customPrice: 'Más de {s} sitios o {u} usuarios',
-      whyCore: '{sites} sitios y {users} personas caben en el límite de {s} sitios y {u} usuarios.',
-      whyCa: '{sites} sitios y {users} personas caben en el límite, y necesita el módulo de AB 1978 / AB 547 de California.',
-      whyCustom: 'Escribió {sites} sitios y {users} personas. Los planes cubren hasta {s} sitios y {u} usuarios, así que Gabriel le cotizará un precio mensual fijo para su tamaño.',
-      incCore: ['Registro de llegada y alertas de turno perdido', 'Reemplazos solo entre personal autorizado', 'Inspecciones, correcciones y reportes para clientes'],
-      incCa: ['Todo lo de Core Cleaning', 'Registro ante el DLSE, capacitación AB 547 y acuses DFEH-185', 'Registros de horas por 3 años y paquete del DLSE en 1 clic'],
-      incCustom: ['El mismo espacio de trabajo que los planes estándar', 'Módulo de California si lo necesita', 'Un solo precio fijo para toda su empresa'],
+      whyCore: '{sites} sitios y {users} personas caben dentro del límite mensual fijo de {s} sitios y {u} usuarios.',
+      whyCa: '{sites} sitios y {users} personas caben en el límite e incluyen el módulo de cumplimiento AB 1978 / AB 547 de California.',
+      whyCustom: 'Escribió {sites} sitios y {users} personas. Los planes estándar cubren hasta {s} sitios y {u} usuarios, así que Gabriel le cotizará un precio mensual fijo por empresa.',
+      incCore: ['Registro de llegada y alertas de turno perdido', 'Reemplazos limitados al personal autorizado', 'Inspecciones, correcciones y reportes para clientes'],
+      incCa: ['Todo lo de Core Cleaning', 'Registro ante el DLSE, capacitación AB 547 y acuses CRD-185 (antes DFEH-185)', 'Registros de horas por 3 años y paquete del DLSE en 1 clic'],
+      incCustom: ['El mismo espacio bilingüe que los planes estándar', 'Módulo de California si lo necesita', 'Un solo precio mensual fijo para toda su empresa'],
       mail: 'Abrir correo ya redactado', copy: 'Copiar el texto', copied: 'Copiado. Péguelo en un correo para {email}.',
-      copyFail: 'No se pudo copiar. Seleccione el texto en el borrador del correo.',
+      copyFail: 'No se pudo copiar automáticamente. Seleccione el texto en el borrador del correo.',
       book: 'Agendar una llamada', send: 'Enviar consulta', sending: 'Enviando…', sent: 'Enviado. Gabriel le responderá por correo.', sendFail: 'No se pudo enviar. Use el botón de correo.',
       noPay: 'En esta página no se cobra nada. Gabriel responde personalmente por correo.',
       subj: 'Whagons Cleaning: {sites} sitios, {users} personas{ca}',
@@ -939,7 +1144,6 @@ const CONFIG = {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (n) => '$' + Number(n).toLocaleString('en-US');
 
-  /* ---------- CONFIG values into the page ---------- */
   function fillConfig() {
     const map = {
       corePrice: money(CONFIG.plans.core.price),
@@ -952,7 +1156,6 @@ const CONFIG = {
     $$('[data-cfg-href="mail"]').forEach((el) => { el.href = 'mailto:' + CONFIG.contactEmail; });
   }
 
-  /* ---------- Language ---------- */
   function applyLang(next, persist) {
     lang = next === 'es' ? 'es' : 'en';
     document.documentElement.lang = lang;
@@ -973,21 +1176,19 @@ const CONFIG = {
     document.title = lang === 'es' ? ES.docTitle : EN.docTitle;
     $('meta[name=description]').content = lang === 'es' ? ES.docDesc : EN.docDesc;
     $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    $('#sites').setAttribute('aria-label', t('sitesLabel'));
     fillConfig();
-    renderDemo(false);
+    renderShowcase();
     renderFit();
     if (persist) {
-      try { localStorage.setItem('wc-lang', lang); } catch (e) { /* storage blocked */ }
+      try { localStorage.setItem('wc-lang', lang); } catch (e) {}
       try {
         const u = new URL(location.href);
         if (lang === 'es') u.searchParams.set('lang', 'es'); else u.searchParams.delete('lang');
         history.replaceState(null, '', u);
-      } catch (e) { /* file:// or sandbox */ }
+      } catch (e) {}
     }
   }
 
-  /* ---------- Dialogs ---------- */
   let lastFocus = null;
   let skipRestore = false;
   function openDialog(dlg) {
@@ -1008,84 +1209,45 @@ const CONFIG = {
   const dlgReport = $('#dlg-report');
   const dlgPacket = $('#dlg-packet');
   $('#open-packet').addEventListener('click', () => openDialog(dlgPacket));
+  $$('[data-open-packet]').forEach((b) => b.addEventListener('click', () => openDialog(dlgPacket)));
   $$('[data-open-report]').forEach((b) => b.addEventListener('click', () => openDialog(dlgReport)));
-  $$('[data-restart]').forEach((b) => b.addEventListener('click', () => {
-    skipRestore = true;
-    dlgReport.close();
-    restartDemo();
-  }));
-
-  /* ---------- Shift-recovery demo ---------- */
-  let step = 1;
-  function siteRow(cls, name, meta, time) {
-    return '<li class="' + cls + '"><span class="dot" aria-hidden="true"></span><span class="site-main"><span class="site-top"><span class="site-name">' + esc(name) +
-      '</span><span class="site-time tnum">' + esc(time) + '</span></span><span class="site-meta">' + esc(meta) + '</span></span></li>';
-  }
-  function renderSites() {
-    const s3 = {
-      1: ['warn', t('s3m1'), t('s3t1')],
-      2: ['ok', t('s3m2'), '7:24 PM'],
-      3: ['ok', t('s3m3'), '8:44 PM'],
-      4: ['ok', t('s3m4'), '9:12 PM']
-    }[step];
-    $('#sites').innerHTML =
-      siteRow('ok', t('s1'), t('s1m'), '6:58 PM') +
-      siteRow('ok', t('s2'), t('s2m'), '7:05 PM') +
-      siteRow(s3[0], t('s3'), s3[1], s3[2]) +
-      siteRow('', t('s4'), t('s4m'), t('starts'));
-    $$('#steps li').forEach((li, i) => { li.className = i + 1 < step ? 'done' : (i + 1 === step ? 'now' : ''); });
-  }
-  function renderDemo(focus) {
-    renderSites();
-    const p = $('#panel');
-    const stepLabel = '<span class="sr-only">' + esc(t('step', { n: step })) + '. </span>';
-    let html = '';
-    if (step === 1) {
-      html = '<p class="p-time tnum">' + stepLabel + esc(t('t1')) + '</p><h3>' + esc(t('h1')) + '</h3><p>' + esc(t('p1')) + '</p>' +
-        '<ul class="cands">' +
-        '<li class="cand pick"><span class="avatar" aria-hidden="true">AP</span><span><b>' + esc(t('c1n')) + '</b><br><span style="color:var(--ink-3)">' + esc(t('c1m')) + '</span></span><span class="badge b-ok">✓ ' + esc(t('c1b')) + '</span></li>' +
-        '<li class="cand"><span class="avatar" aria-hidden="true">JK</span><span><b>' + esc(t('c2n')) + '</b><br><span style="color:var(--ink-3)">' + esc(t('c2m')) + '</span></span><span class="badge b-no">' + esc(t('c2b')) + '</span></li>' +
-        '</ul><div class="p-actions"><button class="btn btn-primary" type="button" data-act="next">' + esc(t('a1')) + '</button></div>';
-    } else if (step === 2) {
-      html = '<p class="p-time okc tnum">' + stepLabel + esc(t('t2')) + '</p><h3>' + esc(t('h2')) + '</h3><p>' + esc(t('p2')) + '</p>' +
-        '<div class="facts-mini tnum">' +
-        '<div><span style="color:var(--ink-3)">' + esc(t('m1')) + '</span><b>' + esc(t('m1v')) + '</b></div>' +
-        '<div><span style="color:var(--ink-3)">' + esc(t('m2')) + '</span><b>' + esc(t('m2v')) + '</b></div>' +
-        '<div><span style="color:var(--ink-3)">' + esc(t('m3')) + '</span><b>' + esc(t('m3v')) + '</b></div>' +
-        '<div><span style="color:var(--ink-3)">' + esc(t('m4')) + '</span><b>' + esc(t('m4v')) + '</b></div>' +
-        '</div><div class="p-actions"><button class="btn btn-primary" type="button" data-act="next">' + esc(t('a2')) + '</button></div>';
-    } else if (step === 3) {
-      html = '<p class="p-time acc tnum">' + stepLabel + esc(t('t3')) + '</p><h3>' + esc(t('h3')) + '</h3>' +
-        '<ul class="checks">' +
-        '<li><span class="mark" aria-hidden="true">✓</span>' + esc(t('k1')) + '</li>' +
-        '<li><span class="mark" aria-hidden="true">✓</span>' + esc(t('k2')) + '</li>' +
-        '<li><span class="mark" aria-hidden="true">✓</span>' + esc(t('k3')) + '</li>' +
-        '<li class="fail"><span class="mark" aria-hidden="true">✕</span>' + esc(t('k4')) + '<span class="badge b-bad" style="margin-left:auto">' + (lang === 'es' ? 'Falló' : 'Failed') + '</span></li>' +
-        '<li class="fix tnum">↳ ' + esc(t('k4f')) + '</li>' +
-        '<li><span class="mark" aria-hidden="true">✓</span>' + esc(t('k5')) + '</li>' +
-        '</ul><div class="scores tnum"><div class="score"><b>11/12</b><span>' + esc(t('sc1')) + ' · 92%</span></div><div class="score"><b>12/12</b><span>' + esc(t('sc2')) + ' · 100%</span></div></div>' +
-        '<div class="p-actions"><button class="btn btn-primary" type="button" data-act="report">' + esc(t('a3')) + '</button></div>';
-    } else {
-      html = '<p class="p-time okc tnum">' + stepLabel + esc(t('t4')) + '</p><h3>' + esc(t('h4')) + '</h3><p>' + esc(t('p4')) + '</p>' +
-        '<div class="scores tnum"><div class="score"><b>11/12</b><span>' + esc(t('sc1')) + '</span></div><div class="score"><b>12/12</b><span>' + esc(t('sc2')) + '</span></div></div>' +
-        '<div class="p-actions"><button class="btn btn-primary" type="button" data-act="report">' + esc(t('a4')) + '</button><button class="btn btn-ghost" type="button" data-act="restart">' + esc(t('restart')) + '</button></div>';
+  /* ---------- Real Whagons Lite Product Showcase ---------- */
+  const VIEWS = {
+    workspace: {
+      src: '/verticals/cleaning-workspace.webp',
+      en: { label: 'Shift Workspace:', cap: 'Real Whagons Lite NewUI grid with active evening routes, CA AB 1978 tasks, assigned cleaners, client building spots, and priority bars.', alt: 'Whagons Lite workspace showing commercial cleaning evening routes and CA AB 1978 tasks' },
+      es: { label: 'Espacio de turnos:', cap: 'Vista real de Whagons Lite con rutas nocturnas activas, tareas AB 1978, personal asignado, sitios de clientes y barras de prioridad.', alt: 'Espacio de trabajo real de Whagons Lite con rutas de limpieza comercial' }
+    },
+    missed: {
+      src: '/verticals/cleaning-missed-shift.webp',
+      en: { label: 'Missed-Shift Dispatch:', cap: 'Real Whagons Lite Obsidian Dark detail sheet flagging a missed 7:00 PM check-in at Oakridge Bank Branch so the supervisor can assign a cleared backup.', alt: 'Whagons Lite Obsidian Dark detail sheet for a missed 7:00 PM shift check-in' },
+      es: { label: 'Alerta de falta:', cap: 'Panel lateral real de Whagons Lite en modo oscuro alertando una falta a las 7:00 PM en Oakridge Bank Branch para asignar reemplazo autorizado.', alt: 'Panel lateral real de Whagons Lite para alerta de turno no cubierto' }
+    },
+    ab1978: {
+      src: '/verticals/cleaning-ab1978.webp',
+      en: { label: 'CA AB 1978 Dashboard:', cap: 'Shipped California janitorial compliance module tracking DLSE registration, AB 547 training coverage, CRD-185 pamphlet acknowledgments, and 1-click DLSE packet export.', alt: 'Shipped Whagons CA AB 1978 compliance dashboard showing 100% readiness and DLSE registration' },
+      es: { label: 'Panel AB 1978 CA:', cap: 'Módulo real de cumplimiento para California con registro DLSE, capacitación AB 547, acuses CRD-185 y exportación del paquete DLSE en 1 clic.', alt: 'Panel real de cumplimiento CA AB 1978 en Whagons' }
+    },
+    clockin: {
+      src: '/verticals/cleaning-clockin.webp',
+      en: { label: 'QR Clock-In & Breaks:', cap: 'Shipped Clock-In module recording live on-site QR check-ins, unpaid 30-minute meal breaks, paid 10-minute rest breaks, and 3-year exportable timesheets.', alt: 'Shipped Whagons Clock-In screen showing active crew clocked in by QR with meal and rest break controls' },
+      es: { label: 'Reloj QR y descansos:', cap: 'Módulo real de registro de asistencia por código QR en sitio, descansos de comida de 30 minutos, descansos de 10 minutos y hojas de tiempo a 3 años.', alt: 'Pantalla real de Clock-In en Whagons con personal activo por QR' }
     }
-    p.innerHTML = html;
-    if (focus) { const b = $('[data-act]', p); if (b) b.focus({ preventScroll: true }); }
+  };
+  let curView = 'workspace';
+  function renderShowcase() {
+    const v = VIEWS[curView] || VIEWS.workspace;
+    const copy = lang === 'es' ? v.es : v.en;
+    const img = $('#sc-img');
+    if (img.getAttribute('src') !== v.src) img.setAttribute('src', v.src);
+    img.setAttribute('alt', copy.alt);
+    $('#sc-cap').innerHTML = '<strong>' + esc(copy.label) + '</strong> ' + esc(copy.cap);
+    $$('.sc-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === curView)));
   }
-  function restartDemo() { step = 1; renderDemo(true); }
-  $('#panel').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-act]');
-    if (!b) return;
-    const act = b.dataset.act;
-    if (act === 'next') { step = Math.min(step + 1, 4); renderDemo(true); }
-    else if (act === 'report') {
-      step = 4; renderDemo(false);
-      lastFocus = null;
-      openDialog(dlgReport);
-      lastFocus = $('#panel [data-act]');
-    } else if (act === 'restart') restartDemo();
-  });
+  $$('.sc-tab').forEach((b) => b.addEventListener('click', () => {
+    curView = b.dataset.view;
+    renderShowcase();
+  }));
 
   /* ---------- Fit checker ---------- */
   const fSites = $('#f-sites'), fUsers = $('#f-users'), fCa = $('#f-ca'), fCompany = $('#f-company'), fName = $('#f-name');
@@ -1124,28 +1286,28 @@ const CONFIG = {
     const r = evaluate();
     err.textContent = r.state === 'error' ? t('fitErr') : '';
     if (r.state !== 'ok') {
-      out.className = 'card result';
-      out.innerHTML = '<p class="r-label">' + esc(t('yourPlan')) + '</p><p class="r-empty">' + esc(r.state === 'error' && touched ? t('fitErr') : t('fitEmpty')) + '</p>';
+      out.className = 'result-panel';
+      out.innerHTML = '<h3>' + esc(t('yourPlan')) + '</h3><p class="r-empty">' + esc(r.state === 'error' && touched ? t('fitErr') : t('fitEmpty')) + '</p>';
       return;
     }
     const s = CONFIG.limits.maxSites, u = CONFIG.limits.maxUsers;
     const vars = { sites: r.sites, users: r.users, s, u };
     const why = r.plan === 'custom' ? t('whyCustom', vars) : r.plan === 'ca' ? t('whyCa', vars) : t('whyCore', vars);
     const inc = r.plan === 'custom' ? t('incCustom') : r.plan === 'ca' ? t('incCa') : t('incCore');
-    const price = r.plan === 'custom' ? esc(t('customPrice', { s, u })) : '<b class="tnum" style="font-size:20px;color:var(--ink)">' + money(planPrice(r)) + '</b>' + esc(t('perMonth'));
+    const price = r.plan === 'custom' ? esc(t('customPrice', { s, u })) : '<b class="tnum" style="font-size:22px;color:var(--ink)">' + money(planPrice(r)) + '</b>' + esc(t('perMonth'));
     const q = inquiry(r);
     const mailto = 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent(q.subject) + '&body=' + encodeURIComponent(q.body.replace(/\n/g, '\r\n'));
     let actions = '<a class="btn btn-primary" href="' + esc(mailto) + '">' + esc(t('mail')) + '</a>' +
       '<button class="btn btn-ghost" type="button" id="copy-inq">' + esc(t('copy')) + '</button>';
     if (CONFIG.bookingUrl) actions += '<a class="btn btn-ghost" href="' + esc(CONFIG.bookingUrl) + '" target="_blank" rel="noopener">' + esc(t('book')) + '</a>';
     if (CONFIG.webhookUrl) actions += '<button class="btn btn-ghost" type="button" id="send-inq">' + esc(t('send')) + '</button>';
-    out.className = 'card result' + (r.plan === 'custom' ? ' r-custom' : '');
-    out.innerHTML = '<p class="r-label">' + esc(t('yourPlan')) + '</p><h3>' + esc(planName(r)) + '</h3><p class="r-price">' + price + '</p>' +
+    out.className = 'result-panel' + (r.plan === 'custom' ? ' r-custom' : '');
+    out.innerHTML = '<h3>' + esc(planName(r)) + '</h3><p class="r-price">' + price + '</p>' +
       '<p class="r-why">' + esc(why) + '</p><ul class="ticks">' + inc.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
       '<div class="r-actions">' + actions + '</div><p class="copied" id="copy-msg" role="status"></p><p class="r-note">' + esc(t('noPay')) + '</p>';
   }
   async function copyText(text) {
-    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fall back */ }
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
     const ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select();
@@ -1178,12 +1340,11 @@ const CONFIG = {
   $('#fit-form').addEventListener('input', () => { touched = true; renderFit(); });
   $('#fit-form').addEventListener('submit', (e) => e.preventDefault());
 
-  /* ---------- Init ---------- */
   $$('.lang button').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
   $('#yr').textContent = String(new Date().getFullYear());
   let initial = CONFIG.defaultLang || 'en';
-  try { const st = localStorage.getItem('wc-lang'); if (st) initial = st; } catch (e) { /* ignore */ }
-  try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') initial = q; } catch (e) { /* ignore */ }
+  try { const st = localStorage.getItem('wc-lang'); if (st) initial = st; } catch (e) {}
+  try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') initial = q; } catch (e) {}
   applyLang(initial, false);
 })();
 </script>
