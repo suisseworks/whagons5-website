@@ -4,8 +4,8 @@ Two standalone pages for cold-outreach traffic. Each is one Astro page with inli
 
 | Page | Source | Built file | Live address | Outreach domain (301) |
 | --- | --- | --- | --- | --- |
-| Whagons Cleaning | `src/pages/cleaning/index.astro` | `dist/cleaning/index.html` (~95 KB) | https://cleaning.whagons.com | whagonscleaning.com |
-| Whagons Food Safety | `src/pages/food/index.astro` | `dist/food/index.html` (~100 KB) | https://food.whagons.com | whagonsfood.com |
+| Whagons Cleaning | `src/pages/cleaning/index.astro` | `dist/cleaning/index.html` (~118 KB) | https://cleaning.whagons.com | whagonscleaning.com |
+| Whagons Food Safety | `src/pages/food/index.astro` | `dist/food/index.html` (~126 KB) | https://food.whagons.com | whagonsfood.com |
 
 Shared: `src/components/verticals/Wordmark.astro` (the official wordmark SVG).
 
@@ -20,13 +20,16 @@ Each page has a `const CONFIG = { ... }` block in an inline `<script>`. Search t
 
 The English copy is in the markup. Spanish copy is in the `ES` object in the page script, and the demo and fit-checker strings are in `T.en` / `T.es`. The EN/ES toggle switches everything on the client. The choice is remembered in `localStorage` and in `?lang=es`.
 
-## Product screenshots
+## Design and product screens
 
-Each page shows four screenshots in a browser frame, from `public/verticals/` (`cleaning-*.webp`, `food-*.webp`). The tab list, captions (EN/ES), alt text and phone crop for each screenshot are in the `VIEWS` object in the page script. On phones the frame turns square and zooms into part of the screenshot: `m: [zoom, x-offset]` sets that crop.
+The pages follow the whagons.com look: dark hero, Instrument Sans headlines, JetBrains Mono labels, cream sections, and product screens built in HTML with Inter (the same approach the main site uses). Cleaning uses teal (#0F766E) and food uses cobalt (#1D4ED8) as the accent; the `:root` line at the top of each page's style block sets them.
 
-The food screenshots are design previews of the founding-pilot module, and the page labels them that way. The screenshots are 1440 px wide, so they look soft on high-density screens; 2x captures (2880 px) would fix that without code changes.
+- Fonts are self-hosted in `public/verticals/fonts/` (same files as whagons.com). No CDN.
+- The hero board and the 4-step demo are HTML, so they stay sharp at any size and switch language with the rest of the page. Demo strings live in the `Object.assign(T.en, ...)` and `Object.assign(T.es, ...)` blocks; the demo itself is `renderDemo()`.
+- The cleaning page also shows one real screenshot of the shipped California module: `public/verticals/cleaning-ab1978-crop.webp`.
+- Everything in the demos is labeled as an illustrative example with fictional people and sites.
 
-The Worker that serves cleaning.whagons.com and food.whagons.com today (`whagons-vertical-landings`) was built with the images under `/assets/`. A redeploy from this branch needs them at `/verticals/`.
+The Worker that serves cleaning.whagons.com and food.whagons.com today (`whagons-vertical-landings`) needs to serve `public/verticals/` (fonts and the screenshot) next to the pages when it is redeployed from this branch.
 
 ## Serving on the subdomains (not done yet)
 
