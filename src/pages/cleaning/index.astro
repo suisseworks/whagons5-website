@@ -410,6 +410,102 @@ dialog::backdrop{background:rgba(11,19,32,.62)}
   .dlg-body{padding:18px}
 }
 
+/* ==========================================================================
+   Design pass (Dec 2026): light hero, brief teal (#0F766E), deep-teal dark
+   bands, framed product screens with a readable crop on phones.
+   ========================================================================== */
+:root{
+  --teal:#0F766E; --teal-h:#115E59; --teal-soft:#DDF4F0; --teal-ink:#0B4F49;
+  --night:#042F2E; --night-2:#053A37; --night-surf:#0A4541; --night-row:#0D514C;
+  --night-line:#1C5C56; --night-line-2:#2B736C;
+  --night-ink:#F4FBFA; --night-ink-2:#CDE6E2; --night-ink-3:#A3CBC5;
+  --teal-bright:#5EEAD4; --teal-bright-h:#99F6E4; --teal-bright-ink:#042F2E; --teal-on-dark:#5EEAD4;
+}
+:focus-visible{outline-color:var(--teal)}
+.kicker{margin-bottom:8px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-ink);background:var(--white);border:1px solid #BFE3DD;border-radius:999px;padding:6px 14px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#F59E0B}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 50% -8%,#CCF3EC 0%,rgba(204,243,236,0) 70%),
+    linear-gradient(180deg,#F1FAF8 0%,#FFFFFF 78%);
+  color:var(--ink);padding:64px 0 88px;border-bottom:1px solid var(--line);
+}
+.hero-top{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px;margin-bottom:26px}
+.hero h1{color:var(--ink);font-size:clamp(36px,5.2vw,62px);max-width:17ch;letter-spacing:-.035em;line-height:1.06}
+.hero .sub{color:var(--ink-2);font-size:18.5px;max-width:60ch;margin:0 auto 28px}
+.hero-ctas{justify-content:center}
+.hero .btn-bright{background:var(--teal);color:#fff;box-shadow:0 1px 2px rgba(4,47,46,.2),0 6px 16px -6px rgba(15,118,110,.55)}
+.hero .btn-bright:hover{background:var(--teal-h)}
+.hero .btn-dark-ghost{background:var(--white);border-color:var(--line-2);color:var(--ink)}
+.hero .btn-dark-ghost:hover{background:var(--mist);border-color:var(--ink-3)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 36px;border:0;padding:0;margin:0 auto 52px;max-width:960px}
+.facts li{display:grid;grid-template-columns:20px auto;column-gap:10px;align-items:start;text-align:left}
+.facts strong,.facts span{grid-column:2}
+.facts li::before{
+  grid-row:1 / span 2;
+  content:"";width:20px;height:20px;flex-shrink:0;margin-top:1px;border-radius:50%;
+  background:var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.9' fill='none' stroke='%230B4F49' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;
+}
+.facts strong{color:var(--ink);font-size:15px}
+.facts span{color:var(--ink-3);font-size:13.5px}
+
+/* Product screens */
+.showcase{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.sc-bar{flex-direction:column;justify-content:center;gap:12px;padding:0 0 20px;background:none;border:0}
+.sc-tabs{
+  display:flex;flex-wrap:nowrap;gap:4px;padding:5px;max-width:100%;overflow-x:auto;scrollbar-width:none;
+  background:#E6EFEE;border:1px solid #D2E2E0;border-radius:999px;
+}
+.sc-tabs::-webkit-scrollbar{display:none}
+.sc-tab{border-radius:999px;white-space:nowrap;color:var(--ink-2);padding:8px 16px;flex-shrink:0}
+.sc-tab:hover{background:rgba(255,255,255,.6);color:var(--ink)}
+.sc-tab[aria-selected="true"]{background:var(--white);color:var(--teal-ink);border-color:#C9DEDB;box-shadow:0 1px 2px rgba(4,47,46,.08),0 4px 12px -4px rgba(4,47,46,.18)}
+.sc-note{font-size:13px;font-weight:500;color:var(--ink-3);order:2}
+.sc-stage{background:none;padding:0}
+.sc-window{
+  background:var(--white);border:1px solid rgba(4,47,46,.14);border-radius:14px;overflow:hidden;
+  box-shadow:0 40px 90px -30px rgba(4,47,46,.42),0 14px 30px -18px rgba(4,47,46,.3);
+}
+.sc-chrome{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:#F2F5F7;border-bottom:1px solid #E1E7EC}
+.sc-chrome i{width:11px;height:11px;border-radius:50%;background:#D5DBE2}
+.sc-view{position:relative;overflow:hidden;aspect-ratio:1440/690;background:#F7F8FA}
+.sc-frame{width:100%;height:auto;border:0;border-radius:0;background:transparent}
+.sc-foot{flex-direction:column;justify-content:center;text-align:center;gap:14px;padding:22px 0 0;background:none;border:0}
+.sc-cap{color:var(--ink-2);font-size:15px;max-width:70ch;margin:0 auto}
+.sc-cap strong{color:var(--ink)}
+.sc-actions{justify-content:center}
+.sc-actions .btn-dark-ghost{background:var(--white);border-color:var(--line-2);color:var(--ink)}
+.sc-actions .btn-dark-ghost:hover{background:var(--mist);border-color:var(--ink-3)}
+@media (max-width:640px){
+  .hero{padding:44px 0 56px}
+  .hero .sub{font-size:17px}
+  .hero-top{justify-items:start;text-align:left}
+  .hero .sub{margin-left:0}
+  .hero-ctas{justify-content:flex-start}
+  .kicker{font-size:11.5px;letter-spacing:.04em;padding:5px 12px}
+  .facts{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:36px}
+  .sc-tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
+  .sc-tab{white-space:normal;line-height:1.25;padding:9px 10px}
+  .sc-note{text-align:left}
+  .sc-bar{align-items:stretch}
+  .sc-tabs{border-radius:12px}
+  .sc-tab{border-radius:9px}
+  .sc-view{aspect-ratio:1/1}
+  .sc-frame{position:absolute;top:0;left:0;max-width:none;width:var(--mz,220%);transform:translate(var(--mx,0),var(--my,0))}
+  .sc-cap{text-align:left;font-size:14.5px}
+  .sc-foot{text-align:left}
+  .sc-actions{justify-content:flex-start}
+}
+
+/* Labels: sans small caps instead of monospace */
+.setup .step-meta,.plan-bar{font-family:var(--font);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.setup li{border-top-color:var(--teal)}
+.ca-band .sec-head h2{margin-bottom:14px;font-size:clamp(28px,3.1vw,38px)}
+.result-panel:has(.r-empty){background:var(--mist);border-style:dashed}
+.plan.feat{box-shadow:0 18px 40px -24px rgba(4,47,46,.45)}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @keyframes rise{from{transform:translateY(3px)}to{transform:none}}
 .panel > *{animation:rise .18s cubic-bezier(.16,1,.3,1) both}
@@ -454,6 +550,7 @@ dialog::backdrop{background:rgba(11,19,32,.62)}
   <div class="wrap">
     <div class="hero-top">
       <div>
+        <p class="kicker" data-i18n="kicker">For commercial cleaning companies</p>
         <h1 data-i18n="h1">Did someone cover the shift, and can you prove it?</h1>
       </div>
       <div>
@@ -480,13 +577,18 @@ dialog::backdrop{background:rgba(11,19,32,.62)}
           <button class="sc-tab" type="button" role="tab" data-view="ab1978" aria-selected="false" data-i18n="vTab3">CA AB 1978 Dashboard</button>
           <button class="sc-tab" type="button" role="tab" data-view="clockin" aria-selected="false" data-i18n="vTab4">QR Clock-In &amp; Breaks</button>
         </div>
-        <span class="sc-note" data-i18n="scNote">Actual Whagons Lite interface · fictional company data</span>
+        <span class="sc-note" data-i18n="scNote">Screens from the Whagons app with sample company data</span>
       </div>
       <div class="sc-stage">
-        <img id="sc-img" class="sc-frame" src="/verticals/cleaning-workspace.webp" width="1360" height="840" alt="Whagons Lite shift workspace showing evening commercial cleaning routes and CA AB 1978 tasks">
+        <div class="sc-window">
+          <div class="sc-chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="sc-view">
+            <img id="sc-img" class="sc-frame" src="/verticals/cleaning-workspace.webp" width="1440" height="868" decoding="async" style="--mz:220%;--mx:-17%" alt="Whagons shift workspace listing tonight's cleaning routes with the assigned cleaner, client building and priority for each job">
+          </div>
+        </div>
       </div>
       <div class="sc-foot">
-        <p class="sc-cap" id="sc-cap"><strong>Shift Workspace:</strong> Real Whagons Lite NewUI grid with active evening routes, assigned cleaners, client building spots, and priority bars.</p>
+        <p class="sc-cap" id="sc-cap" aria-live="polite"><strong>Shift workspace.</strong> Tonight&#39;s routes in one list, with the assigned cleaner, client building and priority for each job.</p>
         <div class="sc-actions">
           <button class="btn btn-dark-ghost btn-sm" type="button" data-open-report data-i18n="openSampleRep">Sample service report</button>
           <button class="btn btn-dark-ghost btn-sm" type="button" data-open-packet data-i18n="openDlseBtn">DLSE audit packet</button>
@@ -636,12 +738,12 @@ dialog::backdrop{background:rgba(11,19,32,.62)}
         <div class="row2">
           <div class="field">
             <label for="f-sites" data-i18n="fSites">Active client sites</label>
-            <input id="f-sites" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="6" aria-describedby="f-sites-h">
+            <input id="f-sites" type="number" inputmode="numeric" min="1" max="999" step="1" aria-describedby="f-sites-h">
             <span class="hint" id="f-sites-h" data-i18n="fSitesH">Recurring buildings you clean</span>
           </div>
           <div class="field">
             <label for="f-users" data-i18n="fUsers">People who need access</label>
-            <input id="f-users" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="14" aria-describedby="f-users-h">
+            <input id="f-users" type="number" inputmode="numeric" min="1" max="999" step="1" aria-describedby="f-users-h">
             <span class="hint" id="f-users-h" data-i18n="fUsersH">Cleaners plus supervisors</span>
           </div>
         </div>
@@ -853,7 +955,8 @@ const CONFIG = {
     vTab2: 'Alerta de falta',
     vTab3: 'Panel AB 1978 CA',
     vTab4: 'Reloj QR y descansos',
-    scNote: 'Interfaz real de Whagons Lite · datos de empresa ficticia',
+    scNote: 'Pantallas de la app Whagons con datos de una empresa ficticia',
+    kicker: 'Para empresas de limpieza comercial',
     openSampleRep: 'Reporte de servicio de muestra',
     openDlseBtn: 'Paquete DLSE',
     pkSha: 'Manifiesto SHA-256 incluido',
@@ -1214,24 +1317,24 @@ const CONFIG = {
   /* ---------- Real Whagons Lite Product Showcase ---------- */
   const VIEWS = {
     workspace: {
-      src: '/verticals/cleaning-workspace.webp',
-      en: { label: 'Shift Workspace:', cap: 'Real Whagons Lite NewUI grid with active evening routes, CA AB 1978 tasks, assigned cleaners, client building spots, and priority bars.', alt: 'Whagons Lite workspace showing commercial cleaning evening routes and CA AB 1978 tasks' },
-      es: { label: 'Espacio de turnos:', cap: 'Vista real de Whagons Lite con rutas nocturnas activas, tareas AB 1978, personal asignado, sitios de clientes y barras de prioridad.', alt: 'Espacio de trabajo real de Whagons Lite con rutas de limpieza comercial' }
+      src: '/verticals/cleaning-workspace.webp', m: ['220%', '-17%'],
+      en: { label: 'Shift workspace.', cap: "Tonight's routes in one list, with the assigned cleaner, client building and priority for each job.", alt: "Whagons shift workspace listing tonight's cleaning routes with the assigned cleaner, client building and priority for each job" },
+      es: { label: 'Espacio de turnos.', cap: 'Las rutas de esta noche en una sola lista, con el limpiador asignado, el edificio del cliente y la prioridad de cada trabajo.', alt: 'Espacio de turnos de Whagons con las rutas de limpieza de la noche, el limpiador asignado, el edificio y la prioridad' }
     },
     missed: {
-      src: '/verticals/cleaning-missed-shift.webp',
-      en: { label: 'Missed-Shift Dispatch:', cap: 'Real Whagons Lite Obsidian Dark detail sheet flagging a missed 7:00 PM check-in at Oakridge Bank Branch so the supervisor can assign a cleared backup.', alt: 'Whagons Lite Obsidian Dark detail sheet for a missed 7:00 PM shift check-in' },
-      es: { label: 'Alerta de falta:', cap: 'Panel lateral real de Whagons Lite en modo oscuro alertando una falta a las 7:00 PM en Oakridge Bank Branch para asignar reemplazo autorizado.', alt: 'Panel lateral real de Whagons Lite para alerta de turno no cubierto' }
+      src: '/verticals/cleaning-missed-shift.webp', m: ['277%', '-64%'],
+      en: { label: 'Missed check-in.', cap: 'Nobody checked in at Oakridge Bank Branch by 7:15 PM, so the supervisor gets an urgent task to send a backup cleared for that building.', alt: 'Urgent Whagons task for a missed 7:00 PM check-in at Oakridge Bank Branch, asking the supervisor to assign a cleared backup' },
+      es: { label: 'Falta de registro.', cap: 'Nadie registró su llegada a Oakridge Bank Branch antes de las 7:15 PM, así que el supervisor recibe una tarea urgente para enviar un reemplazo autorizado para ese edificio.', alt: 'Tarea urgente de Whagons por una llegada no registrada a las 7:00 PM en Oakridge Bank Branch' }
     },
     ab1978: {
-      src: '/verticals/cleaning-ab1978.webp',
-      en: { label: 'CA AB 1978 Dashboard:', cap: 'Shipped California janitorial compliance module tracking DLSE registration, AB 547 training coverage, CRD-185 pamphlet acknowledgments, and 1-click DLSE packet export.', alt: 'Shipped Whagons CA AB 1978 compliance dashboard showing 100% readiness and DLSE registration' },
-      es: { label: 'Panel AB 1978 CA:', cap: 'Módulo real de cumplimiento para California con registro DLSE, capacitación AB 547, acuses CRD-185 y exportación del paquete DLSE en 1 clic.', alt: 'Panel real de cumplimiento CA AB 1978 en Whagons' }
+      src: '/verticals/cleaning-ab1978.webp', m: ['200%', '-6%'],
+      en: { label: 'California AB 1978.', cap: 'DLSE registration, AB 547 training, harassment pamphlet receipts and time records on one dashboard, with the audit packet one click away.', alt: 'Whagons California AB 1978 dashboard showing readiness, DLSE registration, AB 547 training and pamphlet acknowledgments' },
+      es: { label: 'AB 1978 de California.', cap: 'Registro DLSE, capacitación AB 547, acuses del folleto sobre acoso y registros de tiempo en un solo panel, con el paquete de auditoría a un clic.', alt: 'Panel de Whagons para la AB 1978 de California con registro DLSE, capacitación AB 547 y acuses del folleto' }
     },
     clockin: {
-      src: '/verticals/cleaning-clockin.webp',
-      en: { label: 'QR Clock-In & Breaks:', cap: 'Shipped Clock-In module recording live on-site QR check-ins, unpaid 30-minute meal breaks, paid 10-minute rest breaks, and 3-year exportable timesheets.', alt: 'Shipped Whagons Clock-In screen showing active crew clocked in by QR with meal and rest break controls' },
-      es: { label: 'Reloj QR y descansos:', cap: 'Módulo real de registro de asistencia por código QR en sitio, descansos de comida de 30 minutos, descansos de 10 minutos y hojas de tiempo a 3 años.', alt: 'Pantalla real de Clock-In en Whagons con personal activo por QR' }
+      src: '/verticals/cleaning-clockin.webp', m: ['200%', '-6%'],
+      en: { label: 'Clock-in.', cap: 'Who is on site right now, checked in by QR code at each building, with meal and rest breaks recorded.', alt: 'Whagons clock-in screen listing cleaners on site by building, checked in by QR code, with meal and rest break controls' },
+      es: { label: 'Registro de asistencia.', cap: 'Quién está en sitio ahora mismo, con llegada por código QR en cada edificio y descansos de comida y de 10 minutos registrados.', alt: 'Pantalla de asistencia de Whagons con el personal en sitio por edificio, registrado por código QR' }
     }
   };
   let curView = 'workspace';
@@ -1241,6 +1344,8 @@ const CONFIG = {
     const img = $('#sc-img');
     if (img.getAttribute('src') !== v.src) img.setAttribute('src', v.src);
     img.setAttribute('alt', copy.alt);
+    img.style.setProperty('--mz', v.m[0]);
+    img.style.setProperty('--mx', v.m[1]);
     $('#sc-cap').innerHTML = '<strong>' + esc(copy.label) + '</strong> ' + esc(copy.cap);
     $$('.sc-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === curView)));
   }
